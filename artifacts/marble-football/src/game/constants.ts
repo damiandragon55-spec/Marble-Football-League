@@ -66,10 +66,10 @@ export const COUNTRY_TEAMS: TeamDef[] = [
   { name: "England", fill: "#FFFFFF", stroke: "#CCCCCC", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", players: [
     "Pickford", "Walker", "Stones", "Guehi", "Shaw", "Rice", "Bellingham", "Foden", "Saka", "Palmer", "Kane",
   ]},
-  { name: "Italy", fill: "#008C45", stroke: "#005C2D", flag: "🇮🇹", players: [
+  { name: "Italy", fill: "#0066B2", stroke: "#003D6B", flag: "🇮🇹", players: [
     "Donnarumma", "Di Lorenzo", "Bastoni", "Bonucci", "Dimarco", "Barella", "Jorginho", "Pellegrini", "Chiesa", "Raspadori", "Retegui",
   ]},
-  { name: "Portugal", fill: "#006600", stroke: "#004400", flag: "🇵🇹", players: [
+  { name: "Portugal", fill: "#E42518", stroke: "#B01C12", flag: "🇵🇹", players: [
     "Diogo Costa", "Cancelo", "Pepe", "Rúben Dias", "Mendes", "Vitinha", "Bruno", "B. Silva", "Leão", "Ronaldo", "Félix",
   ]},
   { name: "Netherlands", fill: "#FF6600", stroke: "#CC5200", flag: "🇳🇱", players: [
