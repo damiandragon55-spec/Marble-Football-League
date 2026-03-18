@@ -1,0 +1,141 @@
+import type { TournamentState } from "@/game/types";
+import { TEAM_COLORS } from "@/game/constants";
+
+interface TournamentBracketProps {
+  tournament: TournamentState;
+  onStartMatch: () => void;
+  onNewTournament: () => void;
+}
+
+const ROUND_NAMES = ["Round of 16", "Quarter Finals", "Semi Finals", "Final"];
+
+export default function TournamentBracket({
+  tournament,
+  onStartMatch,
+  onNewTournament,
+}: TournamentBracketProps) {
+  const isCurrentMatch = (roundIdx: number, matchIdx: number) =>
+    roundIdx === tournament.currentRound && matchIdx === tournament.currentMatch && !tournament.isComplete;
+
+  return (
+    <div className="w-full max-w-5xl mx-auto p-4">
+      {tournament.isComplete && tournament.champion !== null && (
+        <div className="text-center mb-8 animate-in fade-in duration-700">
+          <div className="text-4xl font-bold mb-2">
+            <span
+              style={{ color: TEAM_COLORS[tournament.champion].fill }}
+            >
+              {TEAM_COLORS[tournament.champion].name}
+            </span>{" "}
+            wins the tournament!
+          </div>
+          <button
+            onClick={onNewTournament}
+            className="mt-4 px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-lg transition-colors shadow-lg"
+          >
+            New Tournament
+          </button>
+        </div>
+      )}
+
+      <div className="flex gap-2 md:gap-4 overflow-x-auto pb-4 items-start">
+        {tournament.rounds.map((round, roundIdx) => {
+          if (round.length === 0 && roundIdx > tournament.currentRound) {
+            return (
+              <div key={roundIdx} className="flex-1 min-w-[140px]">
+                <h3 className="text-center text-sm font-semibold text-gray-400 mb-3">
+                  {ROUND_NAMES[roundIdx]}
+                </h3>
+                <div className="flex flex-col justify-around h-full gap-2">
+                  {Array.from({ length: Math.pow(2, 3 - roundIdx) / 2 }).map((_, i) => (
+                    <div key={i} className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
+                      <div className="text-gray-500 text-xs text-center">TBD</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          }
+          return (
+            <div key={roundIdx} className="flex-1 min-w-[140px]">
+              <h3 className="text-center text-sm font-semibold text-gray-300 mb-3">
+                {ROUND_NAMES[roundIdx]}
+              </h3>
+              <div className="flex flex-col justify-around gap-2">
+                {round.map((match, matchIdx) => {
+                  const isCurrent = isCurrentMatch(roundIdx, matchIdx);
+                  const t1 = TEAM_COLORS[match.team1Index];
+                  const t2 = TEAM_COLORS[match.team2Index];
+                  const hasWinner = match.winner !== null;
+                  const winner = match.winner;
+
+                  return (
+                    <div
+                      key={matchIdx}
+                      className={`rounded-lg p-2 border transition-all ${
+                        isCurrent
+                          ? "border-emerald-500 bg-emerald-900/30 shadow-lg shadow-emerald-500/20"
+                          : hasWinner
+                          ? "border-gray-600 bg-gray-800/60"
+                          : "border-gray-700/50 bg-gray-800/40"
+                      }`}
+                    >
+                      <div className="flex flex-col gap-1">
+                        <div
+                          className={`flex items-center gap-2 px-2 py-1 rounded ${
+                            winner === match.team1Index ? "bg-emerald-800/40" : ""
+                          }`}
+                        >
+                          <div
+                            className="w-3 h-3 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: t1.fill }}
+                          />
+                          <span className={`text-xs font-medium ${
+                            hasWinner && winner !== match.team1Index ? "text-gray-500 line-through" : "text-white"
+                          }`}>
+                            {t1.name}
+                          </span>
+                          {winner === match.team1Index && (
+                            <span className="text-emerald-400 text-xs ml-auto">W</span>
+                          )}
+                        </div>
+                        <div className="border-t border-gray-700/50" />
+                        <div
+                          className={`flex items-center gap-2 px-2 py-1 rounded ${
+                            winner === match.team2Index ? "bg-emerald-800/40" : ""
+                          }`}
+                        >
+                          <div
+                            className="w-3 h-3 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: t2.fill }}
+                          />
+                          <span className={`text-xs font-medium ${
+                            hasWinner && winner !== match.team2Index ? "text-gray-500 line-through" : "text-white"
+                          }`}>
+                            {t2.name}
+                          </span>
+                          {winner === match.team2Index && (
+                            <span className="text-emerald-400 text-xs ml-auto">W</span>
+                          )}
+                        </div>
+                      </div>
+
+                      {isCurrent && !tournament.isMatchActive && (
+                        <button
+                          onClick={onStartMatch}
+                          className="w-full mt-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded text-xs transition-colors"
+                        >
+                          Start Bracket
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,58 @@
+export interface Vec2 {
+  x: number;
+  y: number;
+}
+
+export interface Marble {
+  pos: Vec2;
+  vel: Vec2;
+  radius: number;
+  teamIndex: number;
+}
+
+export interface Ball {
+  pos: Vec2;
+  vel: Vec2;
+  radius: number;
+}
+
+export interface Goal {
+  x: number;
+  yTop: number;
+  yBottom: number;
+  width: number;
+}
+
+export interface TeamColor {
+  name: string;
+  fill: string;
+  stroke: string;
+}
+
+export interface MatchState {
+  marbles: Marble[];
+  ball: Ball;
+  scores: [number, number];
+  timeLeft: number;
+  isGoldenGoal: boolean;
+  isRunning: boolean;
+  isFinished: boolean;
+  winner: number | null;
+  lastGoalTeam: number | null;
+  goalAnimation: number;
+}
+
+export interface MatchPairing {
+  team1Index: number;
+  team2Index: number;
+  winner: number | null;
+}
+
+export interface TournamentState {
+  rounds: MatchPairing[][];
+  currentRound: number;
+  currentMatch: number;
+  isMatchActive: boolean;
+  isComplete: boolean;
+  champion: number | null;
+}

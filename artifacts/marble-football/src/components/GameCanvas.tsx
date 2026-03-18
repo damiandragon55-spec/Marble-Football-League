@@ -1,0 +1,186 @@
+import { useRef, useEffect, useCallback } from "react";
+import type { MatchState } from "@/game/types";
+import {
+  FIELD_WIDTH,
+  FIELD_HEIGHT,
+  GOAL_WIDTH,
+  GOAL_HEIGHT,
+  TEAM_COLORS,
+} from "@/game/constants";
+
+interface GameCanvasProps {
+  matchState: MatchState;
+  team1Index: number;
+  team2Index: number;
+}
+
+export default function GameCanvas({ matchState, team1Index, team2Index }: GameCanvasProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const draw = useCallback(
+    (ctx: CanvasRenderingContext2D, scale: number) => {
+      ctx.save();
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = "#2d8a4e";
+      ctx.fillRect(0, 0, FIELD_WIDTH, FIELD_HEIGHT);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.3)";
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.moveTo(FIELD_WIDTH / 2, 0);
+      ctx.lineTo(FIELD_WIDTH / 2, FIELD_HEIGHT);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(FIELD_WIDTH / 2, FIELD_HEIGHT / 2, 60, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(FIELD_WIDTH / 2, FIELD_HEIGHT / 2, 3, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,0.5)";
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(255,255,255,0.2)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(GOAL_WIDTH, 0, FIELD_WIDTH - GOAL_WIDTH * 2, FIELD_HEIGHT);
+
+      const penaltyWidth = 120;
+      const penaltyHeight = 250;
+      const penaltyY = (FIELD_HEIGHT - penaltyHeight) / 2;
+      ctx.strokeRect(GOAL_WIDTH, penaltyY, penaltyWidth, penaltyHeight);
+      ctx.strokeRect(FIELD_WIDTH - GOAL_WIDTH - penaltyWidth, penaltyY, penaltyWidth, penaltyHeight);
+
+      const goalYTop = (FIELD_HEIGHT - GOAL_HEIGHT) / 2;
+
+      const goalFlash = matchState.goalAnimation > 0 ? Math.sin(matchState.goalAnimation * 0.3) * 0.3 + 0.7 : 0;
+
+      ctx.fillStyle = matchState.lastGoalTeam === 1 && matchState.goalAnimation > 0
+        ? `rgba(255,255,100,${goalFlash})`
+        : "rgba(255,255,255,0.15)";
+      ctx.fillRect(0, goalYTop, GOAL_WIDTH, GOAL_HEIGHT);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(0, goalYTop, GOAL_WIDTH, GOAL_HEIGHT);
+
+      ctx.fillStyle = matchState.lastGoalTeam === 0 && matchState.goalAnimation > 0
+        ? `rgba(255,255,100,${goalFlash})`
+        : "rgba(255,255,255,0.15)";
+      ctx.fillRect(FIELD_WIDTH - GOAL_WIDTH, goalYTop, GOAL_WIDTH, GOAL_HEIGHT);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(FIELD_WIDTH - GOAL_WIDTH, goalYTop, GOAL_WIDTH, GOAL_HEIGHT);
+
+      const colors = [TEAM_COLORS[team1Index], TEAM_COLORS[team2Index]];
+
+      for (const marble of matchState.marbles) {
+        const color = colors[marble.teamIndex];
+        ctx.beginPath();
+        ctx.arc(marble.pos.x, marble.pos.y, marble.radius, 0, Math.PI * 2);
+
+        const gradient = ctx.createRadialGradient(
+          marble.pos.x - marble.radius * 0.3,
+          marble.pos.y - marble.radius * 0.3,
+          marble.radius * 0.1,
+          marble.pos.x,
+          marble.pos.y,
+          marble.radius
+        );
+        gradient.addColorStop(0, "rgba(255,255,255,0.6)");
+        gradient.addColorStop(0.4, color.fill);
+        gradient.addColorStop(1, color.stroke);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        ctx.strokeStyle = color.stroke;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      const { ball } = matchState;
+      ctx.beginPath();
+      ctx.arc(ball.pos.x, ball.pos.y, ball.radius, 0, Math.PI * 2);
+      const ballGrad = ctx.createRadialGradient(
+        ball.pos.x - ball.radius * 0.3,
+        ball.pos.y - ball.radius * 0.3,
+        ball.radius * 0.1,
+        ball.pos.x,
+        ball.pos.y,
+        ball.radius
+      );
+      ballGrad.addColorStop(0, "#ffffff");
+      ballGrad.addColorStop(0.7, "#e0e0e0");
+      ballGrad.addColorStop(1, "#999999");
+      ctx.fillStyle = ballGrad;
+      ctx.fill();
+      ctx.strokeStyle = "#666";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const pentagons = 5;
+      for (let i = 0; i < pentagons; i++) {
+        const angle = (i / pentagons) * Math.PI * 2 - Math.PI / 2;
+        const px = ball.pos.x + Math.cos(angle) * ball.radius * 0.55;
+        const py = ball.pos.y + Math.sin(angle) * ball.radius * 0.55;
+        ctx.beginPath();
+        for (let j = 0; j < 5; j++) {
+          const a = angle + (j / 5) * Math.PI * 2;
+          const sx = px + Math.cos(a) * ball.radius * 0.2;
+          const sy = py + Math.sin(a) * ball.radius * 0.2;
+          if (j === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(0,0,0,0.15)";
+        ctx.fill();
+      }
+
+      if (matchState.goalAnimation > 0 && matchState.lastGoalTeam !== null) {
+        const alpha = matchState.goalAnimation / 60;
+        ctx.fillStyle = `rgba(255,255,255,${alpha * 0.3})`;
+        ctx.font = `bold ${48 + (1 - alpha) * 20}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("GOAL!", FIELD_WIDTH / 2, FIELD_HEIGHT / 2);
+      }
+
+      ctx.restore();
+    },
+    [matchState, team1Index, team2Index]
+  );
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const rect = container.getBoundingClientRect();
+    const scaleX = rect.width / FIELD_WIDTH;
+    const scaleY = rect.height / FIELD_HEIGHT;
+    const scale = Math.min(scaleX, scaleY);
+
+    const canvasW = FIELD_WIDTH * scale;
+    const canvasH = FIELD_HEIGHT * scale;
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = canvasW * dpr;
+    canvas.height = canvasH * dpr;
+    canvas.style.width = `${canvasW}px`;
+    canvas.style.height = `${canvasH}px`;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, canvasW, canvasH);
+
+    draw(ctx, scale);
+  }, [draw]);
+
+  return (
+    <div ref={containerRef} className="w-full" style={{ aspectRatio: `${FIELD_WIDTH}/${FIELD_HEIGHT}` }}>
+      <canvas ref={canvasRef} className="rounded-lg shadow-xl" />
+    </div>
+  );
+}
