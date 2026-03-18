@@ -48,7 +48,7 @@ export const MARBLE_TEAMS: TeamDef[] = [
 ];
 
 export const COUNTRY_TEAMS: TeamDef[] = [
-  { name: "Brazil", fill: "#009739", stroke: "#006400", flag: "🇧🇷", players: [
+  { name: "Brazil", fill: "#FFDF00", stroke: "#C8B100", flag: "🇧🇷", players: [
     "Alisson", "Militão", "Marquinhos", "Gabriel", "Danilo", "Casemiro", "Paquetá", "Bruno G.", "Vinícius Jr", "Rodrygo", "Raphinha",
   ]},
   { name: "Germany", fill: "#1a1a1a", stroke: "#000000", flag: "🇩🇪", players: [
