@@ -8,6 +8,7 @@ export interface Marble {
   vel: Vec2;
   radius: number;
   teamIndex: number;
+  isGoalkeeper: boolean;
 }
 
 export interface Ball {

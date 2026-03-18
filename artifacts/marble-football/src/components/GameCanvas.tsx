@@ -77,16 +77,17 @@ export default function GameCanvas({ matchState, team1Index, team2Index }: GameC
 
       for (const marble of matchState.marbles) {
         const color = colors[marble.teamIndex];
+        const r = marble.radius;
         ctx.beginPath();
-        ctx.arc(marble.pos.x, marble.pos.y, marble.radius, 0, Math.PI * 2);
+        ctx.arc(marble.pos.x, marble.pos.y, r, 0, Math.PI * 2);
 
         const gradient = ctx.createRadialGradient(
-          marble.pos.x - marble.radius * 0.3,
-          marble.pos.y - marble.radius * 0.3,
-          marble.radius * 0.1,
+          marble.pos.x - r * 0.3,
+          marble.pos.y - r * 0.3,
+          r * 0.1,
           marble.pos.x,
           marble.pos.y,
-          marble.radius
+          r
         );
         gradient.addColorStop(0, "rgba(255,255,255,0.6)");
         gradient.addColorStop(0.4, color.fill);
@@ -96,6 +97,20 @@ export default function GameCanvas({ matchState, team1Index, team2Index }: GameC
         ctx.strokeStyle = color.stroke;
         ctx.lineWidth = 1.5;
         ctx.stroke();
+
+        if (marble.isGoalkeeper) {
+          ctx.beginPath();
+          ctx.arc(marble.pos.x, marble.pos.y, r + 3, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255,255,255,0.7)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(255,255,255,0.9)";
+          ctx.font = "bold 8px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("GK", marble.pos.x, marble.pos.y);
+        }
       }
 
       const { ball } = matchState;

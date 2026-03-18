@@ -35,26 +35,40 @@ function randomInRange(min: number, max: number): number {
 
 const goalYTop = (FIELD_HEIGHT - GOAL_HEIGHT) / 2;
 const goalYBottom = (FIELD_HEIGHT + GOAL_HEIGHT) / 2;
+const goalCenterY = FIELD_HEIGHT / 2;
+
+let frameCount = 0;
 
 export function createInitialState(): MatchState {
   const marbles: Marble[] = [];
+  frameCount = 0;
 
   for (let t = 0; t < 2; t++) {
     for (let i = 0; i < MARBLES_PER_TEAM; i++) {
       const isLeft = t === 0;
-      const xMin = isLeft ? GOAL_WIDTH + 30 : FIELD_WIDTH / 2 + 20;
-      const xMax = isLeft ? FIELD_WIDTH / 2 - 20 : FIELD_WIDTH - GOAL_WIDTH - 30;
+      const isGK = i === 0;
+
+      let x: number, y: number;
+
+      if (isGK) {
+        x = isLeft ? GOAL_WIDTH + 20 : FIELD_WIDTH - GOAL_WIDTH - 20;
+        y = goalCenterY;
+      } else {
+        const xMin = isLeft ? GOAL_WIDTH + 50 : FIELD_WIDTH / 2 + 20;
+        const xMax = isLeft ? FIELD_WIDTH / 2 - 20 : FIELD_WIDTH - GOAL_WIDTH - 50;
+        x = randomInRange(xMin, xMax);
+        y = randomInRange(MARBLE_RADIUS + 10, FIELD_HEIGHT - MARBLE_RADIUS - 10);
+      }
+
       marbles.push({
-        pos: {
-          x: randomInRange(xMin, xMax),
-          y: randomInRange(MARBLE_RADIUS + 10, FIELD_HEIGHT - MARBLE_RADIUS - 10),
-        },
+        pos: { x, y },
         vel: {
-          x: randomInRange(-MARBLE_SPEED, MARBLE_SPEED),
-          y: randomInRange(-MARBLE_SPEED, MARBLE_SPEED),
+          x: isGK ? 0 : randomInRange(-MARBLE_SPEED, MARBLE_SPEED),
+          y: isGK ? 0 : randomInRange(-MARBLE_SPEED, MARBLE_SPEED),
         },
         radius: MARBLE_RADIUS,
         teamIndex: t,
+        isGoalkeeper: isGK,
       });
     }
   }
@@ -79,26 +93,68 @@ export function createInitialState(): MatchState {
   };
 }
 
+function applyGoalkeeperAI(marble: Marble, ball: Ball) {
+  const isLeft = marble.teamIndex === 0;
+  const gkX = isLeft ? GOAL_WIDTH + 22 : FIELD_WIDTH - GOAL_WIDTH - 22;
+
+  const period = 90;
+  const phase = (frameCount % period) / period;
+  const oscillateY = goalCenterY + Math.sin(phase * Math.PI * 2) * (GOAL_HEIGHT / 2 - MARBLE_RADIUS - 5);
+
+  const ballNearby = Math.abs(ball.pos.x - gkX) < 150;
+  let targetY: number;
+  if (ballNearby) {
+    targetY = Math.max(goalYTop + MARBLE_RADIUS + 5, Math.min(goalYBottom - MARBLE_RADIUS - 5, ball.pos.y));
+  } else {
+    targetY = oscillateY;
+  }
+
+  const dx = gkX - marble.pos.x;
+  const dy = targetY - marble.pos.y;
+
+  marble.vel.x = dx * 0.15;
+  marble.vel.y = dy * 0.15;
+
+  const speed = Math.sqrt(marble.vel.x * marble.vel.x + marble.vel.y * marble.vel.y);
+  const maxGKSpeed = MARBLE_SPEED * 1.5;
+  if (speed > maxGKSpeed) {
+    marble.vel.x = (marble.vel.x / speed) * maxGKSpeed;
+    marble.vel.y = (marble.vel.y / speed) * maxGKSpeed;
+  }
+}
+
 function applyMarbleAI(marble: Marble, ball: Ball) {
+  if (marble.isGoalkeeper) {
+    applyGoalkeeperAI(marble, ball);
+    return;
+  }
+
   const toBall = {
     x: ball.pos.x - marble.pos.x,
     y: ball.pos.y - marble.pos.y,
   };
   const d = Math.sqrt(toBall.x * toBall.x + toBall.y * toBall.y);
 
-  if (d > 0) {
+  if (d > 0 && d < 200) {
     const dir = normalize(toBall);
-    const chaseStrength = 0.15 + Math.random() * 0.1;
+    const chaseStrength = 0.06 + Math.random() * 0.04;
     marble.vel.x += dir.x * chaseStrength;
     marble.vel.y += dir.y * chaseStrength;
   }
 
-  const randomness = 0.3;
+  const randomness = 1.2;
   marble.vel.x += (Math.random() - 0.5) * randomness;
   marble.vel.y += (Math.random() - 0.5) * randomness;
 
+  if (Math.random() < 0.02) {
+    const burstAngle = Math.random() * Math.PI * 2;
+    const burstForce = 2 + Math.random() * 2;
+    marble.vel.x += Math.cos(burstAngle) * burstForce;
+    marble.vel.y += Math.sin(burstAngle) * burstForce;
+  }
+
   const speed = Math.sqrt(marble.vel.x * marble.vel.x + marble.vel.y * marble.vel.y);
-  const maxSpeed = MARBLE_SPEED * 2;
+  const maxSpeed = MARBLE_SPEED * 2.5;
   if (speed > maxSpeed) {
     marble.vel.x = (marble.vel.x / speed) * maxSpeed;
     marble.vel.y = (marble.vel.y / speed) * maxSpeed;
@@ -201,17 +257,26 @@ function resetAfterGoal(state: MatchState) {
 
   state.marbles.forEach((m) => {
     const isLeft = m.teamIndex === 0;
-    const xMin = isLeft ? GOAL_WIDTH + 30 : FIELD_WIDTH / 2 + 20;
-    const xMax = isLeft ? FIELD_WIDTH / 2 - 20 : FIELD_WIDTH - GOAL_WIDTH - 30;
-    m.pos.x = randomInRange(xMin, xMax);
-    m.pos.y = randomInRange(MARBLE_RADIUS + 10, FIELD_HEIGHT - MARBLE_RADIUS - 10);
-    m.vel.x = randomInRange(-MARBLE_SPEED, MARBLE_SPEED);
-    m.vel.y = randomInRange(-MARBLE_SPEED, MARBLE_SPEED);
+
+    if (m.isGoalkeeper) {
+      m.pos.x = isLeft ? GOAL_WIDTH + 22 : FIELD_WIDTH - GOAL_WIDTH - 22;
+      m.pos.y = goalCenterY;
+      m.vel = { x: 0, y: 0 };
+    } else {
+      const xMin = isLeft ? GOAL_WIDTH + 50 : FIELD_WIDTH / 2 + 20;
+      const xMax = isLeft ? FIELD_WIDTH / 2 - 20 : FIELD_WIDTH - GOAL_WIDTH - 50;
+      m.pos.x = randomInRange(xMin, xMax);
+      m.pos.y = randomInRange(MARBLE_RADIUS + 10, FIELD_HEIGHT - MARBLE_RADIUS - 10);
+      m.vel.x = randomInRange(-MARBLE_SPEED, MARBLE_SPEED);
+      m.vel.y = randomInRange(-MARBLE_SPEED, MARBLE_SPEED);
+    }
   });
 }
 
 export function stepPhysics(state: MatchState): MatchState {
   if (!state.isRunning || state.isFinished) return state;
+
+  frameCount++;
 
   if (state.goalAnimation > 0) {
     state.goalAnimation--;
@@ -234,8 +299,8 @@ export function stepPhysics(state: MatchState): MatchState {
   for (const marble of state.marbles) {
     marble.pos.x += marble.vel.x;
     marble.pos.y += marble.vel.y;
-    marble.vel.x *= FRICTION;
-    marble.vel.y *= FRICTION;
+    marble.vel.x *= marble.isGoalkeeper ? 0.85 : FRICTION;
+    marble.vel.y *= marble.isGoalkeeper ? 0.85 : FRICTION;
   }
 
   state.ball.pos.x += state.ball.vel.x;
@@ -265,19 +330,24 @@ export function stepPhysics(state: MatchState): MatchState {
         y: state.ball.pos.y - marble.pos.y,
       });
 
-      const targetX = marble.teamIndex === 0 ? FIELD_WIDTH : 0;
-      const toGoal = normalize({
-        x: targetX - marble.pos.x,
-        y: FIELD_HEIGHT / 2 - marble.pos.y,
-      });
+      if (marble.isGoalkeeper) {
+        state.ball.vel.x = dir.x * KICK_FORCE * 1.5;
+        state.ball.vel.y = dir.y * KICK_FORCE * 1.2 + (Math.random() - 0.5) * 3;
+      } else {
+        const targetX = marble.teamIndex === 0 ? FIELD_WIDTH : 0;
+        const toGoal = normalize({
+          x: targetX - marble.pos.x,
+          y: FIELD_HEIGHT / 2 - marble.pos.y,
+        });
 
-      const kickDir = normalize({
-        x: dir.x * 0.4 + toGoal.x * 0.6,
-        y: dir.y * 0.4 + toGoal.y * 0.6,
-      });
+        const kickDir = normalize({
+          x: dir.x * 0.4 + toGoal.x * 0.6,
+          y: dir.y * 0.4 + toGoal.y * 0.6,
+        });
 
-      state.ball.vel.x = kickDir.x * KICK_FORCE + marble.vel.x * 0.3;
-      state.ball.vel.y = kickDir.y * KICK_FORCE + marble.vel.y * 0.3;
+        state.ball.vel.x = kickDir.x * KICK_FORCE + marble.vel.x * 0.3;
+        state.ball.vel.y = kickDir.y * KICK_FORCE + marble.vel.y * 0.3;
+      }
 
       const overlap = marble.radius + state.ball.radius - d;
       state.ball.pos.x += dir.x * overlap;
