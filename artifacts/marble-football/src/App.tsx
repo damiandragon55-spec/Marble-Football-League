@@ -1,25 +1,46 @@
 import { useState, useCallback } from "react";
 import type { TournamentState } from "@/game/types";
+import { type TeamMode, type TeamDef, getTeams } from "@/game/constants";
 import { createTournament, advanceTournament, getCurrentMatch } from "@/game/tournament";
 import TournamentBracket from "@/components/TournamentBracket";
 import MatchView from "@/components/MatchView";
+import ModeSelect from "@/components/ModeSelect";
 
 function App() {
-  const [tournament, setTournament] = useState<TournamentState>(() => createTournament());
+  const [mode, setMode] = useState<TeamMode | null>(null);
+  const [teams, setTeams] = useState<TeamDef[]>([]);
+  const [tournament, setTournament] = useState<TournamentState | null>(null);
+
+  const handleSelectMode = useCallback((selectedMode: TeamMode) => {
+    const t = getTeams(selectedMode);
+    setMode(selectedMode);
+    setTeams(t);
+    setTournament(createTournament());
+  }, []);
+
+  const handleBackToMenu = useCallback(() => {
+    setMode(null);
+    setTeams([]);
+    setTournament(null);
+  }, []);
+
+  if (!mode || !tournament) {
+    return <ModeSelect onSelect={handleSelectMode} />;
+  }
 
   const currentMatch = getCurrentMatch(tournament);
 
-  const handleStartMatch = useCallback(() => {
-    setTournament((prev) => ({ ...prev, isMatchActive: true }));
-  }, []);
+  const handleStartMatch = () => {
+    setTournament((prev) => prev ? { ...prev, isMatchActive: true } : prev);
+  };
 
-  const handleMatchEnd = useCallback((winnerTeamIndex: number) => {
-    setTournament((prev) => advanceTournament(prev, winnerTeamIndex));
-  }, []);
+  const handleMatchEnd = (winnerTeamIndex: number) => {
+    setTournament((prev) => prev ? advanceTournament(prev, winnerTeamIndex) : prev);
+  };
 
-  const handleNewTournament = useCallback(() => {
+  const handleNewTournament = () => {
     setTournament(createTournament());
-  }, []);
+  };
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -27,7 +48,15 @@ function App() {
         <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
           Marble Football
         </h1>
-        <p className="text-gray-400 mt-1 text-sm">16-Team Elimination Tournament</p>
+        <p className="text-gray-400 mt-1 text-sm">
+          {mode === "marbles" ? "Coloured Marbles" : mode === "countries" ? "International" : "Champions League"} Tournament
+        </p>
+        <button
+          onClick={handleBackToMenu}
+          className="mt-2 text-xs text-gray-500 hover:text-gray-300 transition-colors underline"
+        >
+          Change Mode
+        </button>
       </header>
 
       {tournament.isMatchActive && currentMatch ? (
@@ -35,6 +64,7 @@ function App() {
           key={`${tournament.currentRound}-${tournament.currentMatch}`}
           team1Index={currentMatch.team1Index}
           team2Index={currentMatch.team2Index}
+          teams={teams}
           onMatchEnd={handleMatchEnd}
         />
       ) : null}
@@ -42,6 +72,7 @@ function App() {
       <div className={tournament.isMatchActive ? "mt-8" : ""}>
         <TournamentBracket
           tournament={tournament}
+          teams={teams}
           onStartMatch={handleStartMatch}
           onNewTournament={handleNewTournament}
         />

@@ -1,8 +1,9 @@
 import type { TournamentState } from "@/game/types";
-import { TEAM_COLORS } from "@/game/constants";
+import type { TeamDef } from "@/game/constants";
 
 interface TournamentBracketProps {
   tournament: TournamentState;
+  teams: TeamDef[];
   onStartMatch: () => void;
   onNewTournament: () => void;
 }
@@ -11,6 +12,7 @@ const ROUND_NAMES = ["Round of 16", "Quarter Finals", "Semi Finals", "Final"];
 
 export default function TournamentBracket({
   tournament,
+  teams,
   onStartMatch,
   onNewTournament,
 }: TournamentBracketProps) {
@@ -22,10 +24,11 @@ export default function TournamentBracket({
       {tournament.isComplete && tournament.champion !== null && (
         <div className="text-center mb-8 animate-in fade-in duration-700">
           <div className="text-4xl font-bold mb-2">
-            <span
-              style={{ color: TEAM_COLORS[tournament.champion].fill }}
-            >
-              {TEAM_COLORS[tournament.champion].name}
+            {teams[tournament.champion].flag && (
+              <span className="mr-2">{teams[tournament.champion].flag}</span>
+            )}
+            <span style={{ color: teams[tournament.champion].fill }}>
+              {teams[tournament.champion].name}
             </span>{" "}
             wins the tournament!
           </div>
@@ -64,8 +67,8 @@ export default function TournamentBracket({
               <div className="flex flex-col justify-around gap-2">
                 {round.map((match, matchIdx) => {
                   const isCurrent = isCurrentMatch(roundIdx, matchIdx);
-                  const t1 = TEAM_COLORS[match.team1Index];
-                  const t2 = TEAM_COLORS[match.team2Index];
+                  const t1 = teams[match.team1Index];
+                  const t2 = teams[match.team2Index];
                   const hasWinner = match.winner !== null;
                   const winner = match.winner;
 
@@ -86,10 +89,14 @@ export default function TournamentBracket({
                             winner === match.team1Index ? "bg-emerald-800/40" : ""
                           }`}
                         >
-                          <div
-                            className="w-3 h-3 rounded-full flex-shrink-0"
-                            style={{ backgroundColor: t1.fill }}
-                          />
+                          {t1.flag ? (
+                            <span className="text-sm flex-shrink-0">{t1.flag}</span>
+                          ) : (
+                            <div
+                              className="w-3 h-3 rounded-full flex-shrink-0"
+                              style={{ backgroundColor: t1.fill }}
+                            />
+                          )}
                           <span className={`text-xs font-medium ${
                             hasWinner && winner !== match.team1Index ? "text-gray-500 line-through" : "text-white"
                           }`}>
@@ -105,10 +112,14 @@ export default function TournamentBracket({
                             winner === match.team2Index ? "bg-emerald-800/40" : ""
                           }`}
                         >
-                          <div
-                            className="w-3 h-3 rounded-full flex-shrink-0"
-                            style={{ backgroundColor: t2.fill }}
-                          />
+                          {t2.flag ? (
+                            <span className="text-sm flex-shrink-0">{t2.flag}</span>
+                          ) : (
+                            <div
+                              className="w-3 h-3 rounded-full flex-shrink-0"
+                              style={{ backgroundColor: t2.fill }}
+                            />
+                          )}
                           <span className={`text-xs font-medium ${
                             hasWinner && winner !== match.team2Index ? "text-gray-500 line-through" : "text-white"
                           }`}>

@@ -1,20 +1,21 @@
 import { useRef, useEffect, useCallback } from "react";
 import type { MatchState } from "@/game/types";
+import type { TeamDef } from "@/game/constants";
 import {
   FIELD_WIDTH,
   FIELD_HEIGHT,
   GOAL_WIDTH,
   GOAL_HEIGHT,
-  TEAM_COLORS,
 } from "@/game/constants";
 
 interface GameCanvasProps {
   matchState: MatchState;
   team1Index: number;
   team2Index: number;
+  teams: TeamDef[];
 }
 
-export default function GameCanvas({ matchState, team1Index, team2Index }: GameCanvasProps) {
+export default function GameCanvas({ matchState, team1Index, team2Index, teams }: GameCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -73,10 +74,10 @@ export default function GameCanvas({ matchState, team1Index, team2Index }: GameC
       ctx.lineWidth = 3;
       ctx.strokeRect(FIELD_WIDTH - GOAL_WIDTH, goalYTop, GOAL_WIDTH, GOAL_HEIGHT);
 
-      const colors = [TEAM_COLORS[team1Index], TEAM_COLORS[team2Index]];
+      const teamDefs = [teams[team1Index], teams[team2Index]];
 
       for (const marble of matchState.marbles) {
-        const color = colors[marble.teamIndex];
+        const team = teamDefs[marble.teamIndex];
         const r = marble.radius;
         ctx.beginPath();
         ctx.arc(marble.pos.x, marble.pos.y, r, 0, Math.PI * 2);
@@ -90,11 +91,11 @@ export default function GameCanvas({ matchState, team1Index, team2Index }: GameC
           r
         );
         gradient.addColorStop(0, "rgba(255,255,255,0.6)");
-        gradient.addColorStop(0.4, color.fill);
-        gradient.addColorStop(1, color.stroke);
+        gradient.addColorStop(0.4, team.fill);
+        gradient.addColorStop(1, team.stroke);
         ctx.fillStyle = gradient;
         ctx.fill();
-        ctx.strokeStyle = color.stroke;
+        ctx.strokeStyle = team.stroke;
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
@@ -104,9 +105,18 @@ export default function GameCanvas({ matchState, team1Index, team2Index }: GameC
           ctx.strokeStyle = "rgba(255,255,255,0.7)";
           ctx.lineWidth = 2;
           ctx.stroke();
+        }
 
+        if (team.label || team.flag) {
+          ctx.fillStyle = "rgba(255,255,255,0.95)";
+          ctx.font = `bold ${marble.isGoalkeeper ? 7 : 6}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const txt = marble.isGoalkeeper ? "GK" : (team.label || "");
+          if (txt) ctx.fillText(txt, marble.pos.x, marble.pos.y);
+        } else if (marble.isGoalkeeper) {
           ctx.fillStyle = "rgba(255,255,255,0.9)";
-          ctx.font = "bold 8px sans-serif";
+          ctx.font = "bold 7px sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText("GK", marble.pos.x, marble.pos.y);
@@ -162,7 +172,7 @@ export default function GameCanvas({ matchState, team1Index, team2Index }: GameC
 
       ctx.restore();
     },
-    [matchState, team1Index, team2Index]
+    [matchState, team1Index, team2Index, teams]
   );
 
   useEffect(() => {

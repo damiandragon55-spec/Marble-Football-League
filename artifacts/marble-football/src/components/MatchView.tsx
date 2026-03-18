@@ -1,16 +1,18 @@
 import { useRef, useEffect, useCallback, useState } from "react";
 import type { MatchState } from "@/game/types";
-import { TEAM_COLORS, MATCH_DURATION } from "@/game/constants";
+import type { TeamDef } from "@/game/constants";
+import { MATCH_DURATION } from "@/game/constants";
 import { createInitialState, stepPhysics } from "@/game/physics";
 import GameCanvas from "./GameCanvas";
 
 interface MatchViewProps {
   team1Index: number;
   team2Index: number;
+  teams: TeamDef[];
   onMatchEnd: (winnerTeamIndex: number) => void;
 }
 
-export default function MatchView({ team1Index, team2Index, onMatchEnd }: MatchViewProps) {
+export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }: MatchViewProps) {
   const [matchState, setMatchState] = useState<MatchState>(() => createInitialState());
   const stateRef = useRef(matchState);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -86,8 +88,8 @@ export default function MatchView({ team1Index, team2Index, onMatchEnd }: MatchV
     };
   }, []);
 
-  const t1 = TEAM_COLORS[team1Index];
-  const t2 = TEAM_COLORS[team2Index];
+  const t1 = teams[team1Index];
+  const t2 = teams[team2Index];
   const timeDisplay = Math.ceil(matchState.timeLeft);
   const minutes = Math.floor(timeDisplay / 60);
   const seconds = timeDisplay % 60;
@@ -96,10 +98,14 @@ export default function MatchView({ team1Index, team2Index, onMatchEnd }: MatchV
     <div className="w-full max-w-4xl mx-auto px-4">
       <div className="flex items-center justify-between mb-4 px-2">
         <div className="flex items-center gap-3">
-          <div
-            className="w-8 h-8 rounded-full shadow-lg"
-            style={{ backgroundColor: t1.fill, border: `2px solid ${t1.stroke}` }}
-          />
+          {t1.flag ? (
+            <span className="text-2xl">{t1.flag}</span>
+          ) : (
+            <div
+              className="w-8 h-8 rounded-full shadow-lg"
+              style={{ backgroundColor: t1.fill, border: `2px solid ${t1.stroke}` }}
+            />
+          )}
           <span className="text-xl font-bold text-white">{t1.name}</span>
         </div>
 
@@ -118,14 +124,18 @@ export default function MatchView({ team1Index, team2Index, onMatchEnd }: MatchV
 
         <div className="flex items-center gap-3">
           <span className="text-xl font-bold text-white">{t2.name}</span>
-          <div
-            className="w-8 h-8 rounded-full shadow-lg"
-            style={{ backgroundColor: t2.fill, border: `2px solid ${t2.stroke}` }}
-          />
+          {t2.flag ? (
+            <span className="text-2xl">{t2.flag}</span>
+          ) : (
+            <div
+              className="w-8 h-8 rounded-full shadow-lg"
+              style={{ backgroundColor: t2.fill, border: `2px solid ${t2.stroke}` }}
+            />
+          )}
         </div>
       </div>
 
-      <GameCanvas matchState={matchState} team1Index={team1Index} team2Index={team2Index} />
+      <GameCanvas matchState={matchState} team1Index={team1Index} team2Index={team2Index} teams={teams} />
 
       {!started && (
         <div className="text-center mt-4">
@@ -141,8 +151,11 @@ export default function MatchView({ team1Index, team2Index, onMatchEnd }: MatchV
       {matchState.isFinished && matchState.winner !== null && (
         <div className="text-center mt-4 animate-in fade-in duration-500">
           <div className="text-2xl font-bold">
-            <span style={{ color: TEAM_COLORS[matchState.winner === 0 ? team1Index : team2Index].fill }}>
-              {TEAM_COLORS[matchState.winner === 0 ? team1Index : team2Index].name}
+            {teams[matchState.winner === 0 ? team1Index : team2Index].flag && (
+              <span className="mr-2">{teams[matchState.winner === 0 ? team1Index : team2Index].flag}</span>
+            )}
+            <span style={{ color: teams[matchState.winner === 0 ? team1Index : team2Index].fill }}>
+              {teams[matchState.winner === 0 ? team1Index : team2Index].name}
             </span>{" "}
             <span className="text-white">wins!</span>
           </div>
