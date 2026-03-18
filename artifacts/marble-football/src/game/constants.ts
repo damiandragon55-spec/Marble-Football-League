@@ -106,14 +106,14 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
   { name: "Atlético", fill: "#CB3524", stroke: "#272E61", label: "ATM", players: [
     "Oblak", "Savić", "Giménez", "Hermoso", "Llorente", "Koke", "De Paul", "Barrios", "Griezmann", "Correa", "Morata",
   ]},
-  { name: "Ajax", fill: "#FFFFFF", stroke: "#C8102E", label: "AJX", players: [
-    "Pasveer", "Rensch", "Timber", "Bassey", "Blind", "Berghuis", "Taylor", "Klaassen", "Bergwijn", "Brobbey", "Kudus",
+  { name: "Man United", fill: "#DA291C", stroke: "#8B0000", label: "MUN", players: [
+    "Onana", "Dalot", "Varane", "Martínez", "Shaw", "Casemiro", "Bruno", "Mount", "Garnacho", "Rashford", "Hojlund",
   ]},
   { name: "Benfica", fill: "#FF0000", stroke: "#8B0000", label: "SLB", players: [
     "Trubin", "Bah", "Araújo", "Otamendi", "Grimaldo", "Florentino", "João Mário", "Kökcü", "Di María", "Rafa", "Neres",
   ]},
-  { name: "Porto", fill: "#003893", stroke: "#001F4E", label: "FCP", players: [
-    "Diogo Costa", "João Mário", "Pepe", "David Carmo", "Wendell", "Alan Varela", "Nico", "Pepê", "Galeno", "Evanilson", "Taremi",
+  { name: "Tottenham", fill: "#FFFFFF", stroke: "#132257", label: "TOT", players: [
+    "Vicario", "Porro", "Romero", "Van de Ven", "Udogie", "Bissouma", "Maddison", "Kulusevski", "Johnson", "Richarlison", "Son",
   ]},
 ];
 
