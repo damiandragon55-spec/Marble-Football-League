@@ -12,9 +12,9 @@ export const FRICTION = 0.992;
 export const BALL_FRICTION = 0.995;
 export const MARBLE_SPEED = 2.5;
 export const KICK_FORCE = 6;
-export const WALL_BOUNCE = 0.7;
-export const MARBLE_BOUNCE = 0.8;
-export const BALL_MARBLE_BOUNCE = 1.3;
+export const WALL_BOUNCE = 1.0;
+export const MARBLE_BOUNCE = 1.0;
+export const BALL_MARBLE_BOUNCE = 1.0;
 export const GOAL_FLASH_DURATION = 60;
 
 export const TEAM_COLORS: TeamColor[] = [
