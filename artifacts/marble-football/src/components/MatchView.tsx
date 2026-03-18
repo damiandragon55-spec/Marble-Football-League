@@ -9,50 +9,81 @@ interface MatchViewProps {
   team1Index: number;
   team2Index: number;
   teams: TeamDef[];
-  onMatchEnd: (winnerTeamIndex: number) => void;
+  homeTeamIndex: number;
+  allowGoldenGoal: boolean;
+  goldenGoalFromStart: boolean;
+  legLabel: string | null;
+  aggregateScores: [number, number] | null;
+  onLegEnd: (scores: [number, number]) => void;
 }
 
-export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }: MatchViewProps) {
-  const [matchState, setMatchState] = useState<MatchState>(() => createInitialState());
-  const stateRef = useRef(matchState);
+export default function MatchView({
+  team1Index,
+  team2Index,
+  teams,
+  homeTeamIndex,
+  allowGoldenGoal,
+  goldenGoalFromStart,
+  legLabel,
+  aggregateScores,
+  onLegEnd,
+}: MatchViewProps) {
+  const [matchState, setMatchState] = useState<MatchState>(() => createInitialState(homeTeamIndex));
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const frameRef = useRef<number>(0);
   const startTimeRef = useRef<number>(0);
   const [started, setStarted] = useState(false);
-
-  stateRef.current = matchState;
+  const endedRef = useRef(false);
 
   const startMatch = useCallback(() => {
-    const initial = createInitialState();
+    const initial = createInitialState(homeTeamIndex);
     initial.isRunning = true;
-    initial.timeLeft = MATCH_DURATION;
+
+    if (goldenGoalFromStart) {
+      initial.timeLeft = 0;
+      initial.isGoldenGoal = true;
+    } else {
+      initial.timeLeft = MATCH_DURATION;
+    }
+
     setMatchState(initial);
-    stateRef.current = initial;
     setStarted(true);
+    endedRef.current = false;
     startTimeRef.current = Date.now();
 
-    timerRef.current = setInterval(() => {
-      const elapsed = (Date.now() - startTimeRef.current) / 1000;
-      const remaining = Math.max(0, MATCH_DURATION - elapsed);
+    if (!goldenGoalFromStart) {
+      timerRef.current = setInterval(() => {
+        const elapsed = (Date.now() - startTimeRef.current) / 1000;
+        const remaining = Math.max(0, MATCH_DURATION - elapsed);
 
-      setMatchState((prev) => {
-        if (prev.isFinished) return prev;
-        if (remaining <= 0 && !prev.isGoldenGoal) {
-          if (prev.scores[0] !== prev.scores[1]) {
+        setMatchState((prev) => {
+          if (prev.isFinished) return prev;
+          if (remaining <= 0 && !prev.isGoldenGoal) {
+            if (prev.scores[0] !== prev.scores[1]) {
+              return {
+                ...prev,
+                timeLeft: 0,
+                isFinished: true,
+                isRunning: false,
+                winner: prev.scores[0] > prev.scores[1] ? 0 : 1,
+              };
+            }
+            if (allowGoldenGoal) {
+              return { ...prev, timeLeft: 0, isGoldenGoal: true };
+            }
             return {
               ...prev,
               timeLeft: 0,
               isFinished: true,
               isRunning: false,
-              winner: prev.scores[0] > prev.scores[1] ? 0 : 1,
+              winner: null,
             };
           }
-          return { ...prev, timeLeft: 0, isGoldenGoal: true };
-        }
-        return { ...prev, timeLeft: remaining };
-      });
-    }, 100);
-  }, []);
+          return { ...prev, timeLeft: remaining };
+        });
+      }, 100);
+    }
+  }, [homeTeamIndex, allowGoldenGoal, goldenGoalFromStart]);
 
   useEffect(() => {
     if (!started) return;
@@ -60,7 +91,7 @@ export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }:
     const loop = () => {
       setMatchState((prev) => {
         if (prev.isFinished) return prev;
-        return { ...stepPhysics(prev) };
+        return { ...stepPhysics(prev, homeTeamIndex) };
       });
       frameRef.current = requestAnimationFrame(loop);
     };
@@ -70,16 +101,17 @@ export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }:
     return () => {
       if (frameRef.current) cancelAnimationFrame(frameRef.current);
     };
-  }, [started]);
+  }, [started, homeTeamIndex]);
 
   useEffect(() => {
-    if (matchState.isFinished && matchState.winner !== null) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      const winnerTeam = matchState.winner === 0 ? team1Index : team2Index;
-      const timeout = setTimeout(() => onMatchEnd(winnerTeam), 2000);
-      return () => clearTimeout(timeout);
-    }
-  }, [matchState.isFinished, matchState.winner, team1Index, team2Index, onMatchEnd]);
+    if (!matchState.isFinished || endedRef.current) return;
+    endedRef.current = true;
+    if (timerRef.current) clearInterval(timerRef.current);
+    const timeout = setTimeout(() => {
+      onLegEnd([matchState.scores[0], matchState.scores[1]]);
+    }, 2500);
+    return () => clearTimeout(timeout);
+  }, [matchState.isFinished, matchState.scores, onLegEnd]);
 
   useEffect(() => {
     return () => {
@@ -94,8 +126,29 @@ export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }:
   const minutes = Math.floor(timeDisplay / 60);
   const seconds = timeDisplay % 60;
 
+  const homeLabel = homeTeamIndex === 0 ? t1.name : homeTeamIndex === 1 ? t2.name : null;
+
   return (
     <div className="w-full max-w-4xl mx-auto px-4">
+      {legLabel && (
+        <div className="text-center mb-2">
+          <span className="text-sm font-semibold px-3 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">
+            {legLabel}
+            {homeLabel && (
+              <span className="text-yellow-400 ml-2">({homeLabel} home)</span>
+            )}
+          </span>
+        </div>
+      )}
+
+      {aggregateScores && (
+        <div className="text-center mb-2">
+          <span className="text-xs text-gray-400">
+            Aggregate: {aggregateScores[0]} - {aggregateScores[1]}
+          </span>
+        </div>
+      )}
+
       <div className="flex items-center justify-between mb-4 px-2">
         <div className="flex items-center gap-3">
           {t1.flag ? (
@@ -106,7 +159,12 @@ export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }:
               style={{ backgroundColor: t1.fill, border: `2px solid ${t1.stroke}` }}
             />
           )}
-          <span className="text-xl font-bold text-white">{t1.name}</span>
+          <div>
+            <span className="text-xl font-bold text-white">{t1.name}</span>
+            {homeTeamIndex === 0 && (
+              <span className="ml-2 text-xs text-yellow-400">(H)</span>
+            )}
+          </div>
         </div>
 
         <div className="text-center">
@@ -117,13 +175,18 @@ export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }:
             {matchState.isGoldenGoal
               ? "GOLDEN GOAL"
               : matchState.isFinished
-              ? "FULL TIME"
+              ? (matchState.winner === null ? "DRAW" : "FULL TIME")
               : `${minutes}:${seconds.toString().padStart(2, "0")}`}
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xl font-bold text-white">{t2.name}</span>
+          <div>
+            {homeTeamIndex === 1 && (
+              <span className="mr-2 text-xs text-yellow-400">(H)</span>
+            )}
+            <span className="text-xl font-bold text-white">{t2.name}</span>
+          </div>
           {t2.flag ? (
             <span className="text-2xl">{t2.flag}</span>
           ) : (
@@ -148,17 +211,23 @@ export default function MatchView({ team1Index, team2Index, teams, onMatchEnd }:
         </div>
       )}
 
-      {matchState.isFinished && matchState.winner !== null && (
+      {matchState.isFinished && (
         <div className="text-center mt-4 animate-in fade-in duration-500">
-          <div className="text-2xl font-bold">
-            {teams[matchState.winner === 0 ? team1Index : team2Index].flag && (
-              <span className="mr-2">{teams[matchState.winner === 0 ? team1Index : team2Index].flag}</span>
-            )}
-            <span style={{ color: teams[matchState.winner === 0 ? team1Index : team2Index].fill }}>
-              {teams[matchState.winner === 0 ? team1Index : team2Index].name}
-            </span>{" "}
-            <span className="text-white">wins!</span>
-          </div>
+          {matchState.winner !== null ? (
+            <div className="text-2xl font-bold">
+              {teams[matchState.winner === 0 ? team1Index : team2Index].flag && (
+                <span className="mr-2">{teams[matchState.winner === 0 ? team1Index : team2Index].flag}</span>
+              )}
+              <span style={{ color: teams[matchState.winner === 0 ? team1Index : team2Index].fill }}>
+                {teams[matchState.winner === 0 ? team1Index : team2Index].name}
+              </span>{" "}
+              <span className="text-white">wins{legLabel ? " this leg!" : "!"}</span>
+            </div>
+          ) : (
+            <div className="text-2xl font-bold text-gray-300">
+              Draw!
+            </div>
+          )}
         </div>
       )}
     </div>

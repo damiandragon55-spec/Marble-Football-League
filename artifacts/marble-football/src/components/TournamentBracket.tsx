@@ -1,5 +1,6 @@
 import type { TournamentState } from "@/game/types";
 import type { TeamDef } from "@/game/constants";
+import { needsTwoLegs } from "@/game/tournament";
 
 interface TournamentBracketProps {
   tournament: TournamentState;
@@ -18,6 +19,8 @@ export default function TournamentBracket({
 }: TournamentBracketProps) {
   const isCurrentMatch = (roundIdx: number, matchIdx: number) =>
     roundIdx === tournament.currentRound && matchIdx === tournament.currentMatch && !tournament.isComplete;
+
+  const twoLeg = needsTwoLegs(tournament);
 
   return (
     <div className="w-full max-w-5xl mx-auto p-4">
@@ -71,6 +74,28 @@ export default function TournamentBracket({
                   const t2 = teams[match.team2Index];
                   const hasWinner = match.winner !== null;
                   const winner = match.winner;
+
+                  const hasLeg1 = match.leg1Scores !== null;
+                  const hasLeg2 = match.leg2Scores !== null;
+
+                  let aggStr = "";
+                  if (hasWinner && hasLeg1 && hasLeg2) {
+                    const a1 = match.leg1Scores![0] + match.leg2Scores![0];
+                    const a2 = match.leg1Scores![1] + match.leg2Scores![1];
+                    aggStr = `(${a1}-${a2} agg)`;
+                  }
+
+                  let buttonLabel = "Start Match";
+                  if (isCurrent && twoLeg) {
+                    if (tournament.currentLeg === 1) {
+                      buttonLabel = "Play Leg 1";
+                    } else {
+                      buttonLabel = "Play Leg 2";
+                    }
+                  }
+                  if (isCurrent && roundIdx === 3 && tournament.isTwoLeg) {
+                    buttonLabel = "Play Final";
+                  }
 
                   return (
                     <div
@@ -131,12 +156,22 @@ export default function TournamentBracket({
                         </div>
                       </div>
 
+                      {aggStr && (
+                        <div className="text-center text-[10px] text-gray-400 mt-1">{aggStr}</div>
+                      )}
+
+                      {hasLeg1 && !hasWinner && (
+                        <div className="text-center text-[10px] text-gray-400 mt-1">
+                          Leg 1: {match.leg1Scores![0]}-{match.leg1Scores![1]}
+                        </div>
+                      )}
+
                       {isCurrent && !tournament.isMatchActive && (
                         <button
                           onClick={onStartMatch}
                           className="w-full mt-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded text-xs transition-colors"
                         >
-                          Start Bracket
+                          {buttonLabel}
                         </button>
                       )}
                     </div>

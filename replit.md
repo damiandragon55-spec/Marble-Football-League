@@ -40,22 +40,23 @@ artifacts-monorepo/
 
 Frontend-only React + Vite game at `artifacts/marble-football/`. Features:
 
-- **16 marble teams** with distinct colors competing in a single-elimination tournament
-- **Tournament bracket** system: 8 initial matches → quarter finals → semi finals → final
-- **Physics-based gameplay**: HTML5 Canvas with circle collision, wall bouncing, ball kicking
-- **AI marbles**: 11 per team that chase the ball and try to kick it toward the opponent's goal
+- **16 teams** competing in a single-elimination tournament bracket
+- **Three modes**: Coloured Marbles, Country Flags, UEFA Champions League
+- **Physics-based gameplay**: HTML5 Canvas with Newtonian elastic collisions, goalkeeper AI
 - **Match rules**: 90-second timer, golden goal on ties, automatic bracket advancement
+- **Champions League two-leg format**: Rounds before the final use two legs with home/away advantage (home marbles 30% faster), aggregate scoring, and golden goal only if aggregate is tied after both legs. The final is a single neutral match.
 - **Auto-restart**: After the champion is crowned, a "New Tournament" button shuffles and starts fresh
 
 Key files:
-- `src/game/types.ts` - Type definitions
-- `src/game/constants.ts` - Colors, physics constants, field dimensions
-- `src/game/physics.ts` - Physics engine (collision, AI, wall bounce, goal detection)
-- `src/game/tournament.ts` - Tournament bracket logic (shuffle, advance, track rounds)
+- `src/game/types.ts` - Type definitions (MatchState, MatchPairing with leg scores, TournamentState)
+- `src/game/constants.ts` - Team definitions (MARBLE_TEAMS, COUNTRY_TEAMS, CHAMPIONS_TEAMS), physics constants
+- `src/game/physics.ts` - Physics engine (collision, goalkeeper AI, wall bounce, goal detection, home advantage via speedMultiplier)
+- `src/game/tournament.ts` - Tournament bracket logic (shuffle, advance, two-leg flow with recordLeg1/advanceTournament)
 - `src/components/GameCanvas.tsx` - HTML5 Canvas renderer for the football field
-- `src/components/MatchView.tsx` - Match UI (scores, timer, golden goal, kick off)
-- `src/components/TournamentBracket.tsx` - Tournament bracket display with start buttons
-- `src/App.tsx` - Main app component orchestrating tournament and match states
+- `src/components/MatchView.tsx` - Match UI (scores, timer, golden goal, leg labels, aggregate display, home indicator)
+- `src/components/TournamentBracket.tsx` - Tournament bracket display with leg-aware buttons and aggregate scores
+- `src/components/ModeSelect.tsx` - Mode selection screen (3 tournament types)
+- `src/App.tsx` - Main app: orchestrates mode selection, two-leg flow, and tournament state
 
 ## TypeScript & Composite Projects
 

@@ -32,9 +32,9 @@ function randomInRange(min: number, max: number): number {
   return min + Math.random() * (max - min);
 }
 
-function randomDirection(): Vec2 {
+function randomDirection(speedMultiplier: number = 1): Vec2 {
   const angle = Math.random() * Math.PI * 2;
-  const speed = MARBLE_SPEED * (1.5 + Math.random() * 1.5);
+  const speed = MARBLE_SPEED * (1.5 + Math.random() * 1.5) * speedMultiplier;
   return { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed };
 }
 
@@ -44,11 +44,14 @@ const goalCenterY = FIELD_HEIGHT / 2;
 
 let frameCount = 0;
 
-export function createInitialState(): MatchState {
+export function createInitialState(homeTeamIndex: number = -1): MatchState {
   const marbles: Marble[] = [];
   frameCount = 0;
 
   for (let t = 0; t < 2; t++) {
+    const isHome = t === homeTeamIndex;
+    const speedMult = homeTeamIndex === -1 ? 1 : isHome ? 1.3 : 1.0;
+
     for (let i = 0; i < MARBLES_PER_TEAM; i++) {
       const isLeft = t === 0;
       const isGK = i === 0;
@@ -65,7 +68,7 @@ export function createInitialState(): MatchState {
         const xMax = isLeft ? FIELD_WIDTH / 2 - 20 : FIELD_WIDTH - GOAL_WIDTH - 50;
         x = randomInRange(xMin, xMax);
         y = randomInRange(MARBLE_RADIUS + 10, FIELD_HEIGHT - MARBLE_RADIUS - 10);
-        vel = randomDirection();
+        vel = randomDirection(speedMult);
       }
 
       marbles.push({
@@ -210,12 +213,14 @@ function checkGoal(ball: Ball): number | null {
   return null;
 }
 
-function resetAfterGoal(state: MatchState) {
+function resetAfterGoal(state: MatchState, homeTeamIndex: number = -1) {
   state.ball.pos = { x: FIELD_WIDTH / 2, y: FIELD_HEIGHT / 2 };
   state.ball.vel = { x: 0, y: 0 };
 
   state.marbles.forEach((m) => {
     const isLeft = m.teamIndex === 0;
+    const isHome = m.teamIndex === homeTeamIndex;
+    const speedMult = homeTeamIndex === -1 ? 1 : isHome ? 1.3 : 1.0;
 
     if (m.isGoalkeeper) {
       m.pos.x = isLeft ? GOAL_WIDTH + 22 : FIELD_WIDTH - GOAL_WIDTH - 22;
@@ -226,12 +231,12 @@ function resetAfterGoal(state: MatchState) {
       const xMax = isLeft ? FIELD_WIDTH / 2 - 20 : FIELD_WIDTH - GOAL_WIDTH - 50;
       m.pos.x = randomInRange(xMin, xMax);
       m.pos.y = randomInRange(MARBLE_RADIUS + 10, FIELD_HEIGHT - MARBLE_RADIUS - 10);
-      m.vel = randomDirection();
+      m.vel = randomDirection(speedMult);
     }
   });
 }
 
-export function stepPhysics(state: MatchState): MatchState {
+export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): MatchState {
   if (!state.isRunning || state.isFinished) return state;
 
   frameCount++;
@@ -245,7 +250,7 @@ export function stepPhysics(state: MatchState): MatchState {
         state.winner = state.lastGoalTeam;
         return state;
       }
-      resetAfterGoal(state);
+      resetAfterGoal(state, homeTeamIndex);
     }
     return state;
   }

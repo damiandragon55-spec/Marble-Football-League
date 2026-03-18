@@ -47,13 +47,17 @@ export interface MatchPairing {
   team1Index: number;
   team2Index: number;
   winner: number | null;
+  leg1Scores: [number, number] | null;
+  leg2Scores: [number, number] | null;
 }
 
 export interface TournamentState {
   rounds: MatchPairing[][];
   currentRound: number;
   currentMatch: number;
+  currentLeg: number;
   isMatchActive: boolean;
   isComplete: boolean;
   champion: number | null;
+  isTwoLeg: boolean;
 }

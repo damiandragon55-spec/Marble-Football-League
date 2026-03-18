@@ -9,7 +9,7 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-export function createTournament(): TournamentState {
+export function createTournament(isTwoLeg: boolean = false): TournamentState {
   const indices = shuffle(Array.from({ length: 16 }, (_, i) => i));
 
   const round1: MatchPairing[] = [];
@@ -18,6 +18,8 @@ export function createTournament(): TournamentState {
       team1Index: indices[i],
       team2Index: indices[i + 1],
       winner: null,
+      leg1Scores: null,
+      leg2Scores: null,
     });
   }
 
@@ -25,22 +27,46 @@ export function createTournament(): TournamentState {
     rounds: [round1, [], [], []],
     currentRound: 0,
     currentMatch: 0,
+    currentLeg: 1,
     isMatchActive: false,
     isComplete: false,
     champion: null,
+    isTwoLeg,
   };
+}
+
+export function isFinalRound(tournament: TournamentState): boolean {
+  return tournament.currentRound === 3;
+}
+
+export function needsTwoLegs(tournament: TournamentState): boolean {
+  return tournament.isTwoLeg && !isFinalRound(tournament);
+}
+
+export function recordLeg1(
+  tournament: TournamentState,
+  scores: [number, number]
+): TournamentState {
+  const t = { ...tournament, rounds: tournament.rounds.map((r) => [...r]) };
+  const match = { ...t.rounds[t.currentRound][t.currentMatch] };
+  match.leg1Scores = scores;
+  t.rounds[t.currentRound][t.currentMatch] = match;
+  t.currentLeg = 2;
+  t.isMatchActive = false;
+  return t;
 }
 
 export function advanceTournament(
   tournament: TournamentState,
-  matchWinner: number
+  matchWinner: number,
+  leg2Scores?: [number, number]
 ): TournamentState {
   const t = { ...tournament, rounds: tournament.rounds.map((r) => [...r]) };
 
-  t.rounds[t.currentRound][t.currentMatch] = {
-    ...t.rounds[t.currentRound][t.currentMatch],
-    winner: matchWinner,
-  };
+  const match = { ...t.rounds[t.currentRound][t.currentMatch] };
+  match.winner = matchWinner;
+  if (leg2Scores) match.leg2Scores = leg2Scores;
+  t.rounds[t.currentRound][t.currentMatch] = match;
 
   const currentRoundMatches = t.rounds[t.currentRound];
   const isRoundComplete = currentRoundMatches.every((m) => m.winner !== null);
@@ -57,6 +83,8 @@ export function advanceTournament(
           team1Index: winners[i],
           team2Index: winners[i + 1],
           winner: null,
+          leg1Scores: null,
+          leg2Scores: null,
         });
       }
       t.rounds[t.currentRound + 1] = nextRound;
@@ -67,6 +95,7 @@ export function advanceTournament(
     t.currentMatch++;
   }
 
+  t.currentLeg = 1;
   t.isMatchActive = false;
   return t;
 }

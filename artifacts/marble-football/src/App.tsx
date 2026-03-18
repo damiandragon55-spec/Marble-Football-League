@@ -1,7 +1,13 @@
 import { useState, useCallback } from "react";
 import type { TournamentState } from "@/game/types";
 import { type TeamMode, type TeamDef, getTeams } from "@/game/constants";
-import { createTournament, advanceTournament, getCurrentMatch } from "@/game/tournament";
+import {
+  createTournament,
+  advanceTournament,
+  recordLeg1,
+  getCurrentMatch,
+  needsTwoLegs,
+} from "@/game/tournament";
 import TournamentBracket from "@/components/TournamentBracket";
 import MatchView from "@/components/MatchView";
 import ModeSelect from "@/components/ModeSelect";
@@ -15,7 +21,7 @@ function App() {
     const t = getTeams(selectedMode);
     setMode(selectedMode);
     setTeams(t);
-    setTournament(createTournament());
+    setTournament(createTournament(selectedMode === "champions"));
   }, []);
 
   const handleBackToMenu = useCallback(() => {
@@ -29,18 +35,95 @@ function App() {
   }
 
   const currentMatch = getCurrentMatch(tournament);
+  const twoLeg = needsTwoLegs(tournament);
+  const isLeg1 = twoLeg && tournament.currentLeg === 1;
+  const isLeg2 = twoLeg && tournament.currentLeg === 2;
 
   const handleStartMatch = () => {
     setTournament((prev) => prev ? { ...prev, isMatchActive: true } : prev);
   };
 
-  const handleMatchEnd = (winnerTeamIndex: number) => {
-    setTournament((prev) => prev ? advanceTournament(prev, winnerTeamIndex) : prev);
+  const handleLegEnd = (scores: [number, number]) => {
+    if (!tournament || !currentMatch) return;
+
+    if (isLeg1) {
+      setTournament((prev) => prev ? recordLeg1(prev, scores) : prev);
+    } else if (isLeg2) {
+      if (currentMatch.leg2Scores) {
+        const ggWinner = scores[0] > scores[1] ? currentMatch.team1Index : currentMatch.team2Index;
+        setTournament((prev) => prev ? advanceTournament(prev, ggWinner, currentMatch.leg2Scores!) : prev);
+        return;
+      }
+
+      const leg1 = currentMatch.leg1Scores!;
+      const agg1 = leg1[0] + scores[0];
+      const agg2 = leg1[1] + scores[1];
+
+      if (agg1 === agg2) {
+        setTournament((prev) => {
+          if (!prev) return prev;
+          const match = { ...prev.rounds[prev.currentRound][prev.currentMatch] };
+          match.leg2Scores = scores;
+          const rounds = prev.rounds.map((r) => [...r]);
+          rounds[prev.currentRound][prev.currentMatch] = match;
+          return { ...prev, rounds, isMatchActive: true };
+        });
+        return;
+      }
+
+      const winner = agg1 > agg2 ? currentMatch.team1Index : currentMatch.team2Index;
+      setTournament((prev) => prev ? advanceTournament(prev, winner, scores) : prev);
+    } else {
+      const winner = scores[0] > scores[1]
+        ? currentMatch.team1Index
+        : scores[1] > scores[0]
+        ? currentMatch.team2Index
+        : null;
+
+      if (winner !== null) {
+        setTournament((prev) => prev ? advanceTournament(prev, winner) : prev);
+      }
+    }
   };
 
   const handleNewTournament = () => {
-    setTournament(createTournament());
+    setTournament(createTournament(mode === "champions"));
   };
+
+  let legLabel: string | null = null;
+  let homeTeamIndex = -1;
+  let allowGoldenGoal = true;
+  let goldenGoalFromStart = false;
+  let aggregateScores: [number, number] | null = null;
+
+  if (twoLeg && currentMatch) {
+    if (isLeg1) {
+      legLabel = "Leg 1 of 2";
+      homeTeamIndex = 0;
+      allowGoldenGoal = false;
+    } else if (isLeg2) {
+      legLabel = "Leg 2 of 2";
+      homeTeamIndex = 1;
+
+      if (currentMatch.leg1Scores) {
+        aggregateScores = [...currentMatch.leg1Scores];
+
+        if (currentMatch.leg2Scores) {
+          aggregateScores[0] += currentMatch.leg2Scores[0];
+          aggregateScores[1] += currentMatch.leg2Scores[1];
+          goldenGoalFromStart = true;
+          allowGoldenGoal = true;
+          legLabel = "Golden Goal — Aggregate Tied";
+        } else {
+          allowGoldenGoal = false;
+        }
+      }
+    }
+  }
+
+  const matchKey = twoLeg
+    ? `${tournament.currentRound}-${tournament.currentMatch}-leg${tournament.currentLeg}-${currentMatch?.leg2Scores ? "gg" : ""}`
+    : `${tournament.currentRound}-${tournament.currentMatch}`;
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -61,13 +144,31 @@ function App() {
 
       {tournament.isMatchActive && currentMatch ? (
         <MatchView
-          key={`${tournament.currentRound}-${tournament.currentMatch}`}
+          key={matchKey}
           team1Index={currentMatch.team1Index}
           team2Index={currentMatch.team2Index}
           teams={teams}
-          onMatchEnd={handleMatchEnd}
+          homeTeamIndex={homeTeamIndex}
+          allowGoldenGoal={allowGoldenGoal}
+          goldenGoalFromStart={goldenGoalFromStart}
+          legLabel={legLabel}
+          aggregateScores={aggregateScores}
+          onLegEnd={handleLegEnd}
         />
       ) : null}
+
+      {!tournament.isMatchActive && isLeg2 && currentMatch?.leg1Scores && (
+        <div className="text-center py-6">
+          <div className="text-lg text-gray-300 mb-2">
+            Leg 1 Result: <span className="font-bold text-white">
+              {teams[currentMatch.team1Index].name} {currentMatch.leg1Scores[0]} - {currentMatch.leg1Scores[1]} {teams[currentMatch.team2Index].name}
+            </span>
+          </div>
+          <div className="text-sm text-gray-400 mb-4">
+            Now {teams[currentMatch.team2Index].name} plays at home
+          </div>
+        </div>
+      )}
 
       <div className={tournament.isMatchActive ? "mt-8" : ""}>
         <TournamentBracket
