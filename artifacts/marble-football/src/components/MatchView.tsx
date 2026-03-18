@@ -126,7 +126,11 @@ export default function MatchView({
   const minutes = Math.floor(timeDisplay / 60);
   const seconds = timeDisplay % 60;
 
-  const homeLabel = homeTeamIndex === 0 ? t1.name : homeTeamIndex === 1 ? t2.name : null;
+  const liveAgg: [number, number] | null = aggregateScores
+    ? [aggregateScores[0] + matchState.scores[0], aggregateScores[1] + matchState.scores[1]]
+    : legLabel
+    ? [matchState.scores[0], matchState.scores[1]]
+    : null;
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4">
@@ -134,17 +138,6 @@ export default function MatchView({
         <div className="text-center mb-2">
           <span className="text-sm font-semibold px-3 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700">
             {legLabel}
-            {homeLabel && (
-              <span className="text-yellow-400 ml-2">({homeLabel} home)</span>
-            )}
-          </span>
-        </div>
-      )}
-
-      {aggregateScores && (
-        <div className="text-center mb-2">
-          <span className="text-xs text-gray-400">
-            Aggregate: {aggregateScores[0]} - {aggregateScores[1]}
           </span>
         </div>
       )}
@@ -171,6 +164,11 @@ export default function MatchView({
           <div className="text-5xl font-mono font-bold text-white">
             {matchState.scores[0]} - {matchState.scores[1]}
           </div>
+          {liveAgg && (
+            <div className="text-sm font-mono text-cyan-400 mt-0.5">
+              Agg: {liveAgg[0]} - {liveAgg[1]}
+            </div>
+          )}
           <div className={`text-lg font-mono mt-1 ${matchState.isGoldenGoal ? "text-yellow-400 animate-pulse" : "text-gray-300"}`}>
             {matchState.isGoldenGoal
               ? "GOLDEN GOAL"
