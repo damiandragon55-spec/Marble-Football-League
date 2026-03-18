@@ -49,21 +49,23 @@ function App() {
     if (isLeg1) {
       setTournament((prev) => prev ? recordLeg1(prev, scores) : prev);
     } else if (isLeg2) {
+      const normalizedScores: [number, number] = [scores[1], scores[0]];
+
       if (currentMatch.leg2Scores) {
-        const ggWinner = scores[0] > scores[1] ? currentMatch.team1Index : currentMatch.team2Index;
+        const ggWinner = scores[0] > scores[1] ? currentMatch.team2Index : currentMatch.team1Index;
         setTournament((prev) => prev ? advanceTournament(prev, ggWinner, currentMatch.leg2Scores!) : prev);
         return;
       }
 
       const leg1 = currentMatch.leg1Scores!;
-      const agg1 = leg1[0] + scores[0];
-      const agg2 = leg1[1] + scores[1];
+      const agg1 = leg1[0] + normalizedScores[0];
+      const agg2 = leg1[1] + normalizedScores[1];
 
       if (agg1 === agg2) {
         setTournament((prev) => {
           if (!prev) return prev;
           const match = { ...prev.rounds[prev.currentRound][prev.currentMatch] };
-          match.leg2Scores = scores;
+          match.leg2Scores = normalizedScores;
           const rounds = prev.rounds.map((r) => [...r]);
           rounds[prev.currentRound][prev.currentMatch] = match;
           return { ...prev, rounds, isMatchActive: true };
@@ -72,7 +74,7 @@ function App() {
       }
 
       const winner = agg1 > agg2 ? currentMatch.team1Index : currentMatch.team2Index;
-      setTournament((prev) => prev ? advanceTournament(prev, winner, scores) : prev);
+      setTournament((prev) => prev ? advanceTournament(prev, winner, normalizedScores) : prev);
     } else {
       const winner = scores[0] > scores[1]
         ? currentMatch.team1Index
@@ -91,10 +93,13 @@ function App() {
   };
 
   let legLabel: string | null = null;
-  let homeTeamIndex = -1;
   let allowGoldenGoal = true;
   let goldenGoalFromStart = false;
   let aggregateScores: [number, number] | null = null;
+
+  let displayTeam1 = currentMatch?.team1Index ?? 0;
+  let displayTeam2 = currentMatch?.team2Index ?? 0;
+  let homeTeamIndex = -1;
 
   if (twoLeg && currentMatch) {
     if (isLeg1) {
@@ -102,15 +107,18 @@ function App() {
       homeTeamIndex = 0;
       allowGoldenGoal = false;
     } else if (isLeg2) {
+      displayTeam1 = currentMatch.team2Index;
+      displayTeam2 = currentMatch.team1Index;
+      homeTeamIndex = 0;
+
       legLabel = "Leg 2 of 2";
-      homeTeamIndex = 1;
 
       if (currentMatch.leg1Scores) {
-        aggregateScores = [...currentMatch.leg1Scores];
+        aggregateScores = [currentMatch.leg1Scores[1], currentMatch.leg1Scores[0]];
 
         if (currentMatch.leg2Scores) {
-          aggregateScores[0] += currentMatch.leg2Scores[0];
-          aggregateScores[1] += currentMatch.leg2Scores[1];
+          aggregateScores[0] += currentMatch.leg2Scores[1];
+          aggregateScores[1] += currentMatch.leg2Scores[0];
           goldenGoalFromStart = true;
           allowGoldenGoal = true;
           legLabel = "Golden Goal — Aggregate Tied";
@@ -145,8 +153,8 @@ function App() {
       {tournament.isMatchActive && currentMatch ? (
         <MatchView
           key={matchKey}
-          team1Index={currentMatch.team1Index}
-          team2Index={currentMatch.team2Index}
+          team1Index={displayTeam1}
+          team2Index={displayTeam2}
           teams={teams}
           homeTeamIndex={homeTeamIndex}
           allowGoldenGoal={allowGoldenGoal}
