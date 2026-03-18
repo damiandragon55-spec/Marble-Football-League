@@ -25,6 +25,7 @@ export interface TeamDef {
   stroke: string;
   label?: string;
   flag?: string;
+  players?: string[];
 }
 
 export const MARBLE_TEAMS: TeamDef[] = [
@@ -66,22 +67,54 @@ export const COUNTRY_TEAMS: TeamDef[] = [
 ];
 
 export const CHAMPIONS_TEAMS: TeamDef[] = [
-  { name: "Real Madrid", fill: "#FFFFFF", stroke: "#D4AF37", label: "RMA" },
-  { name: "Barcelona", fill: "#A50044", stroke: "#004D98", label: "BAR" },
-  { name: "Man City", fill: "#6CABDD", stroke: "#1C2C5B", label: "MCI" },
-  { name: "Bayern Munich", fill: "#DC052D", stroke: "#8B0000", label: "BAY" },
-  { name: "Liverpool", fill: "#C8102E", stroke: "#8B0000", label: "LIV" },
-  { name: "PSG", fill: "#004170", stroke: "#002040", label: "PSG" },
-  { name: "Juventus", fill: "#1a1a1a", stroke: "#000000", label: "JUV" },
-  { name: "AC Milan", fill: "#FB090B", stroke: "#1A1A1A", label: "ACM" },
-  { name: "Inter Milan", fill: "#0068A8", stroke: "#1A1A1A", label: "INT" },
-  { name: "Chelsea", fill: "#034694", stroke: "#001F3F", label: "CHE" },
-  { name: "Arsenal", fill: "#EF0107", stroke: "#9C1B1F", label: "ARS" },
-  { name: "Dortmund", fill: "#FDE100", stroke: "#1A1A1A", label: "BVB" },
-  { name: "Atlético", fill: "#CB3524", stroke: "#272E61", label: "ATM" },
-  { name: "Ajax", fill: "#FFFFFF", stroke: "#C8102E", label: "AJX" },
-  { name: "Benfica", fill: "#FF0000", stroke: "#8B0000", label: "SLB" },
-  { name: "Porto", fill: "#003893", stroke: "#001F4E", label: "FCP" },
+  { name: "Real Madrid", fill: "#FFFFFF", stroke: "#D4AF37", label: "RMA", players: [
+    "Courtois", "Carvajal", "Militão", "Rüdiger", "Mendy", "Valverde", "Camavinga", "Modrić", "Bellingham", "Vinícius Jr", "Mbappé",
+  ]},
+  { name: "Barcelona", fill: "#A50044", stroke: "#004D98", label: "BAR", players: [
+    "ter Stegen", "Koundé", "Araújo", "Cubarsí", "Baldé", "Pedri", "de Jong", "Gavi", "Raphinha", "Yamal", "Lewandowski",
+  ]},
+  { name: "Man City", fill: "#6CABDD", stroke: "#1C2C5B", label: "MCI", players: [
+    "Ederson", "Walker", "Dias", "Stones", "Gvardiol", "Rodri", "De Bruyne", "Silva", "Foden", "Grealish", "Haaland",
+  ]},
+  { name: "Bayern Munich", fill: "#DC052D", stroke: "#8B0000", label: "BAY", players: [
+    "Neuer", "Kimmich", "Upamecano", "Kim", "Davies", "Goretzka", "Müller", "Musiala", "Sané", "Gnabry", "Kane",
+  ]},
+  { name: "Liverpool", fill: "#C8102E", stroke: "#8B0000", label: "LIV", players: [
+    "Alisson", "Alexander-Arnold", "Van Dijk", "Konaté", "Robertson", "Mac Allister", "Szoboszlai", "Gravenberch", "Salah", "Díaz", "Núñez",
+  ]},
+  { name: "PSG", fill: "#004170", stroke: "#002040", label: "PSG", players: [
+    "Donnarumma", "Hakimi", "Marquinhos", "Skriniar", "Mendes", "Vitinha", "Zaire-Emery", "Ruiz", "Dembélé", "Barcola", "Kolo Muani",
+  ]},
+  { name: "Juventus", fill: "#1a1a1a", stroke: "#000000", label: "JUV", players: [
+    "Szczęsny", "Danilo", "Bremer", "Gatti", "Cambiaso", "Locatelli", "Rabiot", "Chiesa", "Yıldız", "Vlahović", "Milik",
+  ]},
+  { name: "AC Milan", fill: "#FB090B", stroke: "#1A1A1A", label: "ACM", players: [
+    "Maignan", "Calabria", "Tomori", "Thiaw", "Hernández", "Bennacer", "Reijnders", "Loftus-Cheek", "Pulisic", "Leão", "Giroud",
+  ]},
+  { name: "Inter Milan", fill: "#0068A8", stroke: "#1A1A1A", label: "INT", players: [
+    "Sommer", "Dumfries", "Bastoni", "Acerbi", "Dimarco", "Barella", "Çalhanoğlu", "Mkhitaryan", "Thuram", "Martínez", "Sánchez",
+  ]},
+  { name: "Chelsea", fill: "#034694", stroke: "#001F3F", label: "CHE", players: [
+    "Sánchez", "James", "Silva", "Colwill", "Cucurella", "Enzo", "Caicedo", "Palmer", "Sterling", "Mudryk", "Jackson",
+  ]},
+  { name: "Arsenal", fill: "#EF0107", stroke: "#9C1B1F", label: "ARS", players: [
+    "Raya", "White", "Saliba", "Gabriel", "Zinchenko", "Rice", "Ødegaard", "Havertz", "Saka", "Martinelli", "Trossard",
+  ]},
+  { name: "Dortmund", fill: "#FDE100", stroke: "#1A1A1A", label: "BVB", players: [
+    "Kobel", "Ryerson", "Hummels", "Schlotterbeck", "Maatsen", "Can", "Sabitzer", "Brandt", "Sancho", "Adeyemi", "Füllkrug",
+  ]},
+  { name: "Atlético", fill: "#CB3524", stroke: "#272E61", label: "ATM", players: [
+    "Oblak", "Savić", "Giménez", "Hermoso", "Llorente", "Koke", "De Paul", "Barrios", "Griezmann", "Correa", "Morata",
+  ]},
+  { name: "Ajax", fill: "#FFFFFF", stroke: "#C8102E", label: "AJX", players: [
+    "Pasveer", "Rensch", "Timber", "Bassey", "Blind", "Berghuis", "Taylor", "Klaassen", "Bergwijn", "Brobbey", "Kudus",
+  ]},
+  { name: "Benfica", fill: "#FF0000", stroke: "#8B0000", label: "SLB", players: [
+    "Trubin", "Bah", "Araújo", "Otamendi", "Grimaldo", "Florentino", "João Mário", "Kökcü", "Di María", "Rafa", "Neres",
+  ]},
+  { name: "Porto", fill: "#003893", stroke: "#001F4E", label: "FCP", players: [
+    "Diogo Costa", "João Mário", "Pepe", "David Carmo", "Wendell", "Alan Varela", "Nico", "Pepê", "Galeno", "Evanilson", "Taremi",
+  ]},
 ];
 
 export function getTeams(mode: TeamMode): TeamDef[] {

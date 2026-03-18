@@ -132,6 +132,17 @@ export default function MatchView({
     ? [matchState.scores[0], matchState.scores[1]]
     : null;
 
+  const team1Goals = matchState.goalEvents.filter((e) => e.teamIndex === 0);
+  const team2Goals = matchState.goalEvents.filter((e) => e.teamIndex === 1);
+
+  const getGoalScorerName = (teamIdx: number, marbleIdx: number): string => {
+    const team = teamIdx === 0 ? t1 : t2;
+    if (team.players && marbleIdx >= 0 && marbleIdx < team.players.length) {
+      return team.players[marbleIdx];
+    }
+    return "OG";
+  };
+
   return (
     <div className="w-full max-w-4xl mx-auto px-4">
       {legLabel && (
@@ -143,24 +154,35 @@ export default function MatchView({
       )}
 
       <div className="flex items-center justify-between mb-4 px-2">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           {t1.flag ? (
-            <span className="text-2xl">{t1.flag}</span>
+            <span className="text-2xl flex-shrink-0">{t1.flag}</span>
           ) : (
             <div
-              className="w-8 h-8 rounded-full shadow-lg"
+              className="w-8 h-8 rounded-full shadow-lg flex-shrink-0"
               style={{ backgroundColor: t1.fill, border: `2px solid ${t1.stroke}` }}
             />
           )}
-          <div>
-            <span className="text-xl font-bold text-white">{t1.name}</span>
-            {homeTeamIndex === 0 && (
-              <span className="ml-2 text-xs text-yellow-400">(H)</span>
+          <div className="min-w-0">
+            <div>
+              <span className="text-xl font-bold text-white">{t1.name}</span>
+              {homeTeamIndex === 0 && (
+                <span className="ml-2 text-xs text-yellow-400">(H)</span>
+              )}
+            </div>
+            {team1Goals.length > 0 && (
+              <div className="mt-0.5">
+                {team1Goals.map((g, i) => (
+                  <div key={i} className="text-xs text-gray-400 leading-tight">
+                    {getGoalScorerName(0, g.marbleIndex)} {g.matchSecond}'
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         </div>
 
-        <div className="text-center">
+        <div className="text-center flex-shrink-0 px-4">
           <div className="text-5xl font-mono font-bold text-white">
             {matchState.scores[0]} - {matchState.scores[1]}
           </div>
@@ -178,18 +200,29 @@ export default function MatchView({
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div>
-            {homeTeamIndex === 1 && (
-              <span className="mr-2 text-xs text-yellow-400">(H)</span>
+        <div className="flex items-center gap-3 min-w-0 flex-1 justify-end">
+          <div className="min-w-0 text-right">
+            <div>
+              {homeTeamIndex === 1 && (
+                <span className="mr-2 text-xs text-yellow-400">(H)</span>
+              )}
+              <span className="text-xl font-bold text-white">{t2.name}</span>
+            </div>
+            {team2Goals.length > 0 && (
+              <div className="mt-0.5">
+                {team2Goals.map((g, i) => (
+                  <div key={i} className="text-xs text-gray-400 leading-tight">
+                    {getGoalScorerName(1, g.marbleIndex)} {g.matchSecond}'
+                  </div>
+                ))}
+              </div>
             )}
-            <span className="text-xl font-bold text-white">{t2.name}</span>
           </div>
           {t2.flag ? (
-            <span className="text-2xl">{t2.flag}</span>
+            <span className="text-2xl flex-shrink-0">{t2.flag}</span>
           ) : (
             <div
-              className="w-8 h-8 rounded-full shadow-lg"
+              className="w-8 h-8 rounded-full shadow-lg flex-shrink-0"
               style={{ backgroundColor: t2.fill, border: `2px solid ${t2.stroke}` }}
             />
           )}

@@ -30,6 +30,12 @@ export interface TeamColor {
   stroke: string;
 }
 
+export interface GoalEvent {
+  teamIndex: number;
+  marbleIndex: number;
+  matchSecond: number;
+}
+
 export interface MatchState {
   marbles: Marble[];
   ball: Ball;
@@ -41,6 +47,8 @@ export interface MatchState {
   winner: number | null;
   lastGoalTeam: number | null;
   goalAnimation: number;
+  lastTouchMarbleIndex: number | null;
+  goalEvents: GoalEvent[];
 }
 
 export interface MatchPairing {
