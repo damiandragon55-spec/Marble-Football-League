@@ -99,7 +99,7 @@ export function createInitialState(homeTeamIndex: number = -1): MatchState {
     winner: null,
     lastGoalTeam: null,
     goalAnimation: 0,
-    lastTouchMarbleIndex: null,
+    lastTouchByTeam: [null, null],
     goalEvents: [],
   };
 }
@@ -307,7 +307,8 @@ export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): Matc
       marble.vel.x -= dir.x * BALL_MARBLE_BOUNCE;
       marble.vel.y -= dir.y * BALL_MARBLE_BOUNCE;
 
-      state.lastTouchMarbleIndex = i;
+      const localIdx = i < MARBLES_PER_TEAM ? i : i - MARBLES_PER_TEAM;
+      state.lastTouchByTeam[marble.teamIndex] = localIdx;
     }
   }
 
@@ -323,30 +324,13 @@ export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): Matc
     state.goalAnimation = GOAL_FLASH_DURATION;
 
     const matchSecond = Math.max(1, Math.ceil(MATCH_DURATION - state.timeLeft));
-    const touchIdx = state.lastTouchMarbleIndex;
-    if (touchIdx !== null) {
-      const marble = state.marbles[touchIdx];
-      const marbleLocalIndex = touchIdx < MARBLES_PER_TEAM ? touchIdx : touchIdx - MARBLES_PER_TEAM;
-      if (marble.teamIndex === goalScorer) {
-        state.goalEvents.push({
-          teamIndex: goalScorer,
-          marbleIndex: marbleLocalIndex,
-          matchSecond: state.isGoldenGoal ? matchSecond : matchSecond,
-        });
-      } else {
-        state.goalEvents.push({
-          teamIndex: goalScorer,
-          marbleIndex: -1,
-          matchSecond,
-        });
-      }
-    } else {
-      state.goalEvents.push({
-        teamIndex: goalScorer,
-        marbleIndex: -1,
-        matchSecond,
-      });
-    }
+    const scorerLastTouch = state.lastTouchByTeam[goalScorer];
+
+    state.goalEvents.push({
+      teamIndex: goalScorer,
+      marbleIndex: scorerLastTouch ?? -1,
+      matchSecond,
+    });
 
     if (state.isGoldenGoal) {
       return state;

@@ -47,7 +47,7 @@ export interface MatchState {
   winner: number | null;
   lastGoalTeam: number | null;
   goalAnimation: number;
-  lastTouchMarbleIndex: number | null;
+  lastTouchByTeam: [number | null, number | null];
   goalEvents: GoalEvent[];
 }
 
