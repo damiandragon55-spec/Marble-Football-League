@@ -29,22 +29,54 @@ export interface TeamDef {
 }
 
 export const MARBLE_TEAMS: TeamDef[] = [
-  { name: "Red", fill: "#EF4444", stroke: "#B91C1C" },
-  { name: "Blue", fill: "#3B82F6", stroke: "#1D4ED8" },
-  { name: "Green", fill: "#22C55E", stroke: "#15803D" },
-  { name: "Yellow", fill: "#EAB308", stroke: "#A16207" },
-  { name: "Purple", fill: "#A855F7", stroke: "#7E22CE" },
-  { name: "Orange", fill: "#F97316", stroke: "#C2410C" },
-  { name: "Pink", fill: "#EC4899", stroke: "#BE185D" },
-  { name: "Cyan", fill: "#06B6D4", stroke: "#0E7490" },
-  { name: "Lime", fill: "#84CC16", stroke: "#4D7C0F" },
-  { name: "Grey", fill: "#9CA3AF", stroke: "#6B7280" },
-  { name: "Teal", fill: "#14B8A6", stroke: "#0F766E" },
-  { name: "White", fill: "#F0F0F0", stroke: "#CCCCCC" },
-  { name: "Brown", fill: "#A0522D", stroke: "#6B3410" },
-  { name: "Magenta", fill: "#FF00FF", stroke: "#CC00CC" },
-  { name: "Sky", fill: "#0EA5E9", stroke: "#0369A1" },
-  { name: "Black", fill: "#333333", stroke: "#111111" },
+  { name: "Red", fill: "#EF4444", stroke: "#B91C1C", players: [
+    "Blaze", "Ember", "Crimson", "Scarlet", "Ruby", "Flame", "Rowan", "Garnet", "Flare", "Rusty", "Brick",
+  ]},
+  { name: "Blue", fill: "#3B82F6", stroke: "#1D4ED8", players: [
+    "Cobalt", "Azura", "Indigo", "Navy", "Storm", "Frost", "Denim", "Slate", "Lapis", "River", "Tide",
+  ]},
+  { name: "Green", fill: "#22C55E", stroke: "#15803D", players: [
+    "Clover", "Sage", "Moss", "Fern", "Ivy", "Forest", "Jade", "Basil", "Olive", "Leaf", "Sprout",
+  ]},
+  { name: "Yellow", fill: "#EAB308", stroke: "#A16207", players: [
+    "Sunny", "Goldie", "Honey", "Butter", "Lemon", "Topaz", "Maize", "Saffron", "Dandy", "Ray", "Flash",
+  ]},
+  { name: "Purple", fill: "#A855F7", stroke: "#7E22CE", players: [
+    "Violet", "Plum", "Orchid", "Regal", "Grape", "Amethyst", "Thistle", "Mauve", "Iris", "Dusk", "Lilac",
+  ]},
+  { name: "Orange", fill: "#F97316", stroke: "#C2410C", players: [
+    "Tangy", "Clementine", "Amber", "Sunset", "Peach", "Coral", "Blitz", "Papaya", "Tiger", "Apricot", "Sienna",
+  ]},
+  { name: "Pink", fill: "#EC4899", stroke: "#BE185D", players: [
+    "Rose", "Blossom", "Candy", "Tulip", "Berry", "Maggie", "Petal", "Cherry", "Blush", "Peony", "Fifi",
+  ]},
+  { name: "Cyan", fill: "#06B6D4", stroke: "#0E7490", players: [
+    "Splash", "Aqua", "Marina", "Reef", "Ripple", "Glacier", "Breeze", "Lagoon", "Mist", "Jet", "Surge",
+  ]},
+  { name: "Lime", fill: "#84CC16", stroke: "#4D7C0F", players: [
+    "Zest", "Kiwi", "Pickle", "Citrus", "Minty", "Cactus", "Pip", "Fizz", "Gecko", "Celery", "Spritz",
+  ]},
+  { name: "Grey", fill: "#9CA3AF", stroke: "#6B7280", players: [
+    "Ash", "Steel", "Shadow", "Smoke", "Pebble", "Graphite", "Flint", "Fog", "Cloud", "Stone", "Dust",
+  ]},
+  { name: "Teal", fill: "#14B8A6", stroke: "#0F766E", players: [
+    "Cove", "Kelp", "Tide", "Neptune", "Oasis", "Gulf", "Bay", "Harbor", "Marlin", "Current", "Drake",
+  ]},
+  { name: "White", fill: "#F0F0F0", stroke: "#CCCCCC", players: [
+    "Pearl", "Frost", "Ivory", "Snowflake", "Crystal", "Polar", "Ghost", "Dove", "Angel", "Arctic", "Blanc",
+  ]},
+  { name: "Brown", fill: "#A0522D", stroke: "#6B3410", players: [
+    "Cocoa", "Hazel", "Mocha", "Truffle", "Walnut", "Chestnut", "Toffee", "Bark", "Cedar", "Mahogany", "Ginger",
+  ]},
+  { name: "Magenta", fill: "#FF00FF", stroke: "#CC00CC", players: [
+    "Neon", "Pixel", "Glitch", "Nova", "Prism", "Dazzle", "Spark", "Rave", "Vibe", "Flash", "Electra",
+  ]},
+  { name: "Sky", fill: "#0EA5E9", stroke: "#0369A1", players: [
+    "Nimbus", "Cirrus", "Drift", "Soar", "Zephyr", "Alto", "Wisp", "Aero", "Gust", "Stratos", "Vapor",
+  ]},
+  { name: "Black", fill: "#333333", stroke: "#111111", players: [
+    "Onyx", "Raven", "Phantom", "Shade", "Void", "Eclipse", "Obsidian", "Midnight", "Jet", "Coal", "Panther",
+  ]},
 ];
 
 export const COUNTRY_TEAMS: TeamDef[] = [
