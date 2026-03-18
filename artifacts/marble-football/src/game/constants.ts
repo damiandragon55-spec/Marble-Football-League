@@ -48,22 +48,54 @@ export const MARBLE_TEAMS: TeamDef[] = [
 ];
 
 export const COUNTRY_TEAMS: TeamDef[] = [
-  { name: "Brazil", fill: "#009739", stroke: "#006400", flag: "🇧🇷" },
-  { name: "Germany", fill: "#1a1a1a", stroke: "#000000", flag: "🇩🇪" },
-  { name: "Argentina", fill: "#6CACE4", stroke: "#4A90D9", flag: "🇦🇷" },
-  { name: "France", fill: "#002395", stroke: "#001860", flag: "🇫🇷" },
-  { name: "Spain", fill: "#C60B1E", stroke: "#9A0000", flag: "🇪🇸" },
-  { name: "England", fill: "#FFFFFF", stroke: "#CCCCCC", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
-  { name: "Italy", fill: "#008C45", stroke: "#005C2D", flag: "🇮🇹" },
-  { name: "Portugal", fill: "#006600", stroke: "#004400", flag: "🇵🇹" },
-  { name: "Netherlands", fill: "#FF6600", stroke: "#CC5200", flag: "🇳🇱" },
-  { name: "Belgium", fill: "#ED2939", stroke: "#B81D2C", flag: "🇧🇪" },
-  { name: "Croatia", fill: "#FF0000", stroke: "#CC0000", flag: "🇭🇷" },
-  { name: "Uruguay", fill: "#5CACEE", stroke: "#3A8FD4", flag: "🇺🇾" },
-  { name: "Japan", fill: "#FFFFFF", stroke: "#CCCCCC", flag: "🇯🇵" },
-  { name: "Mexico", fill: "#006847", stroke: "#004D33", flag: "🇲🇽" },
-  { name: "South Korea", fill: "#FFFFFF", stroke: "#CCCCCC", flag: "🇰🇷" },
-  { name: "Nigeria", fill: "#008751", stroke: "#005C36", flag: "🇳🇬" },
+  { name: "Brazil", fill: "#009739", stroke: "#006400", flag: "🇧🇷", players: [
+    "Alisson", "Militão", "Marquinhos", "Gabriel", "Danilo", "Casemiro", "Paquetá", "Bruno G.", "Vinícius Jr", "Rodrygo", "Raphinha",
+  ]},
+  { name: "Germany", fill: "#1a1a1a", stroke: "#000000", flag: "🇩🇪", players: [
+    "Neuer", "Kimmich", "Rüdiger", "Schlotterbeck", "Raum", "Kroos", "Gündoğan", "Musiala", "Sané", "Havertz", "Wirtz",
+  ]},
+  { name: "Argentina", fill: "#6CACE4", stroke: "#4A90D9", flag: "🇦🇷", players: [
+    "E. Martínez", "Molina", "Romero", "Otamendi", "Tagliafico", "De Paul", "E. Fernández", "Mac Allister", "Messi", "Álvarez", "Di María",
+  ]},
+  { name: "France", fill: "#002395", stroke: "#001860", flag: "🇫🇷", players: [
+    "Maignan", "Koundé", "Upamecano", "Saliba", "T. Hernández", "Tchouaméni", "Kanté", "Griezmann", "Dembélé", "Mbappé", "Thuram",
+  ]},
+  { name: "Spain", fill: "#C60B1E", stroke: "#9A0000", flag: "🇪🇸", players: [
+    "Unai Simón", "Carvajal", "Le Normand", "Laporte", "Cucurella", "Rodri", "Pedri", "Olmo", "Yamal", "Morata", "Nico Williams",
+  ]},
+  { name: "England", fill: "#FFFFFF", stroke: "#CCCCCC", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", players: [
+    "Pickford", "Walker", "Stones", "Guehi", "Shaw", "Rice", "Bellingham", "Foden", "Saka", "Palmer", "Kane",
+  ]},
+  { name: "Italy", fill: "#008C45", stroke: "#005C2D", flag: "🇮🇹", players: [
+    "Donnarumma", "Di Lorenzo", "Bastoni", "Bonucci", "Dimarco", "Barella", "Jorginho", "Pellegrini", "Chiesa", "Raspadori", "Retegui",
+  ]},
+  { name: "Portugal", fill: "#006600", stroke: "#004400", flag: "🇵🇹", players: [
+    "Diogo Costa", "Cancelo", "Pepe", "Rúben Dias", "Mendes", "Vitinha", "Bruno", "B. Silva", "Leão", "Ronaldo", "Félix",
+  ]},
+  { name: "Netherlands", fill: "#FF6600", stroke: "#CC5200", flag: "🇳🇱", players: [
+    "Verbruggen", "Dumfries", "De Vrij", "Van Dijk", "Aké", "Schouten", "Reijnders", "Simons", "Malen", "Depay", "Gakpo",
+  ]},
+  { name: "Belgium", fill: "#ED2939", stroke: "#B81D2C", flag: "🇧🇪", players: [
+    "Casteels", "Castagne", "Faes", "Vertonghen", "Theate", "Tielemans", "Onana", "De Bruyne", "Doku", "Lukaku", "Trossard",
+  ]},
+  { name: "Croatia", fill: "#FF0000", stroke: "#CC0000", flag: "🇭🇷", players: [
+    "Livaković", "Juranović", "Lovren", "Gvardiol", "Sosa", "Modrić", "Brozović", "Kovačić", "Kramarić", "Perišić", "Budimir",
+  ]},
+  { name: "Uruguay", fill: "#5CACEE", stroke: "#3A8FD4", flag: "🇺🇾", players: [
+    "Rochet", "Nández", "Giménez", "Araújo", "Olivera", "Valverde", "Bentancur", "De Arrascaeta", "Pellistri", "Núñez", "Suárez",
+  ]},
+  { name: "Japan", fill: "#FFFFFF", stroke: "#CCCCCC", flag: "🇯🇵", players: [
+    "Suzuki", "Tomiyasu", "Itakura", "Togashi", "Mitoma", "Endo", "Tanaka", "Kamada", "Kubo", "Doan", "Ueda",
+  ]},
+  { name: "Mexico", fill: "#006847", stroke: "#004D33", flag: "🇲🇽", players: [
+    "Ochoa", "J. Sánchez", "Montes", "Vásquez", "Gallardo", "Álvarez", "Romo", "Chávez", "Lozano", "Giménez", "Vega",
+  ]},
+  { name: "South Korea", fill: "#FFFFFF", stroke: "#CCCCCC", flag: "🇰🇷", players: [
+    "Kim S.", "Kim M.", "Kim Y.", "Kim J.", "Lee J.", "Hwang I.", "Jung W.", "Lee K.", "Hwang H.", "Son", "Cho G.",
+  ]},
+  { name: "Nigeria", fill: "#008751", stroke: "#005C36", flag: "🇳🇬", players: [
+    "Nwabali", "Osayi-Samuel", "Troost-Ekong", "Bassey", "Collins", "Ndidi", "Iwobi", "Lookman", "Simon", "Osimhen", "Chukwueze",
+  ]},
 ];
 
 export const CHAMPIONS_TEAMS: TeamDef[] = [
