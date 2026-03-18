@@ -68,19 +68,19 @@ export const COUNTRY_TEAMS: TeamDef[] = [
 
 export const CHAMPIONS_TEAMS: TeamDef[] = [
   { name: "Real Madrid", fill: "#FFFFFF", stroke: "#D4AF37", label: "RMA", players: [
-    "Courtois", "Carvajal", "Militão", "Rüdiger", "Mendy", "Valverde", "Camavinga", "Modrić", "Bellingham", "Vinícius Jr", "Mbappé",
+    "Courtois", "Alexander-Arnold", "Militão", "Rüdiger", "Mendy", "Valverde", "Camavinga", "Carvajal", "Bellingham", "Vinícius Jr", "Mbappé",
   ]},
   { name: "Barcelona", fill: "#A50044", stroke: "#004D98", label: "BAR", players: [
-    "ter Stegen", "Koundé", "Araújo", "Cubarsí", "Baldé", "Pedri", "de Jong", "Gavi", "Raphinha", "Yamal", "Lewandowski",
+    "ter Stegen", "Koundé", "Araújo", "Cubarsí", "Cancelo", "Pedri", "de Jong", "Gavi", "Raphinha", "Yamal", "Rashford",
   ]},
   { name: "Man City", fill: "#6CABDD", stroke: "#1C2C5B", label: "MCI", players: [
-    "Ederson", "Walker", "Dias", "Stones", "Gvardiol", "Rodri", "De Bruyne", "Silva", "Foden", "Grealish", "Haaland",
+    "Ederson", "Walker", "Dias", "Stones", "Gvardiol", "Rodri", "Silva", "Doku", "Foden", "Grealish", "Haaland",
   ]},
   { name: "Bayern Munich", fill: "#DC052D", stroke: "#8B0000", label: "BAY", players: [
-    "Neuer", "Kimmich", "Upamecano", "Kim", "Davies", "Goretzka", "Müller", "Musiala", "Sané", "Gnabry", "Kane",
+    "Neuer", "Kimmich", "Upamecano", "Kim", "Davies", "Goretzka", "Müller", "Musiala", "Sané", "Díaz", "Kane",
   ]},
   { name: "Liverpool", fill: "#C8102E", stroke: "#8B0000", label: "LIV", players: [
-    "Alisson", "Alexander-Arnold", "Van Dijk", "Konaté", "Robertson", "Mac Allister", "Szoboszlai", "Gravenberch", "Salah", "Díaz", "Núñez",
+    "Alisson", "Wirtz", "Van Dijk", "Konaté", "Robertson", "Mac Allister", "Szoboszlai", "Gravenberch", "Salah", "Isak", "Ekitike",
   ]},
   { name: "PSG", fill: "#004170", stroke: "#002040", label: "PSG", players: [
     "Donnarumma", "Hakimi", "Marquinhos", "Skriniar", "Mendes", "Vitinha", "Zaire-Emery", "Ruiz", "Dembélé", "Barcola", "Kolo Muani",
@@ -89,7 +89,7 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
     "Szczęsny", "Danilo", "Bremer", "Gatti", "Cambiaso", "Locatelli", "Rabiot", "Chiesa", "Yıldız", "Vlahović", "Milik",
   ]},
   { name: "AC Milan", fill: "#FB090B", stroke: "#1A1A1A", label: "ACM", players: [
-    "Maignan", "Calabria", "Tomori", "Thiaw", "Hernández", "Bennacer", "Reijnders", "Loftus-Cheek", "Pulisic", "Leão", "Giroud",
+    "Maignan", "Calabria", "Tomori", "Thiaw", "Hernández", "Bennacer", "Reijnders", "Modrić", "Pulisic", "Leão", "Morata",
   ]},
   { name: "Inter Milan", fill: "#0068A8", stroke: "#1A1A1A", label: "INT", players: [
     "Sommer", "Dumfries", "Bastoni", "Acerbi", "Dimarco", "Barella", "Çalhanoğlu", "Mkhitaryan", "Thuram", "Martínez", "Sánchez",
@@ -98,7 +98,7 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
     "Sánchez", "James", "Silva", "Colwill", "Cucurella", "Enzo", "Caicedo", "Palmer", "Sterling", "Mudryk", "Jackson",
   ]},
   { name: "Arsenal", fill: "#EF0107", stroke: "#9C1B1F", label: "ARS", players: [
-    "Raya", "White", "Saliba", "Gabriel", "Zinchenko", "Rice", "Ødegaard", "Havertz", "Saka", "Martinelli", "Trossard",
+    "Raya", "White", "Saliba", "Hincapié", "Zinchenko", "Rice", "Ødegaard", "Eze", "Saka", "Havertz", "Gyökeres",
   ]},
   { name: "Dortmund", fill: "#FDE100", stroke: "#1A1A1A", label: "BVB", players: [
     "Kobel", "Ryerson", "Hummels", "Schlotterbeck", "Maatsen", "Can", "Sabitzer", "Brandt", "Sancho", "Adeyemi", "Füllkrug",
@@ -107,13 +107,13 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
     "Oblak", "Savić", "Giménez", "Hermoso", "Llorente", "Koke", "De Paul", "Barrios", "Griezmann", "Correa", "Morata",
   ]},
   { name: "Man United", fill: "#DA291C", stroke: "#8B0000", label: "MUN", players: [
-    "Onana", "Dalot", "Varane", "Martínez", "Shaw", "Casemiro", "Bruno", "Mount", "Garnacho", "Rashford", "Hojlund",
+    "Onana", "Dalot", "De Ligt", "Martínez", "Shaw", "Ugarte", "Bruno", "Mount", "Garnacho", "Amad", "Zirkzee",
   ]},
   { name: "Benfica", fill: "#FF0000", stroke: "#8B0000", label: "SLB", players: [
-    "Trubin", "Bah", "Araújo", "Otamendi", "Grimaldo", "Florentino", "João Mário", "Kökcü", "Di María", "Rafa", "Neres",
+    "Trubin", "Bah", "Araújo", "Otamendi", "Carreras", "Florentino", "João Mário", "Kökcü", "Di María", "Rafa", "Pavlidis",
   ]},
   { name: "Tottenham", fill: "#FFFFFF", stroke: "#132257", label: "TOT", players: [
-    "Vicario", "Porro", "Romero", "Van de Ven", "Udogie", "Bissouma", "Maddison", "Kulusevski", "Johnson", "Richarlison", "Son",
+    "Vicario", "Porro", "Romero", "Van de Ven", "Udogie", "Bissouma", "Maddison", "Kulusevski", "Simons", "Richarlison", "Johnson",
   ]},
 ];
 
