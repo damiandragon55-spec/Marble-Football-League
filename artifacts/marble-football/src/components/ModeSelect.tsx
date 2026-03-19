@@ -1,27 +1,38 @@
 import type { TeamMode } from "@/game/constants";
 
+export type GameFormat = "bracket" | "imperialism";
+
 interface ModeSelectProps {
-  onSelect: (mode: TeamMode) => void;
+  onSelect: (mode: TeamMode, format: GameFormat) => void;
 }
 
-const modes: { mode: TeamMode; title: string; desc: string; icon: string }[] = [
+const modes: {
+  mode: TeamMode;
+  title: string;
+  desc: string;
+  icon: string;
+  formats: GameFormat[];
+}[] = [
   {
     mode: "marbles",
     title: "Coloured Marbles",
     desc: "16 vibrant marble colours battle it out",
     icon: "🔴🔵🟢🟡",
+    formats: ["bracket", "imperialism"],
   },
   {
     mode: "countries",
     title: "Country Flags",
     desc: "16 national teams compete for glory",
     icon: "🇧🇷🇩🇪🇫🇷🇪🇸",
+    formats: ["bracket"],
   },
   {
     mode: "champions",
     title: "Champions League",
-    desc: "16 UEFA club teams fight for the cup",
+    desc: "16 UEFA club legends fight for the cup",
     icon: "⚽🏆🥅⭐",
+    formats: ["bracket", "imperialism"],
   },
 ];
 
@@ -31,23 +42,35 @@ export default function ModeSelect({ onSelect }: ModeSelectProps) {
       <h1 className="text-5xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent mb-2">
         Marble Football
       </h1>
-      <p className="text-gray-400 mb-10 text-lg">Choose your tournament mode</p>
+      <p className="text-gray-400 mb-10 text-lg">Choose your game</p>
 
       <div className="grid gap-4 w-full max-w-md">
-        {modes.map(({ mode, title, desc, icon }) => (
-          <button
+        {modes.map(({ mode, title, desc, icon, formats }) => (
+          <div
             key={mode}
-            onClick={() => onSelect(mode)}
-            className="group flex items-center gap-4 p-5 rounded-xl bg-gray-800/70 border border-gray-700/60 hover:border-emerald-500/60 hover:bg-gray-800 transition-all text-left"
+            className="rounded-xl bg-gray-800/70 border border-gray-700/60 overflow-hidden"
           >
-            <div className="text-2xl flex-shrink-0 w-16 text-center leading-tight">{icon}</div>
-            <div>
-              <div className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
-                {title}
+            <div className="flex items-center gap-4 p-5">
+              <div className="text-2xl flex-shrink-0 w-16 text-center leading-tight">
+                {icon}
               </div>
-              <div className="text-sm text-gray-400">{desc}</div>
+              <div>
+                <div className="text-lg font-bold text-white">{title}</div>
+                <div className="text-sm text-gray-400">{desc}</div>
+              </div>
             </div>
-          </button>
+            <div className="flex border-t border-gray-700/60">
+              {formats.map((fmt) => (
+                <button
+                  key={fmt}
+                  onClick={() => onSelect(mode, fmt)}
+                  className="flex-1 py-3 text-sm font-semibold text-gray-300 hover:text-emerald-400 hover:bg-gray-700/50 transition-all border-r border-gray-700/60 last:border-r-0"
+                >
+                  {fmt === "bracket" ? "🏆 Bracket" : "🗺️ Imperialism"}
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </div>

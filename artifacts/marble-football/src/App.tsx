@@ -8,32 +8,172 @@ import {
   getCurrentMatch,
   needsTwoLegs,
 } from "@/game/tournament";
+import type { ImperialismState } from "@/game/imperialism";
+import { createImperialism, pickNextTurn, resolveMatch } from "@/game/imperialism";
 import TournamentBracket from "@/components/TournamentBracket";
 import MatchView from "@/components/MatchView";
 import ModeSelect from "@/components/ModeSelect";
+import type { GameFormat } from "@/components/ModeSelect";
+import ImperialismMap from "@/components/ImperialismMap";
 
 function App() {
   const [mode, setMode] = useState<TeamMode | null>(null);
+  const [format, setFormat] = useState<GameFormat>("bracket");
   const [teams, setTeams] = useState<TeamDef[]>([]);
   const [tournament, setTournament] = useState<TournamentState | null>(null);
+  const [imperialism, setImperialism] = useState<ImperialismState | null>(null);
 
-  const handleSelectMode = useCallback((selectedMode: TeamMode) => {
+  const handleSelectMode = useCallback((selectedMode: TeamMode, selectedFormat: GameFormat) => {
     const t = getTeams(selectedMode);
     setMode(selectedMode);
+    setFormat(selectedFormat);
     setTeams(t);
-    setTournament(createTournament(selectedMode === "champions"));
+    if (selectedFormat === "imperialism") {
+      setImperialism(createImperialism());
+      setTournament(null);
+    } else {
+      setTournament(createTournament(selectedMode === "champions"));
+      setImperialism(null);
+    }
   }, []);
 
   const handleBackToMenu = useCallback(() => {
     setMode(null);
     setTeams([]);
     setTournament(null);
+    setImperialism(null);
   }, []);
 
-  if (!mode || !tournament) {
+  if (!mode) {
     return <ModeSelect onSelect={handleSelectMode} />;
   }
 
+  if (format === "imperialism" && imperialism) {
+    return (
+      <ImperialismApp
+        mode={mode}
+        teams={teams}
+        imperialism={imperialism}
+        setImperialism={setImperialism}
+        onBackToMenu={handleBackToMenu}
+      />
+    );
+  }
+
+  if (!tournament) {
+    return <ModeSelect onSelect={handleSelectMode} />;
+  }
+
+  return (
+    <BracketApp
+      mode={mode}
+      teams={teams}
+      tournament={tournament}
+      setTournament={setTournament}
+      onBackToMenu={handleBackToMenu}
+    />
+  );
+}
+
+function ImperialismApp({
+  mode,
+  teams,
+  imperialism,
+  setImperialism,
+  onBackToMenu,
+}: {
+  mode: TeamMode;
+  teams: TeamDef[];
+  imperialism: ImperialismState;
+  setImperialism: (s: ImperialismState | ((prev: ImperialismState) => ImperialismState)) => void;
+  onBackToMenu: () => void;
+}) {
+  const handleNextTurn = () => {
+    setImperialism((prev: ImperialismState) => pickNextTurn(prev));
+  };
+
+  const handleStartMatch = () => {
+    setImperialism((prev: ImperialismState) => ({ ...prev, isMatchActive: true }));
+  };
+
+  const handleMatchEnd = (scores: [number, number]) => {
+    setImperialism((prev: ImperialismState) => {
+      if (prev.currentAttacker === null || prev.currentDefender === null) return prev;
+
+      let winner: number;
+      if (scores[0] > scores[1]) {
+        winner = prev.currentDefender;
+      } else if (scores[1] > scores[0]) {
+        winner = prev.currentAttacker;
+      } else {
+        return { ...prev, isMatchActive: true };
+      }
+
+      return resolveMatch(prev, winner);
+    });
+  };
+
+  const handleNewGame = () => {
+    setImperialism(createImperialism() as any);
+  };
+
+  const matchKey = imperialism.currentAttacker !== null && imperialism.currentDefender !== null
+    ? `imp-${imperialism.turnLog.length}-${imperialism.currentAttacker}-${imperialism.currentDefender}`
+    : "imp-idle";
+
+  return (
+    <div className="min-h-screen bg-gray-900 text-white">
+      <header className="text-center py-6">
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+          Marble Football
+        </h1>
+        <p className="text-gray-400 mt-1 text-sm">
+          {mode === "marbles" ? "Coloured Marbles" : "Champions League"} — Imperialism
+        </p>
+      </header>
+
+      {imperialism.isMatchActive &&
+        imperialism.currentAttacker !== null &&
+        imperialism.currentDefender !== null ? (
+        <MatchView
+          key={matchKey}
+          team1Index={imperialism.currentDefender}
+          team2Index={imperialism.currentAttacker}
+          teams={teams}
+          homeTeamIndex={0}
+          allowGoldenGoal={true}
+          goldenGoalFromStart={false}
+          legLabel={null}
+          aggregateScores={null}
+          onLegEnd={handleMatchEnd}
+        />
+      ) : (
+        <ImperialismMap
+          state={imperialism}
+          teams={teams}
+          onNextTurn={handleNextTurn}
+          onStartMatch={handleStartMatch}
+          onNewGame={handleNewGame}
+          onBackToMenu={onBackToMenu}
+        />
+      )}
+    </div>
+  );
+}
+
+function BracketApp({
+  mode,
+  teams,
+  tournament,
+  setTournament,
+  onBackToMenu,
+}: {
+  mode: TeamMode;
+  teams: TeamDef[];
+  tournament: TournamentState;
+  setTournament: (s: TournamentState | ((prev: TournamentState | null) => TournamentState | null)) => void;
+  onBackToMenu: () => void;
+}) {
   const currentMatch = getCurrentMatch(tournament);
   const twoLeg = needsTwoLegs(tournament);
   const isLeg1 = twoLeg && tournament.currentLeg === 1;
@@ -89,7 +229,7 @@ function App() {
   };
 
   const handleNewTournament = () => {
-    setTournament(createTournament(mode === "champions"));
+    setTournament(createTournament(mode === "champions") as any);
   };
 
   let legLabel: string | null = null;
@@ -143,7 +283,7 @@ function App() {
           {mode === "marbles" ? "Coloured Marbles" : mode === "countries" ? "International" : "Champions League"} Tournament
         </p>
         <button
-          onClick={handleBackToMenu}
+          onClick={onBackToMenu}
           className="mt-2 text-xs text-gray-500 hover:text-gray-300 transition-colors underline"
         >
           Change Mode
