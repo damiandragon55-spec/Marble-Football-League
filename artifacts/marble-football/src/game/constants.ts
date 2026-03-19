@@ -132,52 +132,52 @@ export const COUNTRY_TEAMS: TeamDef[] = [
 
 export const CHAMPIONS_TEAMS: TeamDef[] = [
   { name: "Real Madrid", fill: "#FFFFFF", stroke: "#D4AF37", label: "RMA", players: [
-    "Courtois", "Alexander-Arnold", "Militão", "Rüdiger", "Mendy", "Valverde", "Camavinga", "Carvajal", "Bellingham", "Vinícius Jr", "Mbappé",
+    "Casillas", "Carlos", "Ramos", "Hierro", "R. Carlos", "Zidane", "Modrić", "Di Stéfano", "Cristiano", "Raúl", "Benzema",
   ]},
   { name: "Barcelona", fill: "#A50044", stroke: "#004D98", label: "BAR", players: [
-    "ter Stegen", "Koundé", "Araújo", "Cubarsí", "Cancelo", "Pedri", "de Jong", "Gavi", "Raphinha", "Yamal", "Rashford",
+    "Valdés", "Alves", "Puyol", "Koeman", "Alba", "Xavi", "Iniesta", "Busquets", "Messi", "Ronaldinho", "Cruyff",
   ]},
   { name: "Man City", fill: "#6CABDD", stroke: "#1C2C5B", label: "MCI", players: [
-    "Ederson", "Walker", "Dias", "Stones", "Gvardiol", "Rodri", "Silva", "Doku", "Foden", "Grealish", "Haaland",
+    "Ederson", "Zabaleta", "Kompany", "Dias", "Kolarov", "Silva", "De Bruyne", "Touré", "Agüero", "Haaland", "Foden",
   ]},
   { name: "Bayern Munich", fill: "#DC052D", stroke: "#8B0000", label: "BAY", players: [
-    "Neuer", "Kimmich", "Upamecano", "Kim", "Davies", "Goretzka", "Müller", "Musiala", "Sané", "Díaz", "Kane",
+    "Kahn", "Lahm", "Beckenbauer", "Schwarzenbeck", "Lizarazu", "Schweinsteiger", "Matthaus", "Müller G.", "Robben", "Rummenigge", "Lewandowski",
   ]},
   { name: "Liverpool", fill: "#C8102E", stroke: "#8B0000", label: "LIV", players: [
-    "Alisson", "Wirtz", "Van Dijk", "Konaté", "Robertson", "Mac Allister", "Szoboszlai", "Gravenberch", "Salah", "Isak", "Ekitike",
+    "Clemence", "Alexander-Arnold", "Hansen", "V. van Dijk", "Robertson", "Gerrard", "Souness", "Dalglish", "Salah", "Rush", "Barnes",
   ]},
   { name: "PSG", fill: "#004170", stroke: "#002040", label: "PSG", players: [
-    "Donnarumma", "Hakimi", "Marquinhos", "Skriniar", "Mendes", "Vitinha", "Zaire-Emery", "Ruiz", "Dembélé", "Barcola", "Kolo Muani",
+    "Buffon", "Marquinhos", "T. Silva", "Ramos", "Maxwell", "Verratti", "Rai", "Ronaldinho", "Mbappé", "Neymar", "Ibrahimović",
   ]},
   { name: "Juventus", fill: "#1a1a1a", stroke: "#000000", label: "JUV", players: [
-    "Szczęsny", "Danilo", "Bremer", "Gatti", "Cambiaso", "Locatelli", "Rabiot", "Chiesa", "Yıldız", "Vlahović", "Milik",
+    "Buffon", "Thuram", "Cannavaro", "Scirea", "Cabrini", "Pirlo", "Zidane", "Platini", "Del Piero", "Baggio", "Nedvěd",
   ]},
   { name: "AC Milan", fill: "#FB090B", stroke: "#1A1A1A", label: "ACM", players: [
-    "Maignan", "Calabria", "Tomori", "Thiaw", "Hernández", "Bennacer", "Reijnders", "Modrić", "Pulisic", "Leão", "Morata",
+    "Dida", "Cafu", "Nesta", "Baresi", "Maldini", "Pirlo", "Rijkaard", "Seedorf", "Kaká", "Van Basten", "Shevchenko",
   ]},
   { name: "Inter Milan", fill: "#0068A8", stroke: "#1A1A1A", label: "INT", players: [
-    "Sommer", "Dumfries", "Bastoni", "Acerbi", "Dimarco", "Barella", "Çalhanoğlu", "Mkhitaryan", "Thuram", "Martínez", "Sánchez",
+    "Zenga", "Zanetti", "Samuel", "Bergomi", "Facchetti", "Cambiasso", "Sneijder", "Matthaus", "Meazza", "Ronaldo", "Adriano",
   ]},
   { name: "Chelsea", fill: "#034694", stroke: "#001F3F", label: "CHE", players: [
-    "Sánchez", "James", "Silva", "Colwill", "Cucurella", "Enzo", "Caicedo", "Palmer", "Sterling", "Mudryk", "Jackson",
+    "Čech", "Ivanović", "Terry", "Carvalho", "A. Cole", "Lampard", "Essien", "Hazard", "Drogba", "Zola", "Osgood",
   ]},
   { name: "Arsenal", fill: "#EF0107", stroke: "#9C1B1F", label: "ARS", players: [
-    "Raya", "White", "Saliba", "Hincapié", "Zinchenko", "Rice", "Ødegaard", "Eze", "Saka", "Havertz", "Gyökeres",
+    "Seaman", "Lauren", "Adams", "Campbell", "A. Cole", "Vieira", "Bergkamp", "Pirès", "Henry", "Wright", "Brady",
   ]},
   { name: "Dortmund", fill: "#FDE100", stroke: "#1A1A1A", label: "BVB", players: [
-    "Kobel", "Ryerson", "Hummels", "Schlotterbeck", "Maatsen", "Can", "Sabitzer", "Brandt", "Sancho", "Adeyemi", "Füllkrug",
+    "Lehmann", "Piszczek", "Hummels", "Kohler", "Schmelzer", "Kehl", "Reus", "Götze", "Sammer", "Lewandowski", "Chapuisat",
   ]},
   { name: "Atlético", fill: "#CB3524", stroke: "#272E61", label: "ATM", players: [
-    "Oblak", "Savić", "Giménez", "Hermoso", "Llorente", "Koke", "De Paul", "Barrios", "Griezmann", "Correa", "Morata",
+    "Courtois", "Juanfran", "Godín", "Giménez", "Filipe Luís", "Gabi", "Koke", "Griezmann", "Torres", "Agüero", "Forlan",
   ]},
   { name: "Man United", fill: "#DA291C", stroke: "#8B0000", label: "MUN", players: [
-    "Onana", "Dalot", "De Ligt", "Martínez", "Shaw", "Ugarte", "Bruno", "Mount", "Garnacho", "Amad", "Zirkzee",
+    "Schmeichel", "G. Neville", "Ferdinand", "Vidić", "Irwin", "Keane", "Scholes", "Beckham", "Giggs", "Rooney", "Cantona",
   ]},
   { name: "Benfica", fill: "#FF0000", stroke: "#8B0000", label: "SLB", players: [
-    "Trubin", "Bah", "Araújo", "Otamendi", "Carreras", "Florentino", "João Mário", "Kökcü", "Di María", "Rafa", "Pavlidis",
+    "Costa Pereira", "Coluna", "Luisão", "Germano", "Nélson S.", "Rui Costa", "Aimar", "Chalana", "Di María", "Eusébio", "Nené",
   ]},
   { name: "Tottenham", fill: "#FFFFFF", stroke: "#132257", label: "TOT", players: [
-    "Vicario", "Porro", "Romero", "Van de Ven", "Udogie", "Bissouma", "Maddison", "Kulusevski", "Simons", "Richarlison", "Johnson",
+    "Jennings", "Walker", "King", "Campbell", "Perryman", "Hoddle", "Gascoigne", "Modric", "Bale", "Greaves", "Kane",
   ]},
 ];
 
