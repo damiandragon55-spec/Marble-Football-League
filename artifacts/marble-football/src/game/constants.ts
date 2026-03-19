@@ -176,8 +176,8 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
   { name: "Benfica", fill: "#FF0000", stroke: "#8B0000", label: "SLB", players: [
     "Costa Pereira", "Coluna", "Luisão", "Germano", "Nélson S.", "Rui Costa", "Aimar", "Chalana", "Di María", "Eusébio", "Nené",
   ]},
-  { name: "Tottenham", fill: "#FFFFFF", stroke: "#132257", label: "TOT", players: [
-    "Jennings", "Walker", "King", "Campbell", "Perryman", "Hoddle", "Gascoigne", "Modric", "Bale", "Greaves", "Kane",
+  { name: "Ajax", fill: "#FFFFFF", stroke: "#C8102E", label: "AJX", players: [
+    "Van der Sar", "Suurbier", "F. de Boer", "Blind", "Krol", "Rijkaard", "Seedorf", "Cruyff", "Bergkamp", "Van Basten", "Litmanen",
   ]},
 ];
 
