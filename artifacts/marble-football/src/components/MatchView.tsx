@@ -231,6 +231,35 @@ export default function MatchView({
 
       <GameCanvas matchState={matchState} team1Index={team1Index} team2Index={team2Index} teams={teams} />
 
+      {started && !matchState.isFinished && (
+        <div className="flex justify-between items-center mt-2 px-2">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <div
+              className="w-3 h-3 rounded-full flex-shrink-0"
+              style={{ backgroundColor: t1.fill, border: `1px solid ${t1.stroke}` }}
+            />
+            <span className="text-xs text-gray-500">Possession:</span>
+            <span className={`text-xs font-semibold ${matchState.lastTouchTeamIndex === 0 ? "text-white" : "text-gray-500"}`}>
+              {matchState.lastTouchByTeam[0] !== null && t1.players
+                ? t1.players[matchState.lastTouchByTeam[0]]
+                : "—"}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 min-w-0 flex-1 justify-end">
+            <span className={`text-xs font-semibold ${matchState.lastTouchTeamIndex === 1 ? "text-white" : "text-gray-500"}`}>
+              {matchState.lastTouchByTeam[1] !== null && t2.players
+                ? t2.players[matchState.lastTouchByTeam[1]]
+                : "—"}
+            </span>
+            <span className="text-xs text-gray-500">:Possession</span>
+            <div
+              className="w-3 h-3 rounded-full flex-shrink-0"
+              style={{ backgroundColor: t2.fill, border: `1px solid ${t2.stroke}` }}
+            />
+          </div>
+        </div>
+      )}
+
       {!started && (
         <div className="text-center mt-4">
           <button
