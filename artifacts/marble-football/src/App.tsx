@@ -24,12 +24,12 @@ function App() {
   const [imperialism, setImperialism] = useState<ImperialismState | null>(null);
 
   const handleSelectMode = useCallback((selectedMode: TeamMode, selectedFormat: GameFormat) => {
-    const t = getTeams(selectedMode);
+    const t = getTeams(selectedMode, selectedFormat);
     setMode(selectedMode);
     setFormat(selectedFormat);
     setTeams(t);
     if (selectedFormat === "imperialism") {
-      setImperialism(createImperialism());
+      setImperialism(createImperialism(t.length));
       setTournament(null);
     } else {
       setTournament(createTournament(selectedMode === "champions"));
@@ -114,7 +114,7 @@ function ImperialismApp({
   };
 
   const handleNewGame = () => {
-    setImperialism(createImperialism() as any);
+    setImperialism(createImperialism(teams.length) as any);
   };
 
   const matchKey = imperialism.currentAttacker !== null && imperialism.currentDefender !== null

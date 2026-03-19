@@ -19,8 +19,8 @@ export interface ImperialismState {
   turnLog: TurnLogEntry[];
 }
 
-const GRID_W = 8;
-const GRID_H = 8;
+const GRID_W = 10;
+const GRID_H = 10;
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -31,7 +31,7 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-export function createImperialism(): ImperialismState {
+export function createImperialism(teamCount: number = 24): ImperialismState {
   const seeds: { x: number; y: number }[] = [];
   const used = new Set<string>();
 
@@ -43,7 +43,7 @@ export function createImperialism(): ImperialismState {
   );
 
   for (const cell of shuffled) {
-    if (seeds.length >= 16) break;
+    if (seeds.length >= teamCount) break;
     const key = `${cell.x},${cell.y}`;
     const tooClose = seeds.some(
       (s) => Math.abs(s.x - cell.x) <= 1 && Math.abs(s.y - cell.y) <= 1
@@ -54,7 +54,7 @@ export function createImperialism(): ImperialismState {
     }
   }
 
-  while (seeds.length < 16) {
+  while (seeds.length < teamCount) {
     const cell = shuffled.find(
       (c) => !seeds.some((s) => s.x === c.x && s.y === c.y)
     );
@@ -84,7 +84,7 @@ export function createImperialism(): ImperialismState {
     grid,
     gridWidth: GRID_W,
     gridHeight: GRID_H,
-    aliveTeams: Array.from({ length: 16 }, (_, i) => i),
+    aliveTeams: Array.from({ length: teamCount }, (_, i) => i),
     currentAttacker: null,
     currentDefender: null,
     attackDirection: null,

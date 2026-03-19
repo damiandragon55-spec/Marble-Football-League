@@ -77,6 +77,30 @@ export const MARBLE_TEAMS: TeamDef[] = [
   { name: "Black", fill: "#333333", stroke: "#111111", players: [
     "Onyx", "Raven", "Phantom", "Shade", "Void", "Eclipse", "Obsidian", "Midnight", "Jet", "Coal", "Panther",
   ]},
+  { name: "Maroon", fill: "#800000", stroke: "#4D0000", players: [
+    "Merlot", "Burgundy", "Claret", "Ox", "Plum", "Hearth", "Mahon", "Vino", "Rufus", "Bramble", "Ember",
+  ]},
+  { name: "Navy", fill: "#000080", stroke: "#000050", players: [
+    "Admiral", "Anchor", "Fleet", "Depth", "Stern", "Helm", "Captain", "Skipper", "Voyage", "Compass", "Sailor",
+  ]},
+  { name: "Aqua", fill: "#00FFFF", stroke: "#00B3B3", players: [
+    "Splash", "Ripple", "Coral", "Tropic", "Lagoon", "Wave", "Reef", "Pearl", "Surf", "Dew", "Marina",
+  ]},
+  { name: "Vermillion", fill: "#E34234", stroke: "#B3332A", players: [
+    "Scorch", "Blaze", "Cinder", "Flicker", "Torch", "Ember", "Kindle", "Sizzle", "Ignite", "Spark", "Fury",
+  ]},
+  { name: "Lavender", fill: "#B57EDC", stroke: "#8B5FB3", players: [
+    "Blossom", "Petal", "Wisteria", "Lilac", "Haze", "Bloom", "Flora", "Misty", "Silk", "Dainty", "Charm",
+  ]},
+  { name: "Dark Green", fill: "#006400", stroke: "#003200", players: [
+    "Timber", "Thicket", "Fern", "Ranger", "Grove", "Briar", "Marsh", "Canopy", "Root", "Trunk", "Willow",
+  ]},
+  { name: "Indigo", fill: "#4B0082", stroke: "#2E004F", players: [
+    "Cosmos", "Nebula", "Astral", "Lunar", "Eclipse", "Galaxy", "Zenith", "Orbit", "Quasar", "Pulsar", "Comet",
+  ]},
+  { name: "Tan", fill: "#D2B48C", stroke: "#A67B5B", players: [
+    "Sandy", "Dune", "Sahara", "Camel", "Buff", "Wheat", "Flax", "Oat", "Straw", "Pebble", "Clay",
+  ]},
 ];
 
 export const COUNTRY_TEAMS: TeamDef[] = [
@@ -179,12 +203,39 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
   { name: "Ajax", fill: "#FFFFFF", stroke: "#C8102E", label: "AJX", players: [
     "Van der Sar", "Suurbier", "F. de Boer", "Blind", "Krol", "Rijkaard", "Seedorf", "Cruyff", "Bergkamp", "Van Basten", "Litmanen",
   ]},
+  { name: "Napoli", fill: "#12A0D7", stroke: "#0A6E94", label: "NAP", players: [
+    "Zoff", "Ferrara", "Koulibaly", "Cannavaro", "Maggio", "Hamsík", "De Laurentiis", "Zielinski", "Insigne", "Maradona", "Cavani",
+  ]},
+  { name: "Roma", fill: "#8E1F2F", stroke: "#5C0D1A", label: "ROM", players: [
+    "Tancredi", "Cafu", "Aldair", "Nesta", "Candela", "De Rossi", "Falcão", "Totti", "Conti", "Batistuta", "Montella",
+  ]},
+  { name: "Tottenham", fill: "#FFFFFF", stroke: "#132257", label: "TOT", players: [
+    "Jennings", "Walker", "King", "Campbell", "Perryman", "Hoddle", "Gascoigne", "Modrić", "Bale", "Greaves", "Kane",
+  ]},
+  { name: "Lyon", fill: "#FFFFFF", stroke: "#1A3C7A", label: "OL", players: [
+    "Coupet", "Réveillère", "Umtiti", "Abidal", "Berthod", "Juninho", "Essien", "Toulalan", "Benzema", "Lacazette", "Fekir",
+  ]},
+  { name: "Monaco", fill: "#E2001A", stroke: "#A80013", label: "ASM", players: [
+    "Ettori", "Thuram", "Trésor", "Giresse", "Petit", "Bernardi", "Mbappé", "James", "Henry", "Falcao", "Weah",
+  ]},
+  { name: "Porto", fill: "#003893", stroke: "#001F4E", label: "FCP", players: [
+    "Vítor Baía", "João Pinto", "Pepe", "Jorge Costa", "Alex Sandro", "Costinha", "Deco", "Futre", "Hulk", "Falcao", "Madjer",
+  ]},
+  { name: "Newcastle", fill: "#1A1A1A", stroke: "#000000", label: "NEW", players: [
+    "Given", "Barton", "Woodgate", "Coloccini", "Beresford", "Speed", "Ginola", "Beardsley", "Shearer", "Ferdinand", "Owen",
+  ]},
+  { name: "Valencia", fill: "#FFFFFF", stroke: "#E84D0E", label: "VCF", players: [
+    "Cañizares", "Camarasa", "Ayala", "Marchena", "Carboni", "Albelda", "Mendieta", "Aimar", "Silva", "Villa", "Kempes",
+  ]},
 ];
 
-export function getTeams(mode: TeamMode): TeamDef[] {
+export function getTeams(mode: TeamMode, format: "bracket" | "imperialism" = "bracket"): TeamDef[] {
   switch (mode) {
-    case "marbles": return MARBLE_TEAMS;
-    case "countries": return COUNTRY_TEAMS;
-    case "champions": return CHAMPIONS_TEAMS;
+    case "marbles":
+      return format === "imperialism" ? MARBLE_TEAMS : MARBLE_TEAMS.slice(0, 16);
+    case "countries":
+      return COUNTRY_TEAMS;
+    case "champions":
+      return format === "imperialism" ? CHAMPIONS_TEAMS : CHAMPIONS_TEAMS.slice(0, 16);
   }
 }
