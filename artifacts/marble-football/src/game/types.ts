@@ -48,6 +48,8 @@ export interface MatchState {
   lastGoalTeam: number | null;
   goalAnimation: number;
   lastTouchByTeam: [number | null, number | null];
+  lastTouchTeamIndex: number | null;
+  wasOnTargetBeforeTouch: [boolean, boolean];
   goalEvents: GoalEvent[];
 }
 

@@ -100,6 +100,8 @@ export function createInitialState(homeTeamIndex: number = -1): MatchState {
     lastGoalTeam: null,
     goalAnimation: 0,
     lastTouchByTeam: [null, null],
+    lastTouchTeamIndex: null,
+    wasOnTargetBeforeTouch: [false, false],
     goalEvents: [],
   };
 }
@@ -204,6 +206,19 @@ function wallBounce(obj: { pos: Vec2; vel: Vec2; radius: number }) {
   }
 }
 
+function isBallOnTarget(ball: Ball, forTeamGoal: number): boolean {
+  const goalX = forTeamGoal === 0 ? GOAL_WIDTH : FIELD_WIDTH - GOAL_WIDTH;
+  const movingToward = forTeamGoal === 0 ? ball.vel.x < -0.5 : ball.vel.x > 0.5;
+  if (!movingToward) return false;
+
+  const dx = goalX - ball.pos.x;
+  const t = dx / ball.vel.x;
+  if (t <= 0) return false;
+
+  const futureY = ball.pos.y + ball.vel.y * t;
+  return futureY > goalYTop && futureY < goalYBottom;
+}
+
 function checkGoal(ball: Ball): number | null {
   if (ball.pos.y > goalYTop && ball.pos.y < goalYBottom) {
     if (ball.pos.x - ball.radius <= GOAL_WIDTH) {
@@ -219,6 +234,9 @@ function checkGoal(ball: Ball): number | null {
 function resetAfterGoal(state: MatchState, homeTeamIndex: number = -1) {
   state.ball.pos = { x: FIELD_WIDTH / 2, y: FIELD_HEIGHT / 2 };
   state.ball.vel = { x: 0, y: 0 };
+  state.lastTouchByTeam = [null, null];
+  state.lastTouchTeamIndex = null;
+  state.wasOnTargetBeforeTouch = [false, false];
 
   state.marbles.forEach((m) => {
     const isLeft = m.teamIndex === 0;
@@ -308,7 +326,10 @@ export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): Matc
       marble.vel.y -= dir.y * BALL_MARBLE_BOUNCE;
 
       const localIdx = i < MARBLES_PER_TEAM ? i : i - MARBLES_PER_TEAM;
+      const ownGoal = marble.teamIndex;
+      state.wasOnTargetBeforeTouch[marble.teamIndex] = isBallOnTarget(state.ball, ownGoal);
       state.lastTouchByTeam[marble.teamIndex] = localIdx;
+      state.lastTouchTeamIndex = marble.teamIndex;
     }
   }
 
@@ -324,11 +345,24 @@ export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): Matc
     state.goalAnimation = GOAL_FLASH_DURATION;
 
     const matchSecond = Math.max(1, Math.ceil(MATCH_DURATION - state.timeLeft));
-    const scorerLastTouch = state.lastTouchByTeam[goalScorer];
+    const defender = 1 - goalScorer;
+    const lastTouchWasDefender = state.lastTouchTeamIndex === defender;
+
+    let marbleIndex: number;
+    if (lastTouchWasDefender) {
+      const wasOnTarget = state.wasOnTargetBeforeTouch[defender];
+      if (wasOnTarget) {
+        marbleIndex = state.lastTouchByTeam[goalScorer] ?? -1;
+      } else {
+        marbleIndex = -1;
+      }
+    } else {
+      marbleIndex = state.lastTouchByTeam[goalScorer] ?? -1;
+    }
 
     state.goalEvents.push({
       teamIndex: goalScorer,
-      marbleIndex: scorerLastTouch ?? -1,
+      marbleIndex,
       matchSecond,
     });
 
