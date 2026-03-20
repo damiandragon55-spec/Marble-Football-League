@@ -1,3 +1,5 @@
+import { getWorldNeighbors } from "./worldMapData";
+
 export interface TurnLogEntry {
   attacker: number;
   defender: number;
@@ -17,6 +19,7 @@ export interface ImperialismState {
   isComplete: boolean;
   champion: number | null;
   turnLog: TurnLogEntry[];
+  mode: "grid" | "world";
 }
 
 const GRID_W = 10;
@@ -92,6 +95,7 @@ export function createImperialism(teamCount: number = 24): ImperialismState {
     isComplete: false,
     champion: null,
     turnLog: [],
+    mode: "grid",
   };
 }
 
@@ -132,7 +136,7 @@ function getNeighborInDirection(
     let cy = cell.y + dy;
     while (cx >= 0 && cx < w && cy >= 0 && cy < h) {
       const occupant = grid[cy][cx];
-      if (occupant !== attackerTeam) {
+      if (occupant !== attackerTeam && occupant !== -1) {
         return occupant;
       }
       cx += dx;
@@ -154,8 +158,37 @@ export function pickNextTurn(state: ImperialismState): ImperialismState {
 
   const attacker =
     state.aliveTeams[Math.floor(Math.random() * state.aliveTeams.length)];
-  const cells = getTeamCells(state.grid, attacker);
 
+  if (state.mode === "world") {
+    const neighbors = getWorldNeighbors(state.grid, attacker)
+      .filter((n) => state.aliveTeams.includes(n));
+
+    if (neighbors.length === 0) {
+      const others = state.aliveTeams.filter((t) => t !== attacker);
+      if (others.length === 0) {
+        return { ...state, isComplete: true, champion: attacker };
+      }
+      const defender = others[Math.floor(Math.random() * others.length)];
+      return {
+        ...state,
+        currentAttacker: attacker,
+        currentDefender: defender,
+        attackDirection: "⚔️",
+        isMatchActive: false,
+      };
+    }
+
+    const defender = neighbors[Math.floor(Math.random() * neighbors.length)];
+    return {
+      ...state,
+      currentAttacker: attacker,
+      currentDefender: defender,
+      attackDirection: "⚔️",
+      isMatchActive: false,
+    };
+  }
+
+  const cells = getTeamCells(state.grid, attacker);
   const shuffledDirs = shuffle([...DIRECTIONS]);
 
   for (const dir of shuffledDirs) {

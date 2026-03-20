@@ -152,6 +152,102 @@ export const COUNTRY_TEAMS: TeamDef[] = [
   { name: "Nigeria", fill: "#008751", stroke: "#005C36", flag: "🇳🇬", players: [
     "Nwabali", "Osayi-Samuel", "Troost-Ekong", "Bassey", "Collins", "Ndidi", "Iwobi", "Lookman", "Simon", "Osimhen", "Chukwueze",
   ]},
+  { name: "USA", fill: "#002868", stroke: "#BF0A30", flag: "🇺🇸", players: [
+    "Turner", "Dest", "McKennie", "Ream", "Robinson", "Adams", "Musah", "Reyna", "Pulisic", "Weah", "Balogun",
+  ]},
+  { name: "Canada", fill: "#FF0000", stroke: "#8B0000", flag: "🇨🇦", players: [
+    "Borjan", "Johnston", "Vitória", "Miller", "Davies", "Eustáquio", "Buchanan", "Osorio", "Larin", "David", "Hoilett",
+  ]},
+  { name: "Colombia", fill: "#FCD116", stroke: "#CE1126", flag: "🇨🇴", players: [
+    "Ospina", "Arias", "Mina", "Sánchez", "Mojica", "Barrios", "James", "Cuadrado", "Díaz", "Falcao", "Zapata",
+  ]},
+  { name: "Chile", fill: "#D52B1E", stroke: "#8B0000", flag: "🇨🇱", players: [
+    "Bravo", "Isla", "Medel", "Maripán", "Mena", "Vidal", "Aránguiz", "Díaz", "Sánchez", "Vargas", "Valdés",
+  ]},
+  { name: "Peru", fill: "#D91023", stroke: "#FFFFFF", flag: "🇵🇪", players: [
+    "Gallese", "Advíncula", "Zambrano", "Callens", "López", "Yotún", "Tapia", "Carrillo", "Cueva", "Lapadula", "Guerrero",
+  ]},
+  { name: "Ecuador", fill: "#FFD100", stroke: "#034EA2", flag: "🇪🇨", players: [
+    "Domínguez", "Preciado", "Torres", "Hincapié", "Estupiñán", "Caicedo", "Franco", "Plata", "Enner", "Sarmiento", "Mena",
+  ]},
+  { name: "Poland", fill: "#FFFFFF", stroke: "#DC143C", flag: "🇵🇱", players: [
+    "Szczęsny", "Cash", "Glik", "Bednarek", "Bereszyński", "Zieliński", "Krychowiak", "Moder", "Szymański", "Milik", "Lewandowski",
+  ]},
+  { name: "Sweden", fill: "#006AA7", stroke: "#FECC02", flag: "🇸🇪", players: [
+    "Olsen", "Krafth", "Lindelöf", "Danielson", "Augustinsson", "Kulusevski", "Ekdal", "Forsberg", "Claesson", "Isak", "Ibrahimović",
+  ]},
+  { name: "Denmark", fill: "#C8102E", stroke: "#FFFFFF", flag: "🇩🇰", players: [
+    "Schmeichel", "Christensen", "Kjær", "Andersen", "Mæhle", "Højbjerg", "Delaney", "Eriksen", "Skov Olsen", "Braithwaite", "Dolberg",
+  ]},
+  { name: "Switzerland", fill: "#FF0000", stroke: "#FFFFFF", flag: "🇨🇭", players: [
+    "Sommer", "Widmer", "Akanji", "Elvedi", "Rodriguez", "Xhaka", "Freuler", "Shaqiri", "Embolo", "Seferović", "Vargas",
+  ]},
+  { name: "Turkey", fill: "#E30A17", stroke: "#FFFFFF", flag: "🇹🇷", players: [
+    "Günok", "Çelik", "Demiral", "Söyüncü", "Kadıoğlu", "Çalhanoğlu", "Kökçü", "Ünder", "Aktürkoğlu", "Yılmaz", "Arda Güler",
+  ]},
+  { name: "Serbia", fill: "#C6363C", stroke: "#0C4076", flag: "🇷🇸", players: [
+    "Rajković", "Pavlović", "Milenković", "Veljković", "Kostić", "Milinković-Savić", "Gudelj", "Živković", "Tadić", "Mitrović", "Vlahović",
+  ]},
+  { name: "Ukraine", fill: "#005BBB", stroke: "#FFD500", flag: "🇺🇦", players: [
+    "Lunin", "Konoplia", "Zabarnyi", "Matviyenko", "Mykolenko", "Zinchenko", "Stepanenko", "Mudryk", "Tsygankov", "Yaremchuk", "Dovbyk",
+  ]},
+  { name: "Romania", fill: "#002B7F", stroke: "#FCD116", flag: "🇷🇴", players: [
+    "Niță", "Rațiu", "Drăgușin", "Burcă", "Bancu", "Stanciu", "Marin", "Man", "Hagi Jr", "Drăguș", "Mihăilă",
+  ]},
+  { name: "Norway", fill: "#EF2B2D", stroke: "#002868", flag: "🇳🇴", players: [
+    "Nyland", "Pedersen", "Østigård", "Ajer", "Meling", "Ødegaard", "Berge", "Thorstvedt", "Sørloth", "Haaland", "Elyounoussi",
+  ]},
+  { name: "Austria", fill: "#ED2939", stroke: "#FFFFFF", flag: "🇦🇹", players: [
+    "Pentz", "Posch", "Danso", "Wöber", "Alaba", "Laimer", "Seiwald", "Sabitzer", "Baumgartner", "Arnautović", "Gregoritsch",
+  ]},
+  { name: "Czech Republic", fill: "#11457E", stroke: "#D7141A", flag: "🇨🇿", players: [
+    "Staněk", "Coufal", "Holeš", "Krejčí", "Zelený", "Souček", "Provod", "Barák", "Černý", "Hložek", "Schick",
+  ]},
+  { name: "Hungary", fill: "#436F4D", stroke: "#CE2939", flag: "🇭🇺", players: [
+    "Gulácsi", "Fiola", "Orbán", "Szalai", "Kerkez", "Nego", "Schäfer", "Szoboszlai", "Sallai", "Ádám", "Varga",
+  ]},
+  { name: "Morocco", fill: "#006233", stroke: "#C1272D", flag: "🇲🇦", players: [
+    "Bounou", "Hakimi", "Saïss", "Aguerd", "Mazraoui", "Amrabat", "Ounahi", "Ziyech", "Boufal", "En-Nesyri", "Diaz",
+  ]},
+  { name: "Senegal", fill: "#009639", stroke: "#FDEF42", flag: "🇸🇳", players: [
+    "É. Mendy", "Sabaly", "Koulibaly", "Diallo", "Jakobs", "Gueye", "Kouyaté", "Sarr", "Mané", "Dia", "Diatta",
+  ]},
+  { name: "Ghana", fill: "#006B3F", stroke: "#FCD116", flag: "🇬🇭", players: [
+    "Ati-Zigi", "Lamptey", "Amartey", "Salisu", "Baba", "Partey", "Kudus", "Sulemana", "Ayew A.", "Ayew J.", "Williams",
+  ]},
+  { name: "Cameroon", fill: "#007A5E", stroke: "#CE1126", flag: "🇨🇲", players: [
+    "Onana", "Fai", "Castelletto", "Nkoulou", "Tolo", "Anguissa", "Hongla", "Mbeumo", "Choupo-Moting", "Ekambi", "Aboubakar",
+  ]},
+  { name: "Egypt", fill: "#CE1126", stroke: "#000000", flag: "🇪🇬", players: [
+    "El-Shenawy", "Ashraf", "Hegazi", "Abdelmonem", "Fatouh", "El Neny", "Fathi", "Trezeguet", "Marmoush", "Salah", "Mostafa",
+  ]},
+  { name: "South Africa", fill: "#007749", stroke: "#FFB81C", flag: "🇿🇦", players: [
+    "Williams", "Mobbie", "De Reuck", "Mphahlele", "Modiba", "Mokoena", "Mokwena", "Tau", "Zwane", "Foster", "Hlongwane",
+  ]},
+  { name: "Saudi Arabia", fill: "#006C35", stroke: "#FFFFFF", flag: "🇸🇦", players: [
+    "Al-Owais", "Abdulhamid", "Al-Amri", "Al-Bulaihi", "Al-Shahrani", "Kanno", "Al-Malki", "Al-Dawsari", "Al-Shehri", "Al-Buraikan", "Al-Ghannam",
+  ]},
+  { name: "Iran", fill: "#239F40", stroke: "#DA0000", flag: "🇮🇷", players: [
+    "Beiranvand", "Moharrami", "Hosseini", "Pouraliganji", "Mohammadi", "Ezatolahi", "Noorollahi", "Jahanbakhsh", "Taremi", "Azmoun", "Ghoddos",
+  ]},
+  { name: "Australia", fill: "#00843D", stroke: "#FFCD00", flag: "🇦🇺", players: [
+    "Ryan", "Atkinson", "Souttar", "Rowles", "Behich", "Mooy", "Irvine", "McGree", "Leckie", "Duke", "Maclaren",
+  ]},
+  { name: "China", fill: "#DE2910", stroke: "#FFDE00", flag: "🇨🇳", players: [
+    "Yan Junling", "Zhang Linpeng", "Jiang Guangtai", "Zhu Chenjie", "Li Lei", "Wu Xi", "Zheng Zhi", "Wei Shihao", "Wu Lei", "Zhang Yuning", "Ai Kesen",
+  ]},
+  { name: "India", fill: "#FF9933", stroke: "#138808", flag: "🇮🇳", players: [
+    "Gurpreet", "Sandhu", "Jhingan", "Kotal", "Udanta", "Chhetri", "Sahal", "Ashique", "Manvir", "Liston", "Thapa",
+  ]},
+  { name: "Costa Rica", fill: "#002B7F", stroke: "#CE1126", flag: "🇨🇷", players: [
+    "Navas", "Fuller", "Duarte", "Calvo", "Oviedo", "Borges", "Tejeda", "Campbell", "Ruiz", "Venegas", "Contreras",
+  ]},
+  { name: "Algeria", fill: "#006233", stroke: "#FFFFFF", flag: "🇩🇿", players: [
+    "M'Bolhi", "Mandi", "Bedrane", "Benlamri", "Bensebaini", "Bennacer", "Zerrouki", "Mahrez", "Feghouli", "Brahimi", "Slimani",
+  ]},
+  { name: "Tunisia", fill: "#E70013", stroke: "#FFFFFF", flag: "🇹🇳", players: [
+    "Dahmen", "Drager", "Meriah", "Talbi", "Maaloul", "Skhiri", "Laidouni", "Msakni", "Khazri", "Sliti", "Jebali",
+  ]},
 ];
 
 export const CHAMPIONS_TEAMS: TeamDef[] = [
@@ -234,7 +330,7 @@ export function getTeams(mode: TeamMode, format: "bracket" | "imperialism" = "br
     case "marbles":
       return format === "imperialism" ? MARBLE_TEAMS : MARBLE_TEAMS.slice(0, 16);
     case "countries":
-      return COUNTRY_TEAMS;
+      return format === "imperialism" ? COUNTRY_TEAMS : COUNTRY_TEAMS.slice(0, 16);
     case "champions":
       return format === "imperialism" ? CHAMPIONS_TEAMS : CHAMPIONS_TEAMS.slice(0, 16);
   }
