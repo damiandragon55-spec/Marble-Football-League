@@ -1,4 +1,4 @@
-import { useRef, useEffect, useCallback, useState } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import type { MatchState } from "@/game/types";
 import type { TeamDef } from "@/game/constants";
 import {
@@ -7,7 +7,7 @@ import {
   GOAL_WIDTH,
   GOAL_HEIGHT,
 } from "@/game/constants";
-import { getFlagImage, preloadFlags, drawCircularFlag } from "@/game/flagLoader";
+import { getFlagCanvas, drawCircularFlag } from "@/game/flagLoader";
 
 interface GameCanvasProps {
   matchState: MatchState;
@@ -19,18 +19,6 @@ interface GameCanvasProps {
 export default function GameCanvas({ matchState, team1Index, team2Index, teams }: GameCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [flagsReady, setFlagsReady] = useState(0);
-
-  useEffect(() => {
-    const codes: string[] = [];
-    const t1 = teams[team1Index];
-    const t2 = teams[team2Index];
-    if (t1?.countryCode) codes.push(t1.countryCode);
-    if (t2?.countryCode) codes.push(t2.countryCode);
-    if (codes.length > 0) {
-      preloadFlags(codes, () => setFlagsReady((n) => n + 1));
-    }
-  }, [teams, team1Index, team2Index]);
 
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D, scale: number) => {
@@ -92,10 +80,10 @@ export default function GameCanvas({ matchState, team1Index, team2Index, teams }
       for (const marble of matchState.marbles) {
         const team = teamDefs[marble.teamIndex];
         const r = marble.radius;
-        const flagImg = team.countryCode ? getFlagImage(team.countryCode) : null;
+        const flagCanvas = team.countryCode ? getFlagCanvas(team.countryCode) : null;
 
-        if (flagImg && flagImg.complete && flagImg.naturalWidth > 0) {
-          drawCircularFlag(ctx, flagImg, marble.pos.x, marble.pos.y, r);
+        if (flagCanvas) {
+          drawCircularFlag(ctx, flagCanvas, marble.pos.x, marble.pos.y, r);
 
           if (marble.isGoalkeeper) {
             ctx.beginPath();
@@ -209,7 +197,7 @@ export default function GameCanvas({ matchState, team1Index, team2Index, teams }
 
       ctx.restore();
     },
-    [matchState, team1Index, team2Index, teams, flagsReady]
+    [matchState, team1Index, team2Index, teams]
   );
 
   useEffect(() => {
