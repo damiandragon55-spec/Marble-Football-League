@@ -26,8 +26,11 @@ export default function ImperialismMap({
   onBackToMenu,
 }: ImperialismMapProps) {
   const { grid, gridWidth, gridHeight } = state;
+  const isWorldMap = state.mode === "world";
 
-  const cellSize = Math.min(56, Math.floor(500 / gridWidth));
+  const cellSize = isWorldMap
+    ? Math.min(14, Math.floor(840 / gridWidth))
+    : Math.min(56, Math.floor(500 / gridWidth));
 
   const attackerCells = state.currentAttacker !== null
     ? getCellsForTeam(grid, state.currentAttacker)
@@ -38,7 +41,7 @@ export default function ImperialismMap({
     : new Set<string>();
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-4">
+    <div className={`w-full mx-auto px-4 ${isWorldMap ? "max-w-[900px]" : "max-w-3xl"}`}>
       {state.isComplete && state.champion !== null ? (
         <div className="text-center mb-6">
           <div className="text-3xl font-bold mb-2">
@@ -76,7 +79,7 @@ export default function ImperialismMap({
                 <span className="font-bold" style={{ color: teams[state.currentAttacker].fill }}>
                   {teams[state.currentAttacker].name}
                 </span>
-                <span className="mx-2 text-2xl">{DIR_ARROWS[state.attackDirection!]}</span>
+                <span className="mx-2 text-2xl">{DIR_ARROWS[state.attackDirection!] ?? state.attackDirection}</span>
                 <span className="text-gray-400">attacks</span>
                 <span className="mx-2 font-bold" style={{ color: teams[state.currentDefender].fill }}>
                   {teams[state.currentDefender].name}
@@ -114,8 +117,35 @@ export default function ImperialismMap({
           <div key={y} className="flex">
             {Array.from({ length: gridWidth }, (_, x) => {
               const teamIdx = grid[y][x];
-              const team = teams[teamIdx];
               const key = `${x},${y}`;
+
+              if (teamIdx === -1) {
+                return (
+                  <div
+                    key={x}
+                    style={{
+                      width: cellSize,
+                      height: cellSize,
+                      backgroundColor: isWorldMap ? "#1a3a5c" : "#374151",
+                    }}
+                  />
+                );
+              }
+
+              const team = teams[teamIdx];
+              if (!team) {
+                return (
+                  <div
+                    key={x}
+                    style={{
+                      width: cellSize,
+                      height: cellSize,
+                      backgroundColor: "#374151",
+                    }}
+                  />
+                );
+              }
+
               const isAttacker = attackerCells.has(key);
               const isDefender = defenderCells.has(key);
 
@@ -123,6 +153,8 @@ export default function ImperialismMap({
               const borderBottom = y < gridHeight - 1 && grid[y + 1][x] !== teamIdx;
               const borderLeft = x > 0 && grid[y][x - 1] !== teamIdx;
               const borderRight = x < gridWidth - 1 && grid[y][x + 1] !== teamIdx;
+
+              const borderWidth = isWorldMap ? "1px" : "2px";
 
               return (
                 <div
@@ -133,10 +165,10 @@ export default function ImperialismMap({
                     height: cellSize,
                     backgroundColor: team.fill,
                     opacity: isAttacker || isDefender ? 1 : 0.75,
-                    borderTop: borderTop ? `2px solid ${team.stroke}` : "none",
-                    borderBottom: borderBottom ? `2px solid ${team.stroke}` : "none",
-                    borderLeft: borderLeft ? `2px solid ${team.stroke}` : "none",
-                    borderRight: borderRight ? `2px solid ${team.stroke}` : "none",
+                    borderTop: borderTop ? `${borderWidth} solid ${team.stroke}` : "none",
+                    borderBottom: borderBottom ? `${borderWidth} solid ${team.stroke}` : "none",
+                    borderLeft: borderLeft ? `${borderWidth} solid ${team.stroke}` : "none",
+                    borderRight: borderRight ? `${borderWidth} solid ${team.stroke}` : "none",
                     boxShadow: isAttacker
                       ? "inset 0 0 12px rgba(255,255,255,0.5)"
                       : isDefender
@@ -144,30 +176,34 @@ export default function ImperialismMap({
                       : "none",
                   }}
                 >
-                  {team.flag ? (
-                    <span style={{ fontSize: cellSize * 0.4 }}>{team.flag}</span>
-                  ) : team.label ? (
-                    <span
-                      className="font-bold"
-                      style={{
-                        fontSize: Math.max(8, cellSize * 0.22),
-                        color: team.stroke,
-                        textShadow: "0 0 2px rgba(0,0,0,0.5)",
-                      }}
-                    >
-                      {team.label}
-                    </span>
-                  ) : (
-                    <span
-                      className="font-bold"
-                      style={{
-                        fontSize: Math.max(7, cellSize * 0.18),
-                        color: team.stroke,
-                        textShadow: "0 0 2px rgba(0,0,0,0.5)",
-                      }}
-                    >
-                      {team.name.slice(0, 3).toUpperCase()}
-                    </span>
+                  {!isWorldMap && (
+                    <>
+                      {team.flag ? (
+                        <span style={{ fontSize: cellSize * 0.4 }}>{team.flag}</span>
+                      ) : team.label ? (
+                        <span
+                          className="font-bold"
+                          style={{
+                            fontSize: Math.max(8, cellSize * 0.22),
+                            color: team.stroke,
+                            textShadow: "0 0 2px rgba(0,0,0,0.5)",
+                          }}
+                        >
+                          {team.label}
+                        </span>
+                      ) : (
+                        <span
+                          className="font-bold"
+                          style={{
+                            fontSize: Math.max(7, cellSize * 0.18),
+                            color: team.stroke,
+                            textShadow: "0 0 2px rgba(0,0,0,0.5)",
+                          }}
+                        >
+                          {team.name.slice(0, 3).toUpperCase()}
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
               );
@@ -175,6 +211,27 @@ export default function ImperialismMap({
           </div>
         ))}
       </div>
+
+      {isWorldMap && !state.isComplete && (
+        <div className="mt-3 flex flex-wrap gap-1.5 justify-center">
+          {state.aliveTeams.map((idx) => {
+            const team = teams[idx];
+            if (!team) return null;
+            return (
+              <div
+                key={idx}
+                className="flex items-center gap-1 px-1.5 py-0.5 rounded text-xs"
+                style={{ backgroundColor: team.fill + "33", border: `1px solid ${team.fill}` }}
+              >
+                {team.flag && <span>{team.flag}</span>}
+                <span style={{ color: team.fill }} className="font-semibold">
+                  {team.name}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {state.turnLog.length > 0 && (
         <div className="mt-4 max-h-40 overflow-y-auto">
@@ -185,7 +242,7 @@ export default function ImperialismMap({
                 <span className="font-semibold" style={{ color: teams[entry.attacker].fill }}>
                   {teams[entry.attacker].name}
                 </span>
-                {" "}{DIR_ARROWS[entry.direction]}{" "}
+                {" "}{DIR_ARROWS[entry.direction] ?? entry.direction}{" "}
                 <span className="font-semibold" style={{ color: teams[entry.defender].fill }}>
                   {teams[entry.defender].name}
                 </span>

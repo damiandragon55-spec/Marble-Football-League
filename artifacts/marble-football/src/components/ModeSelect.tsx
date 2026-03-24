@@ -23,9 +23,9 @@ const modes: {
   {
     mode: "countries",
     title: "Country Flags",
-    desc: "16 national teams compete for glory",
+    desc: "National teams compete for glory",
     icon: "🇧🇷🇩🇪🇫🇷🇪🇸",
-    formats: ["bracket"],
+    formats: ["bracket", "imperialism"],
   },
   {
     mode: "champions",

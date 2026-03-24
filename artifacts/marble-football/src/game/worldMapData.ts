@@ -2,7 +2,7 @@ import type { ImperialismState } from "./imperialism";
 
 const WORLD_W = 60;
 const WORLD_H = 30;
-const MAX_DIST = 5;
+const MAX_DIST = 12;
 
 interface Seed {
   countryIndex: number;

@@ -10,6 +10,7 @@ import {
 } from "@/game/tournament";
 import type { ImperialismState } from "@/game/imperialism";
 import { createImperialism, pickNextTurn, resolveMatch } from "@/game/imperialism";
+import { createWorldImperialism } from "@/game/worldMapData";
 import TournamentBracket from "@/components/TournamentBracket";
 import MatchView from "@/components/MatchView";
 import ModeSelect from "@/components/ModeSelect";
@@ -29,7 +30,11 @@ function App() {
     setFormat(selectedFormat);
     setTeams(t);
     if (selectedFormat === "imperialism") {
-      setImperialism(createImperialism(t.length));
+      if (selectedMode === "countries") {
+        setImperialism(createWorldImperialism(t.length));
+      } else {
+        setImperialism(createImperialism(t.length));
+      }
       setTournament(null);
     } else {
       setTournament(createTournament(selectedMode === "champions"));
@@ -114,7 +119,11 @@ function ImperialismApp({
   };
 
   const handleNewGame = () => {
-    setImperialism(createImperialism(teams.length) as any);
+    if (mode === "countries") {
+      setImperialism(createWorldImperialism(teams.length));
+    } else {
+      setImperialism(createImperialism(teams.length));
+    }
   };
 
   const matchKey = imperialism.currentAttacker !== null && imperialism.currentDefender !== null
@@ -128,7 +137,7 @@ function ImperialismApp({
           Marble Football
         </h1>
         <p className="text-gray-400 mt-1 text-sm">
-          {mode === "marbles" ? "Coloured Marbles" : "Champions League"} — Imperialism
+          {mode === "marbles" ? "Coloured Marbles" : mode === "countries" ? "International" : "Champions League"} — Imperialism
         </p>
       </header>
 
