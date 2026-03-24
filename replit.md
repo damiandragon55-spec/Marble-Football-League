@@ -40,23 +40,28 @@ artifacts-monorepo/
 
 Frontend-only React + Vite game at `artifacts/marble-football/`. Features:
 
-- **16 teams** competing in a single-elimination tournament bracket
 - **Three modes**: Coloured Marbles, Country Flags, UEFA Champions League
+- **Two formats**: Bracket (single-elimination tournament) and Imperialism (territory conquest)
 - **Physics-based gameplay**: HTML5 Canvas with Newtonian elastic collisions, goalkeeper AI
 - **Match rules**: 90-second timer, golden goal on ties, automatic bracket advancement
 - **Champions League two-leg format**: Rounds before the final use two legs with home/away advantage (home marbles 30% faster), aggregate scoring, and golden goal only if aggregate is tied after both legs. The final is a single neutral match.
-- **Auto-restart**: After the champion is crowned, a "New Tournament" button shuffles and starts fresh
+- **Geography/World Map Imperialism**: Country Flags mode uses a 60x30 world map grid with approximate continent shapes. 48 countries are seeded at real-world geographic positions via Voronoi assignment. Teams conquer neighbors through marble football matches.
+- **Grid Imperialism**: Coloured Marbles and Champions League modes use a random 10x10 grid for imperialism.
+- **Auto-restart**: After the champion is crowned, a "New Tournament"/"New Game" button shuffles and starts fresh
 
 Key files:
 - `src/game/types.ts` - Type definitions (MatchState, MatchPairing with leg scores, TournamentState)
 - `src/game/constants.ts` - Team definitions (MARBLE_TEAMS, COUNTRY_TEAMS, CHAMPIONS_TEAMS), physics constants
 - `src/game/physics.ts` - Physics engine (collision, goalkeeper AI, wall bounce, goal detection, home advantage via speedMultiplier)
 - `src/game/tournament.ts` - Tournament bracket logic (shuffle, advance, two-leg flow with recordLeg1/advanceTournament)
+- `src/game/imperialism.ts` - Grid-based imperialism logic (territory conquest, turn picking, match resolution)
+- `src/game/worldMapData.ts` - World map geography data (60x30 grid, continent shapes, country seed positions, Voronoi assignment)
 - `src/components/GameCanvas.tsx` - HTML5 Canvas renderer for the football field
 - `src/components/MatchView.tsx` - Match UI (scores, timer, golden goal, leg labels, aggregate display, home indicator)
 - `src/components/TournamentBracket.tsx` - Tournament bracket display with leg-aware buttons and aggregate scores
-- `src/components/ModeSelect.tsx` - Mode selection screen (3 tournament types)
-- `src/App.tsx` - Main app: orchestrates mode selection, two-leg flow, and tournament state
+- `src/components/ImperialismMap.tsx` - Imperialism map display (grid and world map modes, country legend, battle log)
+- `src/components/ModeSelect.tsx` - Mode selection screen (3 modes x 2 formats)
+- `src/App.tsx` - Main app: orchestrates mode selection, two-leg flow, imperialism, and tournament state
 
 ## TypeScript & Composite Projects
 
