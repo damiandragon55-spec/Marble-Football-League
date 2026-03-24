@@ -1,4 +1,4 @@
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback, useState } from "react";
 import type { MatchState } from "@/game/types";
 import type { TeamDef } from "@/game/constants";
 import {
@@ -7,6 +7,7 @@ import {
   GOAL_WIDTH,
   GOAL_HEIGHT,
 } from "@/game/constants";
+import { getFlagImage, preloadFlags, drawCircularFlag } from "@/game/flagLoader";
 
 interface GameCanvasProps {
   matchState: MatchState;
@@ -18,6 +19,18 @@ interface GameCanvasProps {
 export default function GameCanvas({ matchState, team1Index, team2Index, teams }: GameCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [flagsReady, setFlagsReady] = useState(0);
+
+  useEffect(() => {
+    const codes: string[] = [];
+    const t1 = teams[team1Index];
+    const t2 = teams[team2Index];
+    if (t1?.countryCode) codes.push(t1.countryCode);
+    if (t2?.countryCode) codes.push(t2.countryCode);
+    if (codes.length > 0) {
+      preloadFlags(codes, () => setFlagsReady((n) => n + 1));
+    }
+  }, [teams, team1Index, team2Index]);
 
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D, scale: number) => {
@@ -79,47 +92,71 @@ export default function GameCanvas({ matchState, team1Index, team2Index, teams }
       for (const marble of matchState.marbles) {
         const team = teamDefs[marble.teamIndex];
         const r = marble.radius;
-        ctx.beginPath();
-        ctx.arc(marble.pos.x, marble.pos.y, r, 0, Math.PI * 2);
+        const flagImg = team.countryCode ? getFlagImage(team.countryCode) : null;
 
-        const gradient = ctx.createRadialGradient(
-          marble.pos.x - r * 0.3,
-          marble.pos.y - r * 0.3,
-          r * 0.1,
-          marble.pos.x,
-          marble.pos.y,
-          r
-        );
-        gradient.addColorStop(0, "rgba(255,255,255,0.6)");
-        gradient.addColorStop(0.4, team.fill);
-        gradient.addColorStop(1, team.stroke);
-        ctx.fillStyle = gradient;
-        ctx.fill();
-        ctx.strokeStyle = team.stroke;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        if (flagImg && flagImg.complete && flagImg.naturalWidth > 0) {
+          drawCircularFlag(ctx, flagImg, marble.pos.x, marble.pos.y, r);
 
-        if (marble.isGoalkeeper) {
+          if (marble.isGoalkeeper) {
+            ctx.beginPath();
+            ctx.arc(marble.pos.x, marble.pos.y, r + 3, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(255,255,255,0.85)";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(0,0,0,0.55)";
+            ctx.beginPath();
+            ctx.arc(marble.pos.x, marble.pos.y, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(255,255,255,0.95)";
+            ctx.font = "bold 6px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("GK", marble.pos.x, marble.pos.y);
+          }
+        } else {
           ctx.beginPath();
-          ctx.arc(marble.pos.x, marble.pos.y, r + 3, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(255,255,255,0.7)";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
+          ctx.arc(marble.pos.x, marble.pos.y, r, 0, Math.PI * 2);
 
-        if (team.label || team.flag) {
-          ctx.fillStyle = "rgba(255,255,255,0.95)";
-          ctx.font = `bold ${marble.isGoalkeeper ? 7 : 6}px sans-serif`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          const txt = marble.isGoalkeeper ? "GK" : (team.label || "");
-          if (txt) ctx.fillText(txt, marble.pos.x, marble.pos.y);
-        } else if (marble.isGoalkeeper) {
-          ctx.fillStyle = "rgba(255,255,255,0.9)";
-          ctx.font = "bold 7px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("GK", marble.pos.x, marble.pos.y);
+          const gradient = ctx.createRadialGradient(
+            marble.pos.x - r * 0.3,
+            marble.pos.y - r * 0.3,
+            r * 0.1,
+            marble.pos.x,
+            marble.pos.y,
+            r
+          );
+          gradient.addColorStop(0, "rgba(255,255,255,0.6)");
+          gradient.addColorStop(0.4, team.fill);
+          gradient.addColorStop(1, team.stroke);
+          ctx.fillStyle = gradient;
+          ctx.fill();
+          ctx.strokeStyle = team.stroke;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          if (marble.isGoalkeeper) {
+            ctx.beginPath();
+            ctx.arc(marble.pos.x, marble.pos.y, r + 3, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(255,255,255,0.7)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          if (team.label || team.flag) {
+            ctx.fillStyle = "rgba(255,255,255,0.95)";
+            ctx.font = `bold ${marble.isGoalkeeper ? 7 : 6}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            const txt = marble.isGoalkeeper ? "GK" : (team.label || "");
+            if (txt) ctx.fillText(txt, marble.pos.x, marble.pos.y);
+          } else if (marble.isGoalkeeper) {
+            ctx.fillStyle = "rgba(255,255,255,0.9)";
+            ctx.font = "bold 7px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("GK", marble.pos.x, marble.pos.y);
+          }
         }
       }
 
@@ -172,7 +209,7 @@ export default function GameCanvas({ matchState, team1Index, team2Index, teams }
 
       ctx.restore();
     },
-    [matchState, team1Index, team2Index, teams]
+    [matchState, team1Index, team2Index, teams, flagsReady]
   );
 
   useEffect(() => {

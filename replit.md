@@ -56,7 +56,8 @@ Key files:
 - `src/game/tournament.ts` - Tournament bracket logic (shuffle, advance, two-leg flow with recordLeg1/advanceTournament)
 - `src/game/imperialism.ts` - Grid-based imperialism logic (territory conquest, turn picking, match resolution)
 - `src/game/worldMapData.ts` - World map geography data (60x30 grid, continent shapes, country seed positions, Voronoi assignment)
-- `src/components/GameCanvas.tsx` - HTML5 Canvas renderer for the football field
+- `src/game/flagLoader.ts` - Flag image loader (preloads from flagcdn.com CDN, draws circular clipped flags on canvas)
+- `src/components/GameCanvas.tsx` - HTML5 Canvas renderer for the football field (supports circular flag images for country marbles)
 - `src/components/MatchView.tsx` - Match UI (scores, timer, golden goal, leg labels, aggregate display, home indicator)
 - `src/components/TournamentBracket.tsx` - Tournament bracket display with leg-aware buttons and aggregate scores
 - `src/components/ImperialismMap.tsx` - Imperialism map display (grid and world map modes, country legend, battle log)
