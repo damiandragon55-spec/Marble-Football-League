@@ -53,6 +53,28 @@ export interface MatchState {
   goalEvents: GoalEvent[];
 }
 
+export interface ReplayMarbleInfo {
+  teamIndex: number;
+  isGoalkeeper: boolean;
+  radius: number;
+}
+
+export interface ReplayFrame {
+  positions: number[];
+  scores: [number, number];
+  goalAnimation: number;
+  lastGoalTeam: number | null;
+}
+
+export interface GoalClip {
+  marbleInfo: ReplayMarbleInfo[];
+  ballRadius: number;
+  frames: ReplayFrame[];
+  teamIndex: number;
+  marbleIndex: number;
+  matchSecond: number;
+}
+
 export interface MatchPairing {
   team1Index: number;
   team2Index: number;

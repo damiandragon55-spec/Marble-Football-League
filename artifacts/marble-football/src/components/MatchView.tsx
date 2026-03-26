@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback, useState } from "react";
-import type { MatchState } from "@/game/types";
+import type { MatchState, GoalClip, ReplayFrame, ReplayMarbleInfo } from "@/game/types";
 import type { TeamDef } from "@/game/constants";
 import { MATCH_DURATION } from "@/game/constants";
 import { createInitialState, stepPhysics } from "@/game/physics";
@@ -14,7 +14,43 @@ interface MatchViewProps {
   goldenGoalFromStart: boolean;
   legLabel: string | null;
   aggregateScores: [number, number] | null;
-  onLegEnd: (scores: [number, number], goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[]) => void;
+  onLegEnd: (scores: [number, number], goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[], goalClips: GoalClip[]) => void;
+}
+
+function captureFrame(state: MatchState): ReplayFrame {
+  const positions: number[] = [];
+  for (const m of state.marbles) {
+    positions.push(m.pos.x, m.pos.y);
+  }
+  positions.push(state.ball.pos.x, state.ball.pos.y);
+  return {
+    positions,
+    scores: [state.scores[0], state.scores[1]],
+    goalAnimation: state.goalAnimation,
+    lastGoalTeam: state.lastGoalTeam,
+  };
+}
+
+function extractClips(
+  allFrames: ReplayFrame[],
+  goalFrameIndices: number[],
+  goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[],
+  marbleInfo: ReplayMarbleInfo[],
+  ballRadius: number,
+): GoalClip[] {
+  return goalEvents.map((ge, i) => {
+    const goalFrame = goalFrameIndices[i] ?? 0;
+    const start = Math.max(0, goalFrame - 150);
+    const end = Math.min(allFrames.length, goalFrame + 150);
+    return {
+      marbleInfo,
+      ballRadius,
+      frames: allFrames.slice(start, end),
+      teamIndex: ge.teamIndex,
+      marbleIndex: ge.marbleIndex,
+      matchSecond: ge.matchSecond,
+    };
+  });
 }
 
 export default function MatchView({
@@ -35,6 +71,11 @@ export default function MatchView({
   const [started, setStarted] = useState(false);
   const endedRef = useRef(false);
 
+  const allFramesRef = useRef<ReplayFrame[]>([]);
+  const goalFrameIndicesRef = useRef<number[]>([]);
+  const prevGoalCountRef = useRef(0);
+  const marbleInfoRef = useRef<ReplayMarbleInfo[]>([]);
+
   const startMatch = useCallback(() => {
     const initial = createInitialState(homeTeamIndex);
     initial.isRunning = true;
@@ -45,6 +86,15 @@ export default function MatchView({
     } else {
       initial.timeLeft = MATCH_DURATION;
     }
+
+    allFramesRef.current = [];
+    goalFrameIndicesRef.current = [];
+    prevGoalCountRef.current = 0;
+    marbleInfoRef.current = initial.marbles.map(m => ({
+      teamIndex: m.teamIndex,
+      isGoalkeeper: m.isGoalkeeper,
+      radius: m.radius,
+    }));
 
     setMatchState(initial);
     setStarted(true);
@@ -91,7 +141,17 @@ export default function MatchView({
     const loop = () => {
       setMatchState((prev) => {
         if (prev.isFinished) return prev;
-        return { ...stepPhysics(prev, homeTeamIndex) };
+        const next = { ...stepPhysics(prev, homeTeamIndex) };
+
+        const frame = captureFrame(next);
+        allFramesRef.current.push(frame);
+
+        if (next.goalEvents.length > prevGoalCountRef.current) {
+          goalFrameIndicesRef.current.push(allFramesRef.current.length - 1);
+          prevGoalCountRef.current = next.goalEvents.length;
+        }
+
+        return next;
       });
       frameRef.current = requestAnimationFrame(loop);
     };
@@ -108,7 +168,14 @@ export default function MatchView({
     endedRef.current = true;
     if (timerRef.current) clearInterval(timerRef.current);
     const timeout = setTimeout(() => {
-      onLegEnd([matchState.scores[0], matchState.scores[1]], matchState.goalEvents);
+      const clips = extractClips(
+        allFramesRef.current,
+        goalFrameIndicesRef.current,
+        matchState.goalEvents,
+        marbleInfoRef.current,
+        matchState.ball.radius,
+      );
+      onLegEnd([matchState.scores[0], matchState.scores[1]], matchState.goalEvents, clips);
     }, 2500);
     return () => clearTimeout(timeout);
   }, [matchState.isFinished, matchState.scores, onLegEnd]);

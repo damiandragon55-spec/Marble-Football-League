@@ -58,9 +58,10 @@ Key files:
 - `src/game/worldMapData.ts` - World map geography data (60x30 grid, continent shapes, country seed positions, Voronoi assignment)
 - `src/game/flagLoader.ts` - Flag image loader (preloads from flagcdn.com CDN, draws circular clipped flags on canvas)
 - `src/components/GameCanvas.tsx` - HTML5 Canvas renderer for the football field (supports circular flag images for country marbles)
-- `src/components/MatchView.tsx` - Match UI (scores, timer, golden goal, leg labels, aggregate display, home indicator)
+- `src/components/MatchView.tsx` - Match UI (scores, timer, golden goal, leg labels, aggregate display, home indicator, frame recording for replays)
+- `src/components/HighlightReel.tsx` - On-field goal replay modal (plays back recorded goal clips on canvas, sequential playback with transitions)
 - `src/components/TournamentBracket.tsx` - Tournament bracket display with leg-aware buttons and aggregate scores
-- `src/components/ImperialismMap.tsx` - Imperialism map display (grid and world map modes, country legend, battle log)
+- `src/components/ImperialismMap.tsx` - Imperialism map display (grid and world map modes, country legend, clickable battle log with highlight reels)
 - `src/components/ModeSelect.tsx` - Mode selection screen (3 modes x 2 formats)
 - `src/App.tsx` - Main app: orchestrates mode selection, two-leg flow, imperialism, and tournament state
 

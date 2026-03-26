@@ -1,3 +1,4 @@
+import type { GoalClip } from "./types";
 import { getWorldNeighbors } from "./worldMapData";
 
 export interface TurnLogGoalEvent {
@@ -15,6 +16,7 @@ export interface TurnLogEntry {
   team1Index: number;
   team2Index: number;
   goalEvents: TurnLogGoalEvent[];
+  goalClips: GoalClip[];
 }
 
 export interface ImperialismState {
@@ -220,7 +222,7 @@ export function pickNextTurn(state: ImperialismState): ImperialismState {
 export function resolveMatch(
   state: ImperialismState,
   winner: number,
-  matchData?: { score: [number, number]; team1Index: number; team2Index: number; goalEvents: TurnLogGoalEvent[] }
+  matchData?: { score: [number, number]; team1Index: number; team2Index: number; goalEvents: TurnLogGoalEvent[]; goalClips: GoalClip[] }
 ): ImperialismState {
   const attacker = state.currentAttacker!;
   const defender = state.currentDefender!;
@@ -241,6 +243,7 @@ export function resolveMatch(
     team1Index: matchData?.team1Index ?? defender,
     team2Index: matchData?.team2Index ?? attacker,
     goalEvents: matchData?.goalEvents ?? [],
+    goalClips: matchData?.goalClips ?? [],
   };
 
   const newState: ImperialismState = {
