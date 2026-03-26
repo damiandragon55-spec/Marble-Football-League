@@ -9,11 +9,11 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-export function createTournament(isTwoLeg: boolean = false): TournamentState {
-  const indices = shuffle(Array.from({ length: 16 }, (_, i) => i));
+export function createTournament(isTwoLeg: boolean = false, teamCount: number = 16): TournamentState {
+  const indices = shuffle(Array.from({ length: teamCount }, (_, i) => i));
 
   const round1: MatchPairing[] = [];
-  for (let i = 0; i < 16; i += 2) {
+  for (let i = 0; i < teamCount; i += 2) {
     round1.push({
       team1Index: indices[i],
       team2Index: indices[i + 1],
@@ -23,8 +23,11 @@ export function createTournament(isTwoLeg: boolean = false): TournamentState {
     });
   }
 
+  const totalRounds = Math.log2(teamCount);
+  const emptyRounds = Array.from({ length: totalRounds - 1 }, () => [] as MatchPairing[]);
+
   return {
-    rounds: [round1, [], [], []],
+    rounds: [round1, ...emptyRounds],
     currentRound: 0,
     currentMatch: 0,
     currentLeg: 1,
@@ -36,7 +39,7 @@ export function createTournament(isTwoLeg: boolean = false): TournamentState {
 }
 
 export function isFinalRound(tournament: TournamentState): boolean {
-  return tournament.currentRound === 3;
+  return tournament.currentRound === tournament.rounds.length - 1;
 }
 
 export function needsTwoLegs(tournament: TournamentState): boolean {
@@ -72,7 +75,7 @@ export function advanceTournament(
   const isRoundComplete = currentRoundMatches.every((m) => m.winner !== null);
 
   if (isRoundComplete) {
-    if (t.currentRound >= 3) {
+    if (isFinalRound(t)) {
       t.isComplete = true;
       t.champion = matchWinner;
     } else {

@@ -9,7 +9,17 @@ interface TournamentBracketProps {
   onNewTournament: () => void;
 }
 
-const ROUND_NAMES = ["Round of 16", "Quarter Finals", "Semi Finals", "Final"];
+function getRoundNames(totalRounds: number): string[] {
+  const names: string[] = [];
+  for (let i = 0; i < totalRounds; i++) {
+    const teamsInRound = Math.pow(2, totalRounds - i);
+    if (teamsInRound === 2) names.push("Final");
+    else if (teamsInRound === 4) names.push("Semi Finals");
+    else if (teamsInRound === 8) names.push("Quarter Finals");
+    else names.push(`Round of ${teamsInRound}`);
+  }
+  return names;
+}
 
 export default function TournamentBracket({
   tournament,
@@ -21,6 +31,8 @@ export default function TournamentBracket({
     roundIdx === tournament.currentRound && matchIdx === tournament.currentMatch && !tournament.isComplete;
 
   const twoLeg = needsTwoLegs(tournament);
+  const totalRounds = tournament.rounds.length;
+  const roundNames = getRoundNames(totalRounds);
 
   return (
     <div className="w-full max-w-5xl mx-auto p-4">
@@ -47,13 +59,14 @@ export default function TournamentBracket({
       <div className="flex gap-2 md:gap-4 overflow-x-auto pb-4 items-start">
         {tournament.rounds.map((round, roundIdx) => {
           if (round.length === 0 && roundIdx > tournament.currentRound) {
+            const expectedMatches = Math.pow(2, totalRounds - 1 - roundIdx);
             return (
               <div key={roundIdx} className="flex-1 min-w-[140px]">
                 <h3 className="text-center text-sm font-semibold text-gray-400 mb-3">
-                  {ROUND_NAMES[roundIdx]}
+                  {roundNames[roundIdx]}
                 </h3>
                 <div className="flex flex-col justify-around h-full gap-2">
-                  {Array.from({ length: Math.pow(2, 3 - roundIdx) / 2 }).map((_, i) => (
+                  {Array.from({ length: expectedMatches }).map((_, i) => (
                     <div key={i} className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
                       <div className="text-gray-500 text-xs text-center">TBD</div>
                     </div>
@@ -65,7 +78,7 @@ export default function TournamentBracket({
           return (
             <div key={roundIdx} className="flex-1 min-w-[140px]">
               <h3 className="text-center text-sm font-semibold text-gray-300 mb-3">
-                {ROUND_NAMES[roundIdx]}
+                {roundNames[roundIdx]}
               </h3>
               <div className="flex flex-col justify-around gap-2">
                 {round.map((match, matchIdx) => {
@@ -93,7 +106,7 @@ export default function TournamentBracket({
                       buttonLabel = "Play Leg 2";
                     }
                   }
-                  if (isCurrent && roundIdx === 3 && tournament.isTwoLeg) {
+                  if (isCurrent && roundIdx === totalRounds - 1 && tournament.isTwoLeg) {
                     buttonLabel = "Play Final";
                   }
 

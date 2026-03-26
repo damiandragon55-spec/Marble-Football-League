@@ -328,43 +328,43 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
 ];
 
 export const CLASSIC_TEAMS: TeamDef[] = [
-  { name: "Black Jack", fill: "#1a1a1a", stroke: "#000000", designId: "blackjack", players: [
+  { name: "Black Jacks", fill: "#1a1a1a", stroke: "#000000", designId: "blackjack", players: [
     "Ace", "Spade", "Dealer", "Joker", "Bluff", "Vegas", "Gambit", "Stack", "Double", "Wild", "Jackpot",
   ]},
-  { name: "Blue Legend", fill: "#1E3A8A", stroke: "#0F1D45", designId: "bluelegend", players: [
+  { name: "Blue Legends", fill: "#1E3A8A", stroke: "#0F1D45", designId: "bluelegend", players: [
     "Atlas", "Baron", "Noble", "Duke", "Regent", "Valor", "Titan", "Herald", "Crown", "Apex", "Sovereign",
   ]},
-  { name: "Thunderbird", fill: "#FACC15", stroke: "#A16207", designId: "thunderbird", players: [
+  { name: "Thunderbirds", fill: "#FACC15", stroke: "#A16207", designId: "thunderbird", players: [
     "Bolt", "Spark", "Zap", "Surge", "Flash", "Storm", "Crackle", "Volt", "Strike", "Jolt", "Thunder",
   ]},
-  { name: "Golden Star", fill: "#F59E0B", stroke: "#B45309", designId: "goldenstar", players: [
+  { name: "Golden Stars", fill: "#F59E0B", stroke: "#B45309", designId: "goldenstar", players: [
     "Nova", "Comet", "Shine", "Gleam", "Radiant", "Stellar", "Astro", "Blaze", "Luster", "Halo", "Glow",
   ]},
   { name: "Captain Nacho", fill: "#F97316", stroke: "#9A3412", designId: "nacho", players: [
     "Cheddar", "Jalapeño", "Salsa", "Guac", "Queso", "Crunch", "Dipper", "Fiesta", "Spicy", "Tortilla", "Chipotle",
   ]},
-  { name: "Red Velvet", fill: "#991B1B", stroke: "#450A0A", designId: "redvelvet", players: [
+  { name: "Red Velvets", fill: "#991B1B", stroke: "#450A0A", designId: "redvelvet", players: [
     "Plush", "Cream", "Satin", "Drape", "Ruby", "Garnet", "Silk", "Merlot", "Luxe", "Riche", "Royal",
   ]},
-  { name: "Knight", fill: "#9CA3AF", stroke: "#374151", designId: "knight", players: [
+  { name: "Knights", fill: "#9CA3AF", stroke: "#374151", designId: "knight", players: [
     "Galahad", "Lance", "Shield", "Helm", "Sword", "Armor", "Squire", "Crest", "Oath", "Guard", "Steel",
   ]},
-  { name: "Quicksilver", fill: "#D1D5DB", stroke: "#6B7280", designId: "quicksilver", players: [
+  { name: "Quicksilvers", fill: "#D1D5DB", stroke: "#6B7280", designId: "quicksilver", players: [
     "Mercury", "Flash", "Dash", "Swift", "Blur", "Streak", "Whip", "Zip", "Dart", "Bolt", "Rush",
   ]},
   { name: "Galacticos", fill: "#F5F5F5", stroke: "#A78BFA", designId: "galacticos", players: [
     "Cosmos", "Nebula", "Orbit", "Pulsar", "Galaxy", "Starlight", "Luna", "Quasar", "Void", "Eclipse", "Zenith",
   ]},
-  { name: "Shark Attack", fill: "#64748B", stroke: "#1E293B", designId: "shark", players: [
+  { name: "Shark Attacks", fill: "#64748B", stroke: "#1E293B", designId: "shark", players: [
     "Jaw", "Fin", "Reef", "Tide", "Chomp", "Razor", "Deep", "Frenzy", "Predator", "Torpedo", "Megalo",
   ]},
-  { name: "Aqua", fill: "#06B6D4", stroke: "#0E7490", designId: "aqua", players: [
+  { name: "Oceanics", fill: "#06B6D4", stroke: "#0E7490", designId: "oceanics", players: [
     "Splash", "Ripple", "Wave", "Coral", "Surf", "Lagoon", "Mist", "Cascade", "Brook", "Marina", "Tide",
   ]},
-  { name: "Inferno", fill: "#DC2626", stroke: "#7F1D1D", designId: "inferno", players: [
+  { name: "Infernos", fill: "#DC2626", stroke: "#7F1D1D", designId: "inferno", players: [
     "Blaze", "Char", "Magma", "Scorch", "Sear", "Kindle", "Flare", "Ember", "Phoenix", "Furnace", "Cinder",
   ]},
-  { name: "Freezy Froster", fill: "#BAE6FD", stroke: "#7DD3FC", designId: "freezy", players: [
+  { name: "Freezy Frosters", fill: "#BAE6FD", stroke: "#7DD3FC", designId: "freezy", players: [
     "Frost", "Chill", "Icicle", "Sleet", "Blizzard", "Glacier", "Flurry", "Polar", "Hail", "Tundra", "Permafrost",
   ]},
   { name: "Crazy Canucks", fill: "#DC2626", stroke: "#991B1B", designId: "canucks", players: [
@@ -373,8 +373,56 @@ export const CLASSIC_TEAMS: TeamDef[] = [
   { name: "Crypto", fill: "#065F46", stroke: "#022C22", designId: "crypto", players: [
     "Hash", "Block", "Token", "Chain", "Node", "Ledger", "Miner", "Byte", "Cipher", "Algo", "Satoshi",
   ]},
-  { name: "Shadow Viper", fill: "#581C87", stroke: "#3B0764", designId: "viper", players: [
-    "Fang", "Venom", "Cobra", "Mamba", "Slither", "Strike", "Toxic", "Hiss", "Scale", "Asp", "Serpent",
+  { name: "Venom", fill: "#581C87", stroke: "#3B0764", designId: "venom", players: [
+    "Fang", "Toxin", "Cobra", "Mamba", "Slither", "Strike", "Toxic", "Hiss", "Scale", "Asp", "Serpent",
+  ]},
+  { name: "El Matador", fill: "#B91C1C", stroke: "#7F1D1D", designId: "matador", players: [
+    "Toro", "Olé", "Capote", "Espada", "Picador", "Arena", "Bravo", "Rojo", "Fuego", "Paso", "Diablo",
+  ]},
+  { name: "Shadow Noir", fill: "#1F2937", stroke: "#111827", designId: "noir", players: [
+    "Shade", "Phantom", "Ghost", "Dusk", "Raven", "Obsidian", "Void", "Midnight", "Eclipse", "Wraith", "Specter",
+  ]},
+  { name: "Rainbow", fill: "#EC4899", stroke: "#8B5CF6", designId: "rainbow", players: [
+    "Prism", "Spectrum", "Arc", "Vivid", "Chroma", "Hue", "Iris", "Pixel", "Neon", "Kaleidoscope", "Aurora",
+  ]},
+  { name: "Chocolatiers", fill: "#78350F", stroke: "#451A03", designId: "chocolate", players: [
+    "Truffle", "Cocoa", "Ganache", "Praline", "Mousse", "Fudge", "Bonbon", "Hazel", "Caramel", "Velvet", "Swiss",
+  ]},
+  { name: "Radioactive", fill: "#84CC16", stroke: "#3F6212", designId: "radioactive", players: [
+    "Isotope", "Neutron", "Gamma", "Geiger", "Pluton", "Fusion", "Reactor", "Fallout", "Atom", "Nucleus", "Radium",
+  ]},
+  { name: "Lucky Clover", fill: "#16A34A", stroke: "#166534", designId: "clover", players: [
+    "Shamrock", "Charm", "Fortune", "Leprechaun", "Emerald", "Lucky", "Celtic", "Paddy", "Clover", "Dublin", "Gaelic",
+  ]},
+  { name: "Archangels", fill: "#FBBF24", stroke: "#F5F5F5", designId: "archangel", players: [
+    "Michael", "Gabriel", "Raphael", "Seraph", "Halo", "Wings", "Divine", "Cherub", "Grace", "Glory", "Nimbus",
+  ]},
+  { name: "Red Devils", fill: "#DC2626", stroke: "#450A0A", designId: "reddevils", players: [
+    "Lucifer", "Pitchfork", "Brimstone", "Hellfire", "Imp", "Daemon", "Blaze", "Infernal", "Scorch", "Horns", "Diavolo",
+  ]},
+  { name: "Scousers", fill: "#0EA5E9", stroke: "#0369A1", designId: "scousers", players: [
+    "Mersey", "Docker", "Ferry", "Beatle", "Liver", "Pier", "Albert", "Birken", "Anfield", "Toffee", "Woolly",
+  ]},
+  { name: "Orange Rangers", fill: "#F97316", stroke: "#EA580C", designId: "orangerangers", players: [
+    "Sheriff", "Deputy", "Marshal", "Ranger", "Scout", "Outlaw", "Mustang", "Bandit", "Posse", "Frontier", "Lasso",
+  ]},
+  { name: "Vampires", fill: "#7F1D1D", stroke: "#1C1917", designId: "vampires", players: [
+    "Dracula", "Nosferatu", "Fang", "Bat", "Dusk", "Coffin", "Shadow", "Blood", "Crimson", "Count", "Nightshade",
+  ]},
+  { name: "Milkers", fill: "#FAFAF9", stroke: "#D6D3D1", designId: "milkers", players: [
+    "Daisy", "Buttercup", "Clover", "Jersey", "Holstein", "Cream", "Churner", "Pasteur", "Whey", "Cheddar", "Moo",
+  ]},
+  { name: "Green Ducks", fill: "#22C55E", stroke: "#15803D", designId: "greenducks", players: [
+    "Quack", "Waddle", "Drake", "Mallard", "Puddle", "Feather", "Bill", "Pond", "Webfoot", "Dabble", "Reed",
+  ]},
+  { name: "Fine Wines", fill: "#831843", stroke: "#500724", designId: "finewines", players: [
+    "Merlot", "Cabernet", "Pinot", "Shiraz", "Vintage", "Barrel", "Cork", "Decant", "Sommelier", "Bordeaux", "Chianti",
+  ]},
+  { name: "AC Musician", fill: "#1a1a1a", stroke: "#000000", designId: "musician", players: [
+    "Treble", "Bass", "Forte", "Allegro", "Staccato", "Crescendo", "Tempo", "Cadence", "Harmony", "Virtuoso", "Maestro",
+  ]},
+  { name: "Red Bulls", fill: "#DC2626", stroke: "#B91C1C", designId: "redbulls", players: [
+    "Horns", "Charge", "Stampede", "Rodeo", "Matador", "Arena", "Hoof", "Taurus", "Bronco", "Thunder", "Rampage",
   ]},
 ];
 

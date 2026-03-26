@@ -40,7 +40,7 @@ artifacts-monorepo/
 
 Frontend-only React + Vite game at `artifacts/marble-football/`. Features:
 
-- **Four modes**: Classic (16 uniquely named/designed marbles), Coloured Marbles, Country Flags, UEFA Champions League
+- **Four modes**: Classic (32 uniquely named/designed marbles in Round of 32 bracket), Coloured Marbles, Country Flags, UEFA Champions League
 - **Two formats**: Bracket (single-elimination tournament) and Imperialism (territory conquest)
 - **Physics-based gameplay**: HTML5 Canvas with Newtonian elastic collisions, goalkeeper AI
 - **Match rules**: 90-second timer, golden goal on ties, automatic bracket advancement

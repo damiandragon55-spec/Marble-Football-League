@@ -34,8 +34,8 @@ export interface ImperialismState {
   mode: "grid" | "world";
 }
 
-const GRID_W = 10;
-const GRID_H = 10;
+const GRID_W = 12;
+const GRID_H = 12;
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];

@@ -16,7 +16,7 @@ const modes: {
   {
     mode: "classic",
     title: "Classic",
-    desc: "16 uniquely designed marbles with character",
+    desc: "32 uniquely designed marbles with character",
     icon: "🎱♠️⚡🌟",
     formats: ["bracket", "imperialism"],
   },
