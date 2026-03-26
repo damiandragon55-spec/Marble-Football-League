@@ -1096,6 +1096,77 @@ export function getDesignCanvas(designId: string): HTMLCanvasElement | null {
   return cached;
 }
 
+export function drawFootball(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  radius: number,
+): void {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  const bg = ctx.createRadialGradient(x - radius * 0.3, y - radius * 0.3, radius * 0.05, x, y, radius);
+  bg.addColorStop(0, "#ffffff");
+  bg.addColorStop(0.6, "#f0f0f0");
+  bg.addColorStop(1, "#cccccc");
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.strokeStyle = "#555";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.clip();
+
+  const pentR = radius * 0.28;
+  const pentDist = radius * 0.58;
+
+  function drawPentagon(cx: number, cy: number, r: number, filled: boolean) {
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+      const px = cx + r * Math.cos(a);
+      const py = cy + r * Math.sin(a);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    if (filled) {
+      ctx.fillStyle = "#1a1a1a";
+      ctx.fill();
+    }
+    ctx.strokeStyle = "#555";
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
+  drawPentagon(x, y, pentR, true);
+
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    const px = x + pentDist * Math.cos(a);
+    const py = y + pentDist * Math.sin(a);
+    drawPentagon(px, py, pentR * 0.85, false);
+  }
+
+  for (let i = 0; i < 5; i++) {
+    const a1 = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    const cx1 = x + pentR * Math.cos(a1);
+    const cy1 = y + pentR * Math.sin(a1);
+    const ex = x + pentDist * Math.cos(a1);
+    const ey = y + pentDist * Math.sin(a1);
+    ctx.beginPath();
+    ctx.moveTo(cx1, cy1);
+    ctx.lineTo(ex, ey);
+    ctx.strokeStyle = "#555";
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
 export function drawCircularFlag(
   ctx: CanvasRenderingContext2D,
   flagCanvas: HTMLCanvasElement,

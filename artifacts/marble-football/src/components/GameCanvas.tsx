@@ -7,7 +7,7 @@ import {
   GOAL_WIDTH,
   GOAL_HEIGHT,
 } from "@/game/constants";
-import { getFlagCanvas, getDesignCanvas, drawCircularFlag } from "@/game/flagLoader";
+import { getFlagCanvas, getDesignCanvas, drawCircularFlag, drawFootball } from "@/game/flagLoader";
 
 interface GameCanvasProps {
   matchState: MatchState;
@@ -151,42 +151,7 @@ export default function GameCanvas({ matchState, team1Index, team2Index, teams }
       }
 
       const { ball } = matchState;
-      ctx.beginPath();
-      ctx.arc(ball.pos.x, ball.pos.y, ball.radius, 0, Math.PI * 2);
-      const ballGrad = ctx.createRadialGradient(
-        ball.pos.x - ball.radius * 0.3,
-        ball.pos.y - ball.radius * 0.3,
-        ball.radius * 0.1,
-        ball.pos.x,
-        ball.pos.y,
-        ball.radius
-      );
-      ballGrad.addColorStop(0, "#ffffff");
-      ballGrad.addColorStop(0.7, "#e0e0e0");
-      ballGrad.addColorStop(1, "#999999");
-      ctx.fillStyle = ballGrad;
-      ctx.fill();
-      ctx.strokeStyle = "#666";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      const pentagons = 5;
-      for (let i = 0; i < pentagons; i++) {
-        const angle = (i / pentagons) * Math.PI * 2 - Math.PI / 2;
-        const px = ball.pos.x + Math.cos(angle) * ball.radius * 0.55;
-        const py = ball.pos.y + Math.sin(angle) * ball.radius * 0.55;
-        ctx.beginPath();
-        for (let j = 0; j < 5; j++) {
-          const a = angle + (j / 5) * Math.PI * 2;
-          const sx = px + Math.cos(a) * ball.radius * 0.2;
-          const sy = py + Math.sin(a) * ball.radius * 0.2;
-          if (j === 0) ctx.moveTo(sx, sy);
-          else ctx.lineTo(sx, sy);
-        }
-        ctx.closePath();
-        ctx.fillStyle = "rgba(0,0,0,0.15)";
-        ctx.fill();
-      }
+      drawFootball(ctx, ball.pos.x, ball.pos.y, ball.radius);
 
       if (matchState.goalAnimation > 0 && matchState.lastGoalTeam !== null) {
         const alpha = matchState.goalAnimation / 60;
