@@ -14,6 +14,7 @@ interface MatchViewProps {
   goldenGoalFromStart: boolean;
   legLabel: string | null;
   aggregateScores: [number, number] | null;
+  matchDuration?: number;
   onLegEnd: (scores: [number, number], goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[], goalClips: GoalClip[]) => void;
 }
 
@@ -62,8 +63,10 @@ export default function MatchView({
   goldenGoalFromStart,
   legLabel,
   aggregateScores,
+  matchDuration: matchDurationProp,
   onLegEnd,
 }: MatchViewProps) {
+  const duration = matchDurationProp ?? MATCH_DURATION;
   const [matchState, setMatchState] = useState<MatchState>(() => createInitialState(homeTeamIndex));
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const frameRef = useRef<number>(0);
@@ -84,7 +87,7 @@ export default function MatchView({
       initial.timeLeft = 0;
       initial.isGoldenGoal = true;
     } else {
-      initial.timeLeft = MATCH_DURATION;
+      initial.timeLeft = duration;
     }
 
     allFramesRef.current = [];
@@ -104,7 +107,7 @@ export default function MatchView({
     if (!goldenGoalFromStart) {
       timerRef.current = setInterval(() => {
         const elapsed = (Date.now() - startTimeRef.current) / 1000;
-        const remaining = Math.max(0, MATCH_DURATION - elapsed);
+        const remaining = Math.max(0, duration - elapsed);
 
         setMatchState((prev) => {
           if (prev.isFinished) return prev;

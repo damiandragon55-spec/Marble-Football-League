@@ -316,6 +316,7 @@ function BracketApp({
           goldenGoalFromStart={goldenGoalFromStart}
           legLabel={legLabel}
           aggregateScores={aggregateScores}
+          matchDuration={twoLeg ? 45 : undefined}
           onLegEnd={handleLegEnd}
         />
       ) : null}
