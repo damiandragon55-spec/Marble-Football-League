@@ -425,22 +425,28 @@ const CLASSIC_DESIGNS: Record<string, FlagDrawFn> = {
   blackjack: (ctx, w, h) => {
     ctx.fillStyle = "#1a1a1a";
     ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.45;
+    const s = h * 0.18;
     ctx.fillStyle = "#D4AF37";
     ctx.beginPath();
-    ctx.moveTo(w * 0.5, h * 0.15);
-    ctx.lineTo(w * 0.85, h * 0.5);
-    ctx.lineTo(w * 0.5, h * 0.85);
-    ctx.lineTo(w * 0.15, h * 0.5);
+    ctx.arc(cx - s * 0.55, cy, s * 0.65, Math.PI, 0, true);
+    ctx.arc(cx + s * 0.55, cy, s * 0.65, Math.PI, 0, true);
+    ctx.lineTo(cx, cy + s * 1.5);
+    ctx.lineTo(cx - s * 1.2, cy);
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = "#1a1a1a";
+    ctx.moveTo(cx, cy + s * 0.8);
     ctx.beginPath();
-    ctx.moveTo(w * 0.5, h * 0.28);
-    ctx.lineTo(w * 0.72, h * 0.5);
-    ctx.lineTo(w * 0.5, h * 0.72);
-    ctx.lineTo(w * 0.28, h * 0.5);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(cx, cy + s * 0.8);
+    ctx.lineTo(cx, h * 0.88);
+    ctx.lineWidth = s * 0.25;
+    ctx.strokeStyle = "#D4AF37";
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - s * 0.5, h * 0.88);
+    ctx.quadraticCurveTo(cx, h * 0.78, cx + s * 0.5, h * 0.88);
+    ctx.lineWidth = s * 0.2;
+    ctx.stroke();
   },
   bluelegend: (ctx, w, h) => {
     const g = ctx.createRadialGradient(w * 0.3, h * 0.3, 0, w * 0.5, h * 0.5, w * 0.6);
