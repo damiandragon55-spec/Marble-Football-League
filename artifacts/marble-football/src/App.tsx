@@ -37,7 +37,7 @@ function App() {
       }
       setTournament(null);
     } else {
-      setTournament(createTournament(selectedMode === "champions", t.length));
+      setTournament(createTournament(selectedMode === "champions" || selectedMode === "classic", t.length));
       setImperialism(null);
     }
   }, []);
@@ -244,7 +244,7 @@ function BracketApp({
   };
 
   const handleNewTournament = () => {
-    setTournament(createTournament(mode === "champions", teams.length) as any);
+    setTournament(createTournament(mode === "champions" || mode === "classic", teams.length) as any);
   };
 
   let legLabel: string | null = null;

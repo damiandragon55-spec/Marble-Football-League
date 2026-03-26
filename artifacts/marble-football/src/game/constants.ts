@@ -404,7 +404,7 @@ export const CLASSIC_TEAMS: TeamDef[] = [
     "Mersey", "Docker", "Ferry", "Beatle", "Liver", "Pier", "Albert", "Birken", "Anfield", "Toffee", "Woolly",
   ]},
   { name: "Orange Rangers", fill: "#F97316", stroke: "#EA580C", designId: "orangerangers", players: [
-    "Sheriff", "Deputy", "Marshal", "Ranger", "Scout", "Outlaw", "Mustang", "Bandit", "Posse", "Frontier", "Lasso",
+    "Zest", "Peel", "Citrus", "Juicy", "Pulp", "Navel", "Tangy", "Squeeze", "Segment", "Clementine", "Marmalade",
   ]},
   { name: "Vampires", fill: "#7F1D1D", stroke: "#1C1917", designId: "vampires", players: [
     "Dracula", "Nosferatu", "Fang", "Bat", "Dusk", "Coffin", "Shadow", "Blood", "Crimson", "Count", "Nightshade",

@@ -911,23 +911,31 @@ const CLASSIC_DESIGNS: Record<string, FlagDrawFn> = {
     ctx.fill();
   },
   orangerangers: (ctx, w, h) => {
-    ctx.fillStyle = "#F97316";
-    ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = "#EA580C";
+    ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.52;
+    ctx.fillStyle = "#F97316";
     ctx.beginPath();
-    const cx = w * 0.5, cy = h * 0.5, r = h * 0.28;
-    for (let i = 0; i < 5; i++) {
-      const outerA = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-      const innerA = -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / 5;
-      ctx.lineTo(cx + r * Math.cos(outerA), cy + r * Math.sin(outerA));
-      ctx.lineTo(cx + r * 0.45 * Math.cos(innerA), cy + r * 0.45 * Math.sin(innerA));
-    }
-    ctx.closePath();
+    ctx.arc(cx, cy, h * 0.32, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#FBBF24";
+    ctx.fillStyle = "#FB923C";
     ctx.beginPath();
-    ctx.arc(cx, cy, h * 0.08, 0, Math.PI * 2);
+    ctx.arc(cx, cy, h * 0.22, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = "#FDBA74";
+    ctx.beginPath();
+    ctx.arc(cx, cy, h * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#16A34A";
+    ctx.beginPath();
+    ctx.ellipse(cx + w * 0.05, cy - h * 0.32, w * 0.12, h * 0.06, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#15803D";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - h * 0.2);
+    ctx.quadraticCurveTo(cx + w * 0.02, cy - h * 0.35, cx, cy - h * 0.38);
+    ctx.stroke();
   },
   vampires: (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
