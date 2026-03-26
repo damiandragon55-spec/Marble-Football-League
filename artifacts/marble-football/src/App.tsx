@@ -101,7 +101,7 @@ function ImperialismApp({
     setImperialism((prev: ImperialismState) => ({ ...prev, isMatchActive: true }));
   };
 
-  const handleMatchEnd = (scores: [number, number]) => {
+  const handleMatchEnd = (scores: [number, number], goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[]) => {
     setImperialism((prev: ImperialismState) => {
       if (prev.currentAttacker === null || prev.currentDefender === null) return prev;
 
@@ -114,7 +114,12 @@ function ImperialismApp({
         return { ...prev, isMatchActive: true };
       }
 
-      return resolveMatch(prev, winner);
+      return resolveMatch(prev, winner, {
+        score: scores,
+        team1Index: prev.currentDefender,
+        team2Index: prev.currentAttacker,
+        goalEvents,
+      });
     });
   };
 
@@ -192,7 +197,7 @@ function BracketApp({
     setTournament((prev) => prev ? { ...prev, isMatchActive: true } : prev);
   };
 
-  const handleLegEnd = (scores: [number, number]) => {
+  const handleLegEnd = (scores: [number, number], _goalEvents?: { teamIndex: number; marbleIndex: number; matchSecond: number }[]) => {
     if (!tournament || !currentMatch) return;
 
     if (isLeg1) {

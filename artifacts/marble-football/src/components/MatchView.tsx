@@ -14,7 +14,7 @@ interface MatchViewProps {
   goldenGoalFromStart: boolean;
   legLabel: string | null;
   aggregateScores: [number, number] | null;
-  onLegEnd: (scores: [number, number]) => void;
+  onLegEnd: (scores: [number, number], goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[]) => void;
 }
 
 export default function MatchView({
@@ -108,7 +108,7 @@ export default function MatchView({
     endedRef.current = true;
     if (timerRef.current) clearInterval(timerRef.current);
     const timeout = setTimeout(() => {
-      onLegEnd([matchState.scores[0], matchState.scores[1]]);
+      onLegEnd([matchState.scores[0], matchState.scores[1]], matchState.goalEvents);
     }, 2500);
     return () => clearTimeout(timeout);
   }, [matchState.isFinished, matchState.scores, onLegEnd]);

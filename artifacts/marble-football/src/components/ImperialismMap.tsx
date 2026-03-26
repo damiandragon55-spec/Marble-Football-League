@@ -1,5 +1,7 @@
-import type { ImperialismState } from "@/game/imperialism";
+import { useState } from "react";
+import type { ImperialismState, TurnLogEntry } from "@/game/imperialism";
 import type { TeamDef } from "@/game/constants";
+import HighlightReel from "./HighlightReel";
 
 interface ImperialismMapProps {
   state: ImperialismState;
@@ -25,6 +27,7 @@ export default function ImperialismMap({
   onNewGame,
   onBackToMenu,
 }: ImperialismMapProps) {
+  const [selectedEntry, setSelectedEntry] = useState<TurnLogEntry | null>(null);
   const { grid, gridWidth, gridHeight } = state;
   const isWorldMap = state.mode === "world";
 
@@ -235,10 +238,16 @@ export default function ImperialismMap({
 
       {state.turnLog.length > 0 && (
         <div className="mt-4 max-h-40 overflow-y-auto">
-          <h3 className="text-xs font-bold text-gray-500 uppercase mb-1">Battle Log</h3>
+          <h3 className="text-xs font-bold text-gray-500 uppercase mb-1">
+            Battle Log <span className="text-gray-600 font-normal">(click for highlights)</span>
+          </h3>
           <div className="space-y-0.5">
             {[...state.turnLog].reverse().map((entry, i) => (
-              <div key={i} className="text-xs text-gray-400">
+              <div
+                key={i}
+                className="text-xs text-gray-400 cursor-pointer hover:bg-gray-800/50 rounded px-1 py-0.5 transition-colors"
+                onClick={() => setSelectedEntry(entry)}
+              >
                 <span className="font-semibold" style={{ color: teams[entry.attacker].fill }}>
                   {teams[entry.attacker].name}
                 </span>
@@ -246,15 +255,29 @@ export default function ImperialismMap({
                 <span className="font-semibold" style={{ color: teams[entry.defender].fill }}>
                   {teams[entry.defender].name}
                 </span>
+                {entry.score ? (
+                  <span className="text-gray-500 ml-1">
+                    ({entry.score[0]}-{entry.score[1]})
+                  </span>
+                ) : null}
                 {" → "}
                 <span className="font-bold" style={{ color: teams[entry.winner].fill }}>
                   {teams[entry.winner].name}
                 </span>
                 {" wins"}
+                <span className="ml-1 text-gray-600">▶</span>
               </div>
             ))}
           </div>
         </div>
+      )}
+
+      {selectedEntry && (
+        <HighlightReel
+          entry={selectedEntry}
+          teams={teams}
+          onClose={() => setSelectedEntry(null)}
+        />
       )}
 
       {!state.isComplete && (

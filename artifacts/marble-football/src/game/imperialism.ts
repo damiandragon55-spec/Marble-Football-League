@@ -1,10 +1,20 @@
 import { getWorldNeighbors } from "./worldMapData";
 
+export interface TurnLogGoalEvent {
+  teamIndex: number;
+  marbleIndex: number;
+  matchSecond: number;
+}
+
 export interface TurnLogEntry {
   attacker: number;
   defender: number;
   direction: string;
   winner: number;
+  score: [number, number];
+  team1Index: number;
+  team2Index: number;
+  goalEvents: TurnLogGoalEvent[];
 }
 
 export interface ImperialismState {
@@ -209,7 +219,8 @@ export function pickNextTurn(state: ImperialismState): ImperialismState {
 
 export function resolveMatch(
   state: ImperialismState,
-  winner: number
+  winner: number,
+  matchData?: { score: [number, number]; team1Index: number; team2Index: number; goalEvents: TurnLogGoalEvent[] }
 ): ImperialismState {
   const attacker = state.currentAttacker!;
   const defender = state.currentDefender!;
@@ -226,6 +237,10 @@ export function resolveMatch(
     defender,
     direction: state.attackDirection!,
     winner,
+    score: matchData?.score ?? [0, 0],
+    team1Index: matchData?.team1Index ?? defender,
+    team2Index: matchData?.team2Index ?? attacker,
+    goalEvents: matchData?.goalEvents ?? [],
   };
 
   const newState: ImperialismState = {
