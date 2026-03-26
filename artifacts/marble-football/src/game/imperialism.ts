@@ -5,6 +5,8 @@ export interface TurnLogGoalEvent {
   teamIndex: number;
   marbleIndex: number;
   matchSecond: number;
+  isOwnGoal?: boolean;
+  ogScorerIndex?: number;
 }
 
 export interface TurnLogEntry {

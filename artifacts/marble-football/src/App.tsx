@@ -102,7 +102,7 @@ function ImperialismApp({
     setImperialism((prev: ImperialismState) => ({ ...prev, isMatchActive: true }));
   };
 
-  const handleMatchEnd = (scores: [number, number], goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[], goalClips: import("@/game/types").GoalClip[]) => {
+  const handleMatchEnd = (scores: [number, number], goalEvents: import("@/game/types").GoalEvent[], goalClips: import("@/game/types").GoalClip[]) => {
     setImperialism((prev: ImperialismState) => {
       if (prev.currentAttacker === null || prev.currentDefender === null) return prev;
 
@@ -318,6 +318,7 @@ function BracketApp({
           legLabel={legLabel}
           aggregateScores={aggregateScores}
           matchDuration={twoLeg && !isFinalRound(tournament) ? 45 : undefined}
+          legTimeOffset={twoLeg && !isFinalRound(tournament) && tournament.currentLeg === 2 ? 45 : 0}
           onLegEnd={handleLegEnd}
         />
       ) : null}

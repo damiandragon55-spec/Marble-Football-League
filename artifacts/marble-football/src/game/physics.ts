@@ -349,11 +349,15 @@ export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): Matc
     const lastTouchWasDefender = state.lastTouchTeamIndex === defender;
 
     let marbleIndex: number;
+    let isOwnGoal = false;
+    let ogScorerIndex: number | undefined;
     if (lastTouchWasDefender) {
       const wasOnTarget = state.wasOnTargetBeforeTouch[defender];
       if (wasOnTarget) {
         marbleIndex = state.lastTouchByTeam[goalScorer] ?? -1;
       } else {
+        isOwnGoal = true;
+        ogScorerIndex = state.lastTouchByTeam[defender] ?? -1;
         marbleIndex = -1;
       }
     } else {
@@ -364,6 +368,8 @@ export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): Matc
       teamIndex: goalScorer,
       marbleIndex,
       matchSecond,
+      isOwnGoal,
+      ogScorerIndex,
     });
 
     if (state.isGoldenGoal) {

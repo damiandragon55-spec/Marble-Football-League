@@ -34,6 +34,8 @@ export interface GoalEvent {
   teamIndex: number;
   marbleIndex: number;
   matchSecond: number;
+  isOwnGoal?: boolean;
+  ogScorerIndex?: number;
 }
 
 export interface MatchState {
@@ -73,6 +75,8 @@ export interface GoalClip {
   teamIndex: number;
   marbleIndex: number;
   matchSecond: number;
+  isOwnGoal?: boolean;
+  ogScorerIndex?: number;
 }
 
 export interface MatchPairing {

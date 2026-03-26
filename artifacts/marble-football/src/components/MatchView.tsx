@@ -15,6 +15,7 @@ interface MatchViewProps {
   legLabel: string | null;
   aggregateScores: [number, number] | null;
   matchDuration?: number;
+  legTimeOffset?: number;
   onLegEnd: (scores: [number, number], goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[], goalClips: GoalClip[]) => void;
 }
 
@@ -35,7 +36,7 @@ function captureFrame(state: MatchState): ReplayFrame {
 function extractClips(
   allFrames: ReplayFrame[],
   goalFrameIndices: number[],
-  goalEvents: { teamIndex: number; marbleIndex: number; matchSecond: number }[],
+  goalEvents: import("@/game/types").GoalEvent[],
   marbleInfo: ReplayMarbleInfo[],
   ballRadius: number,
 ): GoalClip[] {
@@ -50,6 +51,8 @@ function extractClips(
       teamIndex: ge.teamIndex,
       marbleIndex: ge.marbleIndex,
       matchSecond: ge.matchSecond,
+      isOwnGoal: ge.isOwnGoal,
+      ogScorerIndex: ge.ogScorerIndex,
     };
   });
 }
@@ -64,6 +67,7 @@ export default function MatchView({
   legLabel,
   aggregateScores,
   matchDuration: matchDurationProp,
+  legTimeOffset = 0,
   onLegEnd,
 }: MatchViewProps) {
   const duration = matchDurationProp ?? MATCH_DURATION;
@@ -205,12 +209,20 @@ export default function MatchView({
   const team1Goals = matchState.goalEvents.filter((e) => e.teamIndex === 0);
   const team2Goals = matchState.goalEvents.filter((e) => e.teamIndex === 1);
 
-  const getGoalScorerName = (teamIdx: number, marbleIdx: number): string => {
+  const getGoalScorerName = (teamIdx: number, g: import("@/game/types").GoalEvent): string => {
     const team = teamIdx === 0 ? t1 : t2;
-    if (team.players && marbleIdx >= 0 && marbleIdx < team.players.length) {
-      return team.players[marbleIdx];
+    if (g.isOwnGoal) {
+      const otherTeam = teamIdx === 0 ? t2 : t1;
+      const ogIdx = g.ogScorerIndex ?? -1;
+      const name = otherTeam.players && ogIdx >= 0 && ogIdx < otherTeam.players.length
+        ? otherTeam.players[ogIdx]
+        : "Unknown";
+      return `${name} [OG]`;
     }
-    return "OG";
+    if (team.players && g.marbleIndex >= 0 && g.marbleIndex < team.players.length) {
+      return team.players[g.marbleIndex];
+    }
+    return "Unknown";
   };
 
   return (
@@ -244,7 +256,7 @@ export default function MatchView({
               <div className="mt-0.5">
                 {team1Goals.map((g, i) => (
                   <div key={i} className="text-xs text-gray-400 leading-tight">
-                    {getGoalScorerName(0, g.marbleIndex)} {g.matchSecond}'
+                    {getGoalScorerName(0, g)} {g.matchSecond + legTimeOffset}'
                   </div>
                 ))}
               </div>
@@ -282,7 +294,7 @@ export default function MatchView({
               <div className="mt-0.5">
                 {team2Goals.map((g, i) => (
                   <div key={i} className="text-xs text-gray-400 leading-tight">
-                    {getGoalScorerName(1, g.marbleIndex)} {g.matchSecond}'
+                    {getGoalScorerName(1, g)} {g.matchSecond + legTimeOffset}'
                   </div>
                 ))}
               </div>

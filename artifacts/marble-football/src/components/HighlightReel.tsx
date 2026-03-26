@@ -168,12 +168,20 @@ export default function HighlightReel({ entry, teams, onClose }: HighlightReelPr
   const team2 = teams[entry.team2Index];
   const teamDefs: [TeamDef, TeamDef] = [team1, team2];
 
-  const getGoalScorerName = useCallback((teamIdx: number, marbleIdx: number): string => {
-    const team = teamIdx === 0 ? team1 : team2;
-    if (team.players && marbleIdx >= 0 && marbleIdx < team.players.length) {
-      return team.players[marbleIdx];
+  const getGoalScorerLabel = useCallback((g: import("@/game/types").GoalEvent): string => {
+    const team = g.teamIndex === 0 ? team1 : team2;
+    if (g.isOwnGoal) {
+      const otherTeam = g.teamIndex === 0 ? team2 : team1;
+      const ogIdx = g.ogScorerIndex ?? -1;
+      const name = otherTeam.players && ogIdx >= 0 && ogIdx < otherTeam.players.length
+        ? otherTeam.players[ogIdx]
+        : "Unknown";
+      return `${name} [OG]`;
     }
-    return "OG";
+    if (team.players && g.marbleIndex >= 0 && g.marbleIndex < team.players.length) {
+      return team.players[g.marbleIndex];
+    }
+    return "Unknown";
   }, [team1, team2]);
 
   useEffect(() => {
@@ -316,7 +324,7 @@ export default function HighlightReel({ entry, teams, onClose }: HighlightReelPr
           <>
             <div className="text-center mb-2">
               <span className="text-sm font-semibold px-3 py-1 rounded-full bg-gray-800 text-yellow-400 border border-gray-700">
-                ⚽ Goal {currentClipIdx + 1} of {clips.length} — {getGoalScorerName(currentGoal.teamIndex, currentGoal.marbleIndex)} {currentGoal.matchSecond}'
+                ⚽ Goal {currentClipIdx + 1} of {clips.length} — {getGoalScorerLabel(currentGoal)} {currentGoal.matchSecond}'
               </span>
             </div>
             <div
@@ -344,7 +352,7 @@ export default function HighlightReel({ entry, teams, onClose }: HighlightReelPr
                     <div key={i} className="flex items-center gap-2 text-sm px-3 py-1.5 rounded bg-gray-800/50">
                       <span className="text-yellow-400">⚽</span>
                       <span className="font-semibold" style={{ color: team.fill }}>
-                        {getGoalScorerName(g.teamIndex, g.marbleIndex)}
+                        {getGoalScorerLabel(g)}
                       </span>
                       <span className="text-gray-500 font-mono text-xs">{g.matchSecond}'</span>
                     </div>
