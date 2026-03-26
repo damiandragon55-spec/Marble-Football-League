@@ -7,6 +7,7 @@ import {
   recordLeg1,
   getCurrentMatch,
   needsTwoLegs,
+  isFinalRound,
 } from "@/game/tournament";
 import type { ImperialismState } from "@/game/imperialism";
 import { createImperialism, pickNextTurn, resolveMatch } from "@/game/imperialism";
@@ -316,7 +317,7 @@ function BracketApp({
           goldenGoalFromStart={goldenGoalFromStart}
           legLabel={legLabel}
           aggregateScores={aggregateScores}
-          matchDuration={twoLeg ? 45 : undefined}
+          matchDuration={twoLeg && !isFinalRound(tournament) ? 45 : undefined}
           onLegEnd={handleLegEnd}
         />
       ) : null}
