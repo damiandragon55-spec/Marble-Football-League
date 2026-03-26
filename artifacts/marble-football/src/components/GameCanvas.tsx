@@ -7,7 +7,7 @@ import {
   GOAL_WIDTH,
   GOAL_HEIGHT,
 } from "@/game/constants";
-import { getFlagCanvas, drawCircularFlag } from "@/game/flagLoader";
+import { getFlagCanvas, getDesignCanvas, drawCircularFlag } from "@/game/flagLoader";
 
 interface GameCanvasProps {
   matchState: MatchState;
@@ -81,9 +81,11 @@ export default function GameCanvas({ matchState, team1Index, team2Index, teams }
         const team = teamDefs[marble.teamIndex];
         const r = marble.radius;
         const flagCanvas = team.countryCode ? getFlagCanvas(team.countryCode) : null;
+        const designCanvas = team.designId ? getDesignCanvas(team.designId) : null;
+        const circularCanvas = flagCanvas || designCanvas;
 
-        if (flagCanvas) {
-          drawCircularFlag(ctx, flagCanvas, marble.pos.x, marble.pos.y, r);
+        if (circularCanvas) {
+          drawCircularFlag(ctx, circularCanvas, marble.pos.x, marble.pos.y, r);
 
           if (marble.isGoalkeeper) {
             ctx.beginPath();

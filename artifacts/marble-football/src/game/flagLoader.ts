@@ -421,6 +421,351 @@ export function getFlagCanvas(countryCode: string): HTMLCanvasElement | null {
   return cached;
 }
 
+const CLASSIC_DESIGNS: Record<string, FlagDrawFn> = {
+  blackjack: (ctx, w, h) => {
+    ctx.fillStyle = "#1a1a1a";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#D4AF37";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5, h * 0.15);
+    ctx.lineTo(w * 0.85, h * 0.5);
+    ctx.lineTo(w * 0.5, h * 0.85);
+    ctx.lineTo(w * 0.15, h * 0.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#1a1a1a";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5, h * 0.28);
+    ctx.lineTo(w * 0.72, h * 0.5);
+    ctx.lineTo(w * 0.5, h * 0.72);
+    ctx.lineTo(w * 0.28, h * 0.5);
+    ctx.closePath();
+    ctx.fill();
+  },
+  bluelegend: (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w * 0.3, h * 0.3, 0, w * 0.5, h * 0.5, w * 0.6);
+    g.addColorStop(0, "#60A5FA");
+    g.addColorStop(0.5, "#1E3A8A");
+    g.addColorStop(1, "#0F1D45");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#93C5FD";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.5, w * 0.28, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.5, w * 0.15, 0, Math.PI * 2);
+    ctx.stroke();
+  },
+  thunderbird: (ctx, w, h) => {
+    ctx.fillStyle = "#FACC15";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#7C3AED";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.55, h * 0.1);
+    ctx.lineTo(w * 0.35, h * 0.45);
+    ctx.lineTo(w * 0.55, h * 0.4);
+    ctx.lineTo(w * 0.4, h * 0.9);
+    ctx.lineTo(w * 0.7, h * 0.5);
+    ctx.lineTo(w * 0.5, h * 0.55);
+    ctx.closePath();
+    ctx.fill();
+  },
+  goldenstar: (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w * 0.4, h * 0.4, 0, w * 0.5, h * 0.5, w * 0.5);
+    g.addColorStop(0, "#FDE68A");
+    g.addColorStop(0.6, "#F59E0B");
+    g.addColorStop(1, "#B45309");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#FFFBEB";
+    const cx = w * 0.5, cy = h * 0.5, r = h * 0.3;
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i * 4 * Math.PI) / 5;
+      ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.fill();
+  },
+  nacho: (ctx, w, h) => {
+    ctx.fillStyle = "#F97316";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#16A34A";
+    const zigW = w / 5;
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * zigW, h * 0.35);
+      ctx.lineTo(i * zigW + zigW / 2, h * 0.65);
+      ctx.lineTo(i * zigW + zigW, h * 0.35);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#FDE047";
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.5, h * 0.15, 0, Math.PI * 2);
+    ctx.fill();
+  },
+  redvelvet: (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, w * 0.6);
+    g.addColorStop(0, "#FCA5A5");
+    g.addColorStop(0.4, "#991B1B");
+    g.addColorStop(1, "#450A0A");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#FEF2F2";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 4; a += 0.1) {
+      const r = (a / (Math.PI * 4)) * w * 0.4;
+      const x = w * 0.5 + r * Math.cos(a);
+      const y = h * 0.5 + r * Math.sin(a);
+      if (a === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  },
+  knight: (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#D1D5DB");
+    g.addColorStop(0.5, "#9CA3AF");
+    g.addColorStop(1, "#6B7280");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#1F2937";
+    ctx.fillRect(w * 0.42, h * 0.15, w * 0.16, h * 0.7);
+    ctx.fillRect(w * 0.22, h * 0.38, w * 0.56, h * 0.16);
+    ctx.strokeStyle = "#374151";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(w * 0.2, h * 0.2, w * 0.6, h * 0.6);
+  },
+  quicksilver: (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#F3F4F6");
+    g.addColorStop(0.3, "#9CA3AF");
+    g.addColorStop(0.5, "#E5E7EB");
+    g.addColorStop(0.7, "#6B7280");
+    g.addColorStop(1, "#D1D5DB");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.beginPath();
+    ctx.ellipse(w * 0.35, h * 0.35, w * 0.2, h * 0.12, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+  },
+  galacticos: (ctx, w, h) => {
+    ctx.fillStyle = "#F5F5F5";
+    ctx.fillRect(0, 0, w, h);
+    const stars = [[0.3, 0.25], [0.7, 0.2], [0.5, 0.5], [0.25, 0.7], [0.75, 0.75]];
+    ctx.fillStyle = "#D4AF37";
+    for (const [sx, sy] of stars) {
+      const cx = w * sx, cy = h * sy, r = h * 0.08;
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i * 4 * Math.PI) / 5;
+        ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.strokeStyle = "#A78BFA";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.5, w * 0.38, 0, Math.PI * 2);
+    ctx.stroke();
+  },
+  shark: (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#475569");
+    g.addColorStop(0.5, "#64748B");
+    g.addColorStop(1, "#334155");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#EF4444";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.1, h * 0.4);
+    ctx.lineTo(w * 0.9, h * 0.45);
+    ctx.lineTo(w * 0.9, h * 0.55);
+    ctx.lineTo(w * 0.1, h * 0.6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#1E293B";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.55, h * 0.1);
+    ctx.lineTo(w * 0.65, h * 0.35);
+    ctx.lineTo(w * 0.45, h * 0.35);
+    ctx.closePath();
+    ctx.fill();
+  },
+  aqua: (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#67E8F9");
+    g.addColorStop(0.5, "#06B6D4");
+    g.addColorStop(1, "#0E7490");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      const y = h * (0.3 + i * 0.2);
+      for (let x = 0; x <= w; x += 2) {
+        ctx.lineTo(x, y + Math.sin((x / w) * Math.PI * 3 + i) * h * 0.08);
+      }
+      ctx.stroke();
+    }
+  },
+  inferno: (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.7, 0, w * 0.5, h * 0.5, w * 0.6);
+    g.addColorStop(0, "#FDE047");
+    g.addColorStop(0.3, "#F97316");
+    g.addColorStop(0.6, "#DC2626");
+    g.addColorStop(1, "#7F1D1D");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#FBBF24";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.3, h * 0.8);
+    ctx.quadraticCurveTo(w * 0.2, h * 0.3, w * 0.4, h * 0.15);
+    ctx.quadraticCurveTo(w * 0.35, h * 0.4, w * 0.5, h * 0.2);
+    ctx.quadraticCurveTo(w * 0.55, h * 0.45, w * 0.65, h * 0.1);
+    ctx.quadraticCurveTo(w * 0.8, h * 0.4, w * 0.7, h * 0.8);
+    ctx.closePath();
+    ctx.fill();
+  },
+  freezy: (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, w * 0.6);
+    g.addColorStop(0, "#FFFFFF");
+    g.addColorStop(0.5, "#BAE6FD");
+    g.addColorStop(1, "#7DD3FC");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#DBEAFE";
+    ctx.lineWidth = 2;
+    const cx = w * 0.5, cy = h * 0.5;
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * w * 0.35, cy + Math.sin(a) * h * 0.35);
+      ctx.stroke();
+      ctx.beginPath();
+      const mx = cx + Math.cos(a) * w * 0.2;
+      const my = cy + Math.sin(a) * h * 0.2;
+      ctx.moveTo(mx, my);
+      ctx.lineTo(mx + Math.cos(a + 0.6) * w * 0.1, my + Math.sin(a + 0.6) * h * 0.1);
+      ctx.moveTo(mx, my);
+      ctx.lineTo(mx + Math.cos(a - 0.6) * w * 0.1, my + Math.sin(a - 0.6) * h * 0.1);
+      ctx.stroke();
+    }
+  },
+  canucks: (ctx, w, h) => {
+    ctx.fillStyle = "#DC2626";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(w * 0.3, 0, w * 0.4, h);
+    ctx.fillStyle = "#DC2626";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.5, h * 0.2);
+    ctx.lineTo(w * 0.55, h * 0.35);
+    ctx.lineTo(w * 0.7, h * 0.3);
+    ctx.lineTo(w * 0.6, h * 0.45);
+    ctx.lineTo(w * 0.75, h * 0.55);
+    ctx.lineTo(w * 0.58, h * 0.55);
+    ctx.lineTo(w * 0.6, h * 0.7);
+    ctx.lineTo(w * 0.5, h * 0.6);
+    ctx.lineTo(w * 0.4, h * 0.7);
+    ctx.lineTo(w * 0.42, h * 0.55);
+    ctx.lineTo(w * 0.25, h * 0.55);
+    ctx.lineTo(w * 0.4, h * 0.45);
+    ctx.lineTo(w * 0.3, h * 0.3);
+    ctx.lineTo(w * 0.45, h * 0.35);
+    ctx.closePath();
+    ctx.fill();
+  },
+  crypto: (ctx, w, h) => {
+    ctx.fillStyle = "#022C22";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#10B981";
+    ctx.font = `bold ${h * 0.12}px monospace`;
+    ctx.textBaseline = "top";
+    const chars = "01";
+    for (let y = 0; y < h; y += h * 0.14) {
+      for (let x = 0; x < w; x += w * 0.14) {
+        ctx.globalAlpha = 0.2 + Math.random() * 0.5;
+        ctx.fillText(chars[Math.floor(Math.random() * 2)], x, y);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#34D399";
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.5, h * 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#022C22";
+    ctx.font = `bold ${h * 0.22}px monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("₿", w * 0.5, h * 0.5);
+  },
+  viper: (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#581C87");
+    g.addColorStop(0.5, "#3B0764");
+    g.addColorStop(1, "#1E0338");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#4ADE80";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.2, h * 0.8);
+    ctx.quadraticCurveTo(w * 0.3, h * 0.2, w * 0.5, h * 0.5);
+    ctx.quadraticCurveTo(w * 0.7, h * 0.8, w * 0.8, h * 0.2);
+    ctx.stroke();
+    ctx.fillStyle = "#4ADE80";
+    ctx.beginPath();
+    ctx.moveTo(w * 0.8, h * 0.2);
+    ctx.lineTo(w * 0.9, h * 0.1);
+    ctx.lineTo(w * 0.85, h * 0.25);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(w * 0.85, h * 0.15, 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#DC2626";
+    ctx.fill();
+  },
+};
+
+const designCanvasCache = new Map<string, HTMLCanvasElement>();
+
+function createDesignCanvas(designId: string): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = FLAG_SIZE;
+  canvas.height = FLAG_SIZE;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.beginPath();
+  ctx.arc(FLAG_SIZE / 2, FLAG_SIZE / 2, FLAG_SIZE / 2, 0, Math.PI * 2);
+  ctx.clip();
+
+  const drawFn = CLASSIC_DESIGNS[designId];
+  if (drawFn) {
+    drawFn(ctx, FLAG_SIZE, FLAG_SIZE);
+  }
+
+  return canvas;
+}
+
+export function getDesignCanvas(designId: string): HTMLCanvasElement | null {
+  if (!CLASSIC_DESIGNS[designId]) return null;
+
+  let cached = designCanvasCache.get(designId);
+  if (!cached) {
+    cached = createDesignCanvas(designId);
+    designCanvasCache.set(designId, cached);
+  }
+  return cached;
+}
+
 export function drawCircularFlag(
   ctx: CanvasRenderingContext2D,
   flagCanvas: HTMLCanvasElement,

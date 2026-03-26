@@ -143,7 +143,7 @@ function ImperialismApp({
           Marble Football
         </h1>
         <p className="text-gray-400 mt-1 text-sm">
-          {mode === "marbles" ? "Coloured Marbles" : mode === "countries" ? "International" : "Champions League"} — Imperialism
+          {mode === "classic" ? "Classic" : mode === "marbles" ? "Coloured Marbles" : mode === "countries" ? "International" : "Champions League"} — Imperialism
         </p>
       </header>
 
@@ -295,7 +295,7 @@ function BracketApp({
           Marble Football
         </h1>
         <p className="text-gray-400 mt-1 text-sm">
-          {mode === "marbles" ? "Coloured Marbles" : mode === "countries" ? "International" : "Champions League"} Tournament
+          {mode === "classic" ? "Classic" : mode === "marbles" ? "Coloured Marbles" : mode === "countries" ? "International" : "Champions League"} Tournament
         </p>
         <button
           onClick={onBackToMenu}

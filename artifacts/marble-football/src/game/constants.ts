@@ -17,7 +17,7 @@ export const MARBLE_BOUNCE = 1.0;
 export const BALL_MARBLE_BOUNCE = 1.0;
 export const GOAL_FLASH_DURATION = 60;
 
-export type TeamMode = "marbles" | "countries" | "champions";
+export type TeamMode = "classic" | "marbles" | "countries" | "champions";
 
 export interface TeamDef {
   name: string;
@@ -26,6 +26,7 @@ export interface TeamDef {
   label?: string;
   flag?: string;
   countryCode?: string;
+  designId?: string;
   players?: string[];
 }
 
@@ -326,8 +327,61 @@ export const CHAMPIONS_TEAMS: TeamDef[] = [
   ]},
 ];
 
+export const CLASSIC_TEAMS: TeamDef[] = [
+  { name: "Black Jack", fill: "#1a1a1a", stroke: "#000000", designId: "blackjack", players: [
+    "Ace", "Spade", "Dealer", "Joker", "Bluff", "Vegas", "Gambit", "Stack", "Double", "Wild", "Jackpot",
+  ]},
+  { name: "Blue Legend", fill: "#1E3A8A", stroke: "#0F1D45", designId: "bluelegend", players: [
+    "Atlas", "Baron", "Noble", "Duke", "Regent", "Valor", "Titan", "Herald", "Crown", "Apex", "Sovereign",
+  ]},
+  { name: "Thunderbird", fill: "#FACC15", stroke: "#A16207", designId: "thunderbird", players: [
+    "Bolt", "Spark", "Zap", "Surge", "Flash", "Storm", "Crackle", "Volt", "Strike", "Jolt", "Thunder",
+  ]},
+  { name: "Golden Star", fill: "#F59E0B", stroke: "#B45309", designId: "goldenstar", players: [
+    "Nova", "Comet", "Shine", "Gleam", "Radiant", "Stellar", "Astro", "Blaze", "Luster", "Halo", "Glow",
+  ]},
+  { name: "Captain Nacho", fill: "#F97316", stroke: "#9A3412", designId: "nacho", players: [
+    "Cheddar", "Jalapeño", "Salsa", "Guac", "Queso", "Crunch", "Dipper", "Fiesta", "Spicy", "Tortilla", "Chipotle",
+  ]},
+  { name: "Red Velvet", fill: "#991B1B", stroke: "#450A0A", designId: "redvelvet", players: [
+    "Plush", "Cream", "Satin", "Drape", "Ruby", "Garnet", "Silk", "Merlot", "Luxe", "Riche", "Royal",
+  ]},
+  { name: "Knight", fill: "#9CA3AF", stroke: "#374151", designId: "knight", players: [
+    "Galahad", "Lance", "Shield", "Helm", "Sword", "Armor", "Squire", "Crest", "Oath", "Guard", "Steel",
+  ]},
+  { name: "Quicksilver", fill: "#D1D5DB", stroke: "#6B7280", designId: "quicksilver", players: [
+    "Mercury", "Flash", "Dash", "Swift", "Blur", "Streak", "Whip", "Zip", "Dart", "Bolt", "Rush",
+  ]},
+  { name: "Galacticos", fill: "#F5F5F5", stroke: "#A78BFA", designId: "galacticos", players: [
+    "Cosmos", "Nebula", "Orbit", "Pulsar", "Galaxy", "Starlight", "Luna", "Quasar", "Void", "Eclipse", "Zenith",
+  ]},
+  { name: "Shark Attack", fill: "#64748B", stroke: "#1E293B", designId: "shark", players: [
+    "Jaw", "Fin", "Reef", "Tide", "Chomp", "Razor", "Deep", "Frenzy", "Predator", "Torpedo", "Megalo",
+  ]},
+  { name: "Aqua", fill: "#06B6D4", stroke: "#0E7490", designId: "aqua", players: [
+    "Splash", "Ripple", "Wave", "Coral", "Surf", "Lagoon", "Mist", "Cascade", "Brook", "Marina", "Tide",
+  ]},
+  { name: "Inferno", fill: "#DC2626", stroke: "#7F1D1D", designId: "inferno", players: [
+    "Blaze", "Char", "Magma", "Scorch", "Sear", "Kindle", "Flare", "Ember", "Phoenix", "Furnace", "Cinder",
+  ]},
+  { name: "Freezy Froster", fill: "#BAE6FD", stroke: "#7DD3FC", designId: "freezy", players: [
+    "Frost", "Chill", "Icicle", "Sleet", "Blizzard", "Glacier", "Flurry", "Polar", "Hail", "Tundra", "Permafrost",
+  ]},
+  { name: "Crazy Canucks", fill: "#DC2626", stroke: "#991B1B", designId: "canucks", players: [
+    "Maple", "Moose", "Puck", "Mountie", "Timber", "Goose", "Beaver", "Toque", "Igloo", "Yukon", "Hockey",
+  ]},
+  { name: "Crypto", fill: "#065F46", stroke: "#022C22", designId: "crypto", players: [
+    "Hash", "Block", "Token", "Chain", "Node", "Ledger", "Miner", "Byte", "Cipher", "Algo", "Satoshi",
+  ]},
+  { name: "Shadow Viper", fill: "#581C87", stroke: "#3B0764", designId: "viper", players: [
+    "Fang", "Venom", "Cobra", "Mamba", "Slither", "Strike", "Toxic", "Hiss", "Scale", "Asp", "Serpent",
+  ]},
+];
+
 export function getTeams(mode: TeamMode, format: "bracket" | "imperialism" = "bracket"): TeamDef[] {
   switch (mode) {
+    case "classic":
+      return CLASSIC_TEAMS;
     case "marbles":
       return format === "imperialism" ? MARBLE_TEAMS : MARBLE_TEAMS.slice(0, 16);
     case "countries":

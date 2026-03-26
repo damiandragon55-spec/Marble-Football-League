@@ -8,7 +8,7 @@ import {
   GOAL_WIDTH,
   GOAL_HEIGHT,
 } from "@/game/constants";
-import { getFlagCanvas, drawCircularFlag } from "@/game/flagLoader";
+import { getFlagCanvas, getDesignCanvas, drawCircularFlag } from "@/game/flagLoader";
 
 interface HighlightReelProps {
   entry: TurnLogEntry;
@@ -77,9 +77,11 @@ function drawReplayFrame(
     const r = info.radius;
     const team = teams[info.teamIndex];
     const flagCnv = team.countryCode ? getFlagCanvas(team.countryCode) : null;
+    const designCnv = team.designId ? getDesignCanvas(team.designId) : null;
+    const circCnv = flagCnv || designCnv;
 
-    if (flagCnv) {
-      drawCircularFlag(ctx, flagCnv, x, y, r);
+    if (circCnv) {
+      drawCircularFlag(ctx, circCnv, x, y, r);
       if (info.isGoalkeeper) {
         ctx.beginPath();
         ctx.arc(x, y, r + 3, 0, Math.PI * 2);

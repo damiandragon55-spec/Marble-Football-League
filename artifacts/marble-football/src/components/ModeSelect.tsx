@@ -14,6 +14,13 @@ const modes: {
   formats: GameFormat[];
 }[] = [
   {
+    mode: "classic",
+    title: "Classic",
+    desc: "16 uniquely designed marbles with character",
+    icon: "🎱♠️⚡🌟",
+    formats: ["bracket", "imperialism"],
+  },
+  {
     mode: "marbles",
     title: "Coloured Marbles",
     desc: "16 vibrant marble colours battle it out",
