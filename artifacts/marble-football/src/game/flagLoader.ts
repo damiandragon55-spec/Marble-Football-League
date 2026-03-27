@@ -455,14 +455,32 @@ const CLASSIC_DESIGNS: Record<string, FlagDrawFn> = {
     g.addColorStop(1, "#0F1D45");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#93C5FD";
-    ctx.lineWidth = 3;
+    const cx = w * 0.5, cy = h * 0.48;
+    const cw = w * 0.5, ch = h * 0.32;
+    ctx.fillStyle = "#FFD700";
     ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.5, w * 0.28, 0, Math.PI * 2);
+    ctx.moveTo(cx - cw * 0.5, cy + ch * 0.2);
+    ctx.lineTo(cx - cw * 0.5, cy - ch * 0.3);
+    ctx.lineTo(cx - cw * 0.25, cy);
+    ctx.lineTo(cx, cy - ch * 0.6);
+    ctx.lineTo(cx + cw * 0.25, cy);
+    ctx.lineTo(cx + cw * 0.5, cy - ch * 0.3);
+    ctx.lineTo(cx + cw * 0.5, cy + ch * 0.2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#B8860B";
+    ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.5, w * 0.15, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.fillStyle = "#B8860B";
+    ctx.fillRect(cx - cw * 0.5, cy + ch * 0.2, cw, ch * 0.15);
+    const gems = [cx - cw * 0.25, cx, cx + cw * 0.25];
+    const colors = ["#FF0000", "#60A5FA", "#00CC00"];
+    gems.forEach((gx, i) => {
+      ctx.fillStyle = colors[i];
+      ctx.beginPath();
+      ctx.arc(gx, cy - ch * 0.05, h * 0.03, 0, Math.PI * 2);
+      ctx.fill();
+    });
   },
   thunderbird: (ctx, w, h) => {
     ctx.fillStyle = "#FACC15";
