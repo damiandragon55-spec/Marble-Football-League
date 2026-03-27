@@ -89,9 +89,11 @@ export default function MatchView({
 
     if (goldenGoalFromStart) {
       initial.timeLeft = 0;
+      initial.matchDuration = duration;
       initial.isGoldenGoal = true;
     } else {
       initial.timeLeft = duration;
+      initial.matchDuration = duration;
     }
 
     allFramesRef.current = [];

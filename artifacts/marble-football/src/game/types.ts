@@ -43,6 +43,7 @@ export interface MatchState {
   ball: Ball;
   scores: [number, number];
   timeLeft: number;
+  matchDuration: number;
   isGoldenGoal: boolean;
   isRunning: boolean;
   isFinished: boolean;

@@ -93,6 +93,7 @@ export function createInitialState(homeTeamIndex: number = -1): MatchState {
     ball,
     scores: [0, 0],
     timeLeft: 0,
+    matchDuration: MATCH_DURATION,
     isGoldenGoal: false,
     isRunning: false,
     isFinished: false,
@@ -344,7 +345,7 @@ export function stepPhysics(state: MatchState, homeTeamIndex: number = -1): Matc
     state.lastGoalTeam = goalScorer;
     state.goalAnimation = GOAL_FLASH_DURATION;
 
-    const matchSecond = Math.max(1, Math.ceil(MATCH_DURATION - state.timeLeft));
+    const matchSecond = Math.max(1, Math.ceil(state.matchDuration - state.timeLeft));
     const defender = 1 - goalScorer;
     const lastTouchWasDefender = state.lastTouchTeamIndex === defender;
 
