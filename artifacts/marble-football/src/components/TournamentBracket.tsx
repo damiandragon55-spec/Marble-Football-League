@@ -1,4 +1,4 @@
-import type { TournamentState } from "@/game/types";
+import type { TournamentState, MatchPairing } from "@/game/types";
 import type { TeamDef } from "@/game/constants";
 import { needsTwoLegs } from "@/game/tournament";
 
@@ -7,6 +7,7 @@ interface TournamentBracketProps {
   teams: TeamDef[];
   onStartMatch: () => void;
   onNewTournament: () => void;
+  onViewHighlight?: (match: MatchPairing) => void;
 }
 
 function getRoundNames(totalRounds: number): string[] {
@@ -26,6 +27,7 @@ export default function TournamentBracket({
   teams,
   onStartMatch,
   onNewTournament,
+  onViewHighlight,
 }: TournamentBracketProps) {
   const isCurrentMatch = (roundIdx: number, matchIdx: number) =>
     roundIdx === tournament.currentRound && matchIdx === tournament.currentMatch && !tournament.isComplete;
@@ -185,6 +187,15 @@ export default function TournamentBracket({
                           className="w-full mt-2 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded text-xs transition-colors"
                         >
                           {buttonLabel}
+                        </button>
+                      )}
+
+                      {hasWinner && match.goalClips && match.goalClips.length > 0 && onViewHighlight && (
+                        <button
+                          onClick={() => onViewHighlight(match)}
+                          className="w-full mt-1 px-3 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded text-[10px] transition-colors"
+                        >
+                          View Highlights
                         </button>
                       )}
                     </div>

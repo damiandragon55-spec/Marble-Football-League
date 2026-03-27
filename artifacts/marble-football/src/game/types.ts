@@ -86,6 +86,8 @@ export interface MatchPairing {
   winner: number | null;
   leg1Scores: [number, number] | null;
   leg2Scores: [number, number] | null;
+  goalClips?: GoalClip[];
+  goalEvents?: GoalEvent[];
 }
 
 export interface TournamentState {

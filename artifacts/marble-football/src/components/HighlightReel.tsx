@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { TurnLogEntry } from "@/game/imperialism";
-import type { GoalClip } from "@/game/types";
+import type { GoalClip, GoalEvent } from "@/game/types";
 import type { TeamDef } from "@/game/constants";
 import {
   FIELD_WIDTH,
@@ -10,8 +10,17 @@ import {
 } from "@/game/constants";
 import { getFlagCanvas, getDesignCanvas, drawCircularFlag, drawFootball } from "@/game/flagLoader";
 
+export interface HighlightReelData {
+  team1Index: number;
+  team2Index: number;
+  score: [number, number];
+  winner: number;
+  goalClips?: GoalClip[];
+  goalEvents: GoalEvent[];
+}
+
 interface HighlightReelProps {
-  entry: TurnLogEntry;
+  entry: TurnLogEntry | HighlightReelData;
   teams: TeamDef[];
   onClose: () => void;
 }

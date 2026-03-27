@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import type { TournamentState } from "@/game/types";
 import { type TeamMode, type TeamDef, getTeams } from "@/game/constants";
 import {
@@ -17,6 +17,8 @@ import MatchView from "@/components/MatchView";
 import ModeSelect from "@/components/ModeSelect";
 import type { GameFormat } from "@/components/ModeSelect";
 import ImperialismMap from "@/components/ImperialismMap";
+import HighlightReel from "@/components/HighlightReel";
+import type { HighlightReelData } from "@/components/HighlightReel";
 
 function App() {
   const [mode, setMode] = useState<TeamMode | null>(null);
@@ -194,22 +196,74 @@ function BracketApp({
   const twoLeg = needsTwoLegs(tournament);
   const isLeg1 = twoLeg && tournament.currentLeg === 1;
   const isLeg2 = twoLeg && tournament.currentLeg === 2;
+  const [pendingHighlight, setPendingHighlight] = useState<HighlightReelData | null>(null);
+  const [viewingHighlight, setViewingHighlight] = useState<HighlightReelData | null>(null);
+  const accumulatedClipsRef = useRef<import("@/game/types").GoalClip[]>([]);
+  const accumulatedEventsRef = useRef<import("@/game/types").GoalEvent[]>([]);
 
   const handleStartMatch = () => {
     setTournament((prev) => prev ? { ...prev, isMatchActive: true } : prev);
   };
 
-  const handleLegEnd = (scores: [number, number], _goalEvents?: { teamIndex: number; marbleIndex: number; matchSecond: number }[], _goalClips?: import("@/game/types").GoalClip[]) => {
+  const showHighlight = (
+    t1Idx: number, t2Idx: number,
+    score: [number, number], winner: number,
+    clips: import("@/game/types").GoalClip[],
+    events: import("@/game/types").GoalEvent[],
+  ) => {
+    setPendingHighlight({
+      team1Index: t1Idx,
+      team2Index: t2Idx,
+      score,
+      winner,
+      goalClips: clips,
+      goalEvents: events,
+    });
+  };
+
+  const storeClipsOnMatch = (
+    clips: import("@/game/types").GoalClip[],
+    events: import("@/game/types").GoalEvent[],
+  ) => {
+    setTournament((prev) => {
+      if (!prev) return prev;
+      const rounds = prev.rounds.map((r) => [...r]);
+      const match = { ...rounds[prev.currentRound][prev.currentMatch] };
+      match.goalClips = [...(match.goalClips ?? []), ...clips];
+      match.goalEvents = [...(match.goalEvents ?? []), ...events];
+      rounds[prev.currentRound][prev.currentMatch] = match;
+      return { ...prev, rounds };
+    });
+  };
+
+  const handleLegEnd = (scores: [number, number], goalEvents?: import("@/game/types").GoalEvent[], goalClips?: import("@/game/types").GoalClip[]) => {
     if (!tournament || !currentMatch) return;
 
+    const clips = goalClips ?? [];
+    const events = goalEvents ?? [];
+
     if (isLeg1) {
+      accumulatedClipsRef.current = [...clips];
+      accumulatedEventsRef.current = [...events];
       setTournament((prev) => prev ? recordLeg1(prev, scores) : prev);
     } else if (isLeg2) {
       const normalizedScores: [number, number] = [scores[1], scores[0]];
+      const allClips = [...accumulatedClipsRef.current, ...clips];
+      const allEvents = [...accumulatedEventsRef.current, ...events];
 
       if (currentMatch.leg2Scores) {
         const ggWinner = scores[0] > scores[1] ? currentMatch.team2Index : currentMatch.team1Index;
+        const finalAllClips = [...allClips];
+        const finalAllEvents = [...allEvents];
+        storeClipsOnMatch(finalAllClips, finalAllEvents);
+        const aggScore: [number, number] = [
+          currentMatch.leg1Scores![0] + normalizedScores[0],
+          currentMatch.leg1Scores![1] + normalizedScores[1],
+        ];
+        showHighlight(currentMatch.team1Index, currentMatch.team2Index, aggScore, ggWinner, finalAllClips, finalAllEvents);
         setTournament((prev) => prev ? advanceTournament(prev, ggWinner, currentMatch.leg2Scores!) : prev);
+        accumulatedClipsRef.current = [];
+        accumulatedEventsRef.current = [];
         return;
       }
 
@@ -218,6 +272,8 @@ function BracketApp({
       const agg2 = leg1[1] + normalizedScores[1];
 
       if (agg1 === agg2) {
+        accumulatedClipsRef.current = allClips;
+        accumulatedEventsRef.current = allEvents;
         setTournament((prev) => {
           if (!prev) return prev;
           const match = { ...prev.rounds[prev.currentRound][prev.currentMatch] };
@@ -230,7 +286,11 @@ function BracketApp({
       }
 
       const winner = agg1 > agg2 ? currentMatch.team1Index : currentMatch.team2Index;
+      storeClipsOnMatch(allClips, allEvents);
+      showHighlight(currentMatch.team1Index, currentMatch.team2Index, [agg1, agg2], winner, allClips, allEvents);
       setTournament((prev) => prev ? advanceTournament(prev, winner, normalizedScores) : prev);
+      accumulatedClipsRef.current = [];
+      accumulatedEventsRef.current = [];
     } else {
       const winner = scores[0] > scores[1]
         ? currentMatch.team1Index
@@ -239,6 +299,17 @@ function BracketApp({
         : null;
 
       if (winner !== null) {
+        setTournament((prev) => {
+          if (!prev) return prev;
+          const rounds = prev.rounds.map((r) => [...r]);
+          const match = { ...rounds[prev.currentRound][prev.currentMatch] };
+          match.leg1Scores = scores;
+          match.goalClips = clips;
+          match.goalEvents = events;
+          rounds[prev.currentRound][prev.currentMatch] = match;
+          return { ...prev, rounds };
+        });
+        showHighlight(currentMatch.team1Index, currentMatch.team2Index, scores, winner, clips, events);
         setTournament((prev) => prev ? advanceTournament(prev, winner) : prev);
       }
     }
@@ -342,8 +413,45 @@ function BracketApp({
           teams={teams}
           onStartMatch={handleStartMatch}
           onNewTournament={handleNewTournament}
+          onViewHighlight={(match) => {
+            if (match.winner !== null && match.goalClips && match.goalEvents) {
+              let score: [number, number];
+              if (match.leg1Scores && match.leg2Scores) {
+                score = [
+                  match.leg1Scores[0] + match.leg2Scores[0],
+                  match.leg1Scores[1] + match.leg2Scores[1],
+                ];
+              } else {
+                score = match.leg1Scores ?? [0, 0];
+              }
+              setViewingHighlight({
+                team1Index: match.team1Index,
+                team2Index: match.team2Index,
+                score,
+                winner: match.winner,
+                goalClips: match.goalClips,
+                goalEvents: match.goalEvents,
+              });
+            }
+          }}
         />
       </div>
+
+      {pendingHighlight && (
+        <HighlightReel
+          entry={pendingHighlight}
+          teams={teams}
+          onClose={() => setPendingHighlight(null)}
+        />
+      )}
+
+      {viewingHighlight && (
+        <HighlightReel
+          entry={viewingHighlight}
+          teams={teams}
+          onClose={() => setViewingHighlight(null)}
+        />
+      )}
     </div>
   );
 }
