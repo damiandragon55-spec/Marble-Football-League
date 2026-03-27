@@ -893,28 +893,16 @@ const CLASSIC_DESIGNS: Record<string, FlagDrawFn> = {
     ctx.fill();
   },
   scousers: (ctx, w, h) => {
-    ctx.fillStyle = "#0EA5E9";
+    ctx.fillStyle = "#0C4A6E";
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#0369A1";
-    ctx.fillRect(0, h * 0.7, w, h * 0.3);
-    ctx.strokeStyle = "#BAE6FD";
-    ctx.lineWidth = 2;
-    for (let i = 0; i < 3; i++) {
-      ctx.beginPath();
-      const y = h * (0.72 + i * 0.08);
-      for (let x = 0; x <= w; x += 2) {
-        ctx.lineTo(x, y + Math.sin((x / w) * Math.PI * 4 + i) * h * 0.03);
-      }
-      ctx.stroke();
-    }
-    ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.4, h * 0.18, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.font = `bold ${h * 0.5}px monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#38BDF8";
+    ctx.fillText("#", w * 0.5, h * 0.45);
     ctx.fillStyle = "#0EA5E9";
-    ctx.beginPath();
-    ctx.arc(w * 0.5, h * 0.4, h * 0.1, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(0, h * 0.78, w, h * 0.04);
+    ctx.fillRect(0, h * 0.86, w, h * 0.04);
   },
   orangerangers: (ctx, w, h) => {
     ctx.fillStyle = "#EA580C";
@@ -967,16 +955,37 @@ const CLASSIC_DESIGNS: Record<string, FlagDrawFn> = {
     ctx.arc(w * 0.5, h * 0.35, h * 0.2, Math.PI * 1.2, Math.PI * 1.8);
     ctx.stroke();
   },
-  milkers: (ctx, w, h) => {
-    ctx.fillStyle = "#FAFAF9";
+  gemstones: (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#7C3AED");
+    g.addColorStop(0.5, "#A78BFA");
+    g.addColorStop(1, "#5B21B6");
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#1C1917";
-    const spots = [[0.25, 0.3, 0.12], [0.65, 0.25, 0.1], [0.4, 0.6, 0.14], [0.75, 0.65, 0.09], [0.2, 0.75, 0.08]];
-    for (const [sx, sy, sr] of spots) {
-      ctx.beginPath();
-      ctx.ellipse(w * sx, h * sy, w * sr, h * sr * 0.8, Math.random(), 0, Math.PI * 2);
-      ctx.fill();
-    }
+    const cx = w * 0.5, cy = h * 0.5;
+    const s = h * 0.3;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - s);
+    ctx.lineTo(cx + s * 0.8, cy - s * 0.3);
+    ctx.lineTo(cx + s * 0.5, cy + s);
+    ctx.lineTo(cx - s * 0.5, cy + s);
+    ctx.lineTo(cx - s * 0.8, cy - s * 0.3);
+    ctx.closePath();
+    ctx.fillStyle = "#C4B5FD";
+    ctx.fill();
+    ctx.strokeStyle = "#DDD6FE";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - s);
+    ctx.lineTo(cx, cy + s);
+    ctx.moveTo(cx - s * 0.8, cy - s * 0.3);
+    ctx.lineTo(cx + s * 0.5, cy + s);
+    ctx.moveTo(cx + s * 0.8, cy - s * 0.3);
+    ctx.lineTo(cx - s * 0.5, cy + s);
+    ctx.strokeStyle = "#A78BFA";
+    ctx.lineWidth = 1;
+    ctx.stroke();
   },
   greenducks: (ctx, w, h) => {
     ctx.fillStyle = "#22C55E";

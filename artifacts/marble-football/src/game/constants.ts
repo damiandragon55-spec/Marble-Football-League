@@ -340,8 +340,8 @@ export const CLASSIC_TEAMS: TeamDef[] = [
   { name: "Golden Stars", fill: "#F59E0B", stroke: "#B45309", designId: "goldenstar", players: [
     "Nova", "Comet", "Shine", "Gleam", "Radiant", "Stellar", "Astro", "Blaze", "Luster", "Halo", "Glow",
   ]},
-  { name: "Captain Nacho", fill: "#F97316", stroke: "#9A3412", designId: "nacho", players: [
-    "Cheddar", "Jalapeño", "Salsa", "Guac", "Queso", "Crunch", "Dipper", "Fiesta", "Spicy", "Tortilla", "Chipotle",
+  { name: "Regular Joes", fill: "#F97316", stroke: "#9A3412", designId: "nacho", players: [
+    "Joe Gardener", "Joe Jackson", "Joe Smith", "Joe Doe", "Joe Robson", "Joe Mama", "Joe Jones", "Joe Joe", "Joe Johnson", "Joe Hernandez", "Joe James",
   ]},
   { name: "Red Velvets", fill: "#991B1B", stroke: "#450A0A", designId: "redvelvet", players: [
     "Plush", "Cream", "Satin", "Drape", "Ruby", "Garnet", "Silk", "Merlot", "Luxe", "Riche", "Royal",
@@ -364,7 +364,7 @@ export const CLASSIC_TEAMS: TeamDef[] = [
   { name: "Infernos", fill: "#DC2626", stroke: "#7F1D1D", designId: "inferno", players: [
     "Blaze", "Char", "Magma", "Scorch", "Sear", "Kindle", "Flare", "Ember", "Phoenix", "Furnace", "Cinder",
   ]},
-  { name: "Freezy Frosters", fill: "#BAE6FD", stroke: "#7DD3FC", designId: "freezy", players: [
+  { name: "Frosty Freezers", fill: "#BAE6FD", stroke: "#7DD3FC", designId: "freezy", players: [
     "Frost", "Chill", "Icicle", "Sleet", "Blizzard", "Glacier", "Flurry", "Polar", "Hail", "Tundra", "Permafrost",
   ]},
   { name: "Crazy Canucks", fill: "#DC2626", stroke: "#991B1B", designId: "canucks", players: [
@@ -400,8 +400,8 @@ export const CLASSIC_TEAMS: TeamDef[] = [
   { name: "Red Devils", fill: "#DC2626", stroke: "#450A0A", designId: "reddevils", players: [
     "Lucifer", "Pitchfork", "Brimstone", "Hellfire", "Imp", "Daemon", "Blaze", "Infernal", "Scorch", "Horns", "Diavolo",
   ]},
-  { name: "Scousers", fill: "#0EA5E9", stroke: "#0369A1", designId: "scousers", players: [
-    "Mersey", "Docker", "Ferry", "Beatle", "Liver", "Pier", "Albert", "Birken", "Anfield", "Toffee", "Woolly",
+  { name: "Numeric Ninjas", fill: "#0EA5E9", stroke: "#0369A1", designId: "scousers", players: [
+    "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
   ]},
   { name: "Orange Rangers", fill: "#F97316", stroke: "#EA580C", designId: "orangerangers", players: [
     "Zest", "Peel", "Citrus", "Juicy", "Pulp", "Navel", "Tangy", "Squeeze", "Segment", "Clementine", "Marmalade",
@@ -409,8 +409,8 @@ export const CLASSIC_TEAMS: TeamDef[] = [
   { name: "Vampires", fill: "#7F1D1D", stroke: "#1C1917", designId: "vampires", players: [
     "Dracula", "Nosferatu", "Fang", "Bat", "Dusk", "Coffin", "Shadow", "Blood", "Crimson", "Count", "Nightshade",
   ]},
-  { name: "Milkers", fill: "#FAFAF9", stroke: "#D6D3D1", designId: "milkers", players: [
-    "Daisy", "Buttercup", "Clover", "Jersey", "Holstein", "Cream", "Churner", "Pasteur", "Whey", "Cheddar", "Moo",
+  { name: "Gemstones", fill: "#A78BFA", stroke: "#7C3AED", designId: "gemstones", players: [
+    "Diamond", "Ruby", "Emerald", "Sapphire", "Amethyst", "Topaz", "Opal", "Garnet", "Pearl", "Jade", "Onyx",
   ]},
   { name: "Green Ducks", fill: "#22C55E", stroke: "#15803D", designId: "greenducks", players: [
     "Quack", "Waddle", "Drake", "Mallard", "Puddle", "Feather", "Bill", "Pond", "Webfoot", "Dabble", "Reed",
